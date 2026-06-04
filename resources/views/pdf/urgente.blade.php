@@ -3,42 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <style>
-    body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #222; }
-    .header { background: #c0392b; color: white; padding: 14px 20px; }
-    .header h1 { font-size: 16px; }
-    .num { font-size: 22px; font-weight: bold; float: right; margin-top: -30px; }
-    .content { padding: 16px 20px; }
-    .section-title { background: #c0392b; color: white; padding: 4px 10px; font-size: 10px; text-transform: uppercase; margin-bottom: 8px; }
-    table.fields { width: 100%; border-collapse: collapse; }
-    table.fields td { padding: 4px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
-    table.fields td.label { color: #666; width: 35%; font-size: 10px; }
-    table.fields td.value { font-weight: bold; }
-    .footer { position: fixed; bottom: 0; width: 100%; padding: 6px 20px; border-top: 1px solid #ddd; font-size: 9px; color: #999; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 10px; color: #000; }
+
+.header-wrap { width: 100%; margin-bottom: 10px; }
+.header-logo { float: left; width: 48%; }
+.header-logo img { max-height: 40px; }
+.header-org { float: right; width: 50%; }
+
+table.header-info { width: 100%; border-collapse: collapse; }
+table.header-info td { padding: 4px 8px; text-align: center; font-size: 10px; border: 1px solid #ccc; }
+.header-org-name { background-color: #5599D0; color: #fff; font-weight: bold; font-size: 11px; }
+
+.clearfix::after { content: ""; display: table; clear: both; }
+
+table.data { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+table.data td { padding: 5px 6px; border: 1px solid #ccc; font-size: 10px; vertical-align: top; }
+table.data td.section-title {
+    background-color: #5599D0;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    font-size: 10px;
+    padding: 4px 6px;
+}
+table.data td.label { color: #333; width: 35%; }
+table.data td.num-orden {
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    padding: 5px;
+    background-color: #5599D0;
+    color: #fff;
+}
+.conformidad td { height: 22px; }
 </style>
 </head>
 <body>
-<div class="header">
-    <h1>OSPL — Autorización URGENTE</h1>
-    <div class="num">#{{ $urgente->ID_DOCUMENTO }}</div>
+
+{{-- ENCABEZADO --}}
+<div class="header-wrap clearfix">
+    <div class="header-logo">
+        @php
+            $logoPath = base_path('../OSPL_prod/image/logo_corto.png');
+            $logoSrc  = file_exists($logoPath)
+                ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
+                : null;
+        @endphp
+        @if($logoSrc)
+            <img src="{{ $logoSrc }}" alt="OSPL">
+        @endif
+    </div>
+    <div class="header-org">
+        <table class="header-info">
+            <tr><td class="header-org-name">Obra Social del Personal Ladrillero</td></tr>
+            <tr><td>Teléfono: 011-57311373</td></tr>
+        </table>
+    </div>
 </div>
-<div class="content">
-    @if($afiliado)
-    <div class="section-title">Afiliado</div>
-    <table class="fields" style="margin-bottom:14px">
-        <tr><td class="label">Nombre</td><td class="value">{{ $afiliado->APELLIDO_NOMBRE }}</td><td class="label">DNI</td><td class="value">{{ $afiliado->NRO_DOC }}</td></tr>
-        <tr><td class="label">Prestación</td><td class="value">{{ $afiliado->PRESTACION }}</td><td class="label">Provincia</td><td class="value">{{ $afiliado->PROVINCIA }}</td></tr>
-    </table>
+
+{{-- NÚMERO DE ORDEN --}}
+<table class="data">
+    <tr><td class="num-orden">Número de orden: {{ $urgente->ID_DOCUMENTO }}</td></tr>
+</table>
+
+{{-- DATOS DEL AFILIADO --}}
+<table class="data">
+    <tr><td colspan="2" class="section-title">Datos del afiliado</td></tr>
+    <tr>
+        <td class="label" style="width:40%">Apellido y Nombre</td>
+        <td>{{ $urgente->APELLIDO_NOMBRE ?: ($afiliado->APELLIDO_NOMBRE ?? '—') }}</td>
+    </tr>
+    <tr>
+        <td class="label">DNI</td>
+        <td>{{ $urgente->NRO_DOC }}</td>
+    </tr>
+</table>
+
+{{-- DATOS DE LA PRESTACIÓN --}}
+@php
+    $prestadorObj = \App\Models\Prestador::where('NOMBRE', $urgente->PRESTADOR)->first();
+@endphp
+<table class="data">
+    <tr><td colspan="2" class="section-title">Datos de la prestación</td></tr>
+    <tr>
+        <td class="label" style="width:35%">Autorizado por</td>
+        <td>Auditoría OSPL{{ $urgente->INICIALES ? ' - ' . $urgente->INICIALES : '' }}</td>
+    </tr>
+    <tr>
+        <td class="label">Emisión</td>
+        <td>{{ $urgente->ORIGEN ?: '—' }}</td>
+    </tr>
+    <tr>
+        <td class="label">Tipo prestación</td>
+        <td>{{ $urgente->TITULO }}</td>
+    </tr>
+    <tr>
+        <td class="label">Detalle de la prestación</td>
+        <td>{{ $urgente->ESPECIFICACION ?: '—' }}</td>
+    </tr>
+    <tr>
+        <td class="label">Diagnóstico</td>
+        <td>{{ $urgente->DIAGNOSTICO ?: '—' }}</td>
+    </tr>
+    <tr>
+        <td class="label">Prestador</td>
+        <td>
+            @if($urgente->PRESTADOR === 'OTRO')
+                OTRO
+            @else
+                {{ $urgente->PRESTADOR }}
+                @if($prestadorObj)
+                    , {{ $prestadorObj->DIRECCION }}, {{ $prestadorObj->TELEFONO }}
+                @endif
+            @endif
+        </td>
+    </tr>
+    @if($urgente->PRESTADOR === 'OTRO' && $urgente->ESPECIFICACION_PREST)
+    <tr>
+        <td class="label"><strong>Especificar prestador</strong></td>
+        <td><strong>{{ $urgente->ESPECIFICACION_PREST }}</strong></td>
+    </tr>
     @endif
-    <div class="section-title">Autorización Urgente</div>
-    <table class="fields">
-        <tr><td class="label">Práctica</td><td class="value" colspan="3">{{ $urgente->TITULO }}</td></tr>
-        <tr><td class="label">Diagnóstico</td><td class="value" colspan="3">{{ $urgente->DIAGNOSTICO ?: '—' }}</td></tr>
-        <tr><td class="label">Prestador</td><td class="value">{{ $urgente->PRESTADOR }}</td><td class="label">Estado</td><td class="value">{{ strtoupper($urgente->ESTADO) }}</td></tr>
-        <tr><td class="label">Fecha carga</td><td class="value">{{ $urgente->FECHA_CARGA }}</td><td class="label">Operador</td><td class="value">{{ $urgente->USERNAME }}</td></tr>
-        <tr><td class="label">Descripción</td><td class="value" colspan="3">{{ $urgente->DESCRIPCION ?: '—' }}</td></tr>
-        <tr><td class="label">Observaciones</td><td class="value" colspan="3">{{ $urgente->OBSERVACIONES ?: '—' }}</td></tr>
-    </table>
-</div>
-<div class="footer">OSPL — Urgente #{{ $urgente->ID_DOCUMENTO }} — {{ now()->format('d/m/Y H:i') }}</div>
+    <tr>
+        <td class="label">Profesional</td>
+        <td>{{ $urgente->PROFESIONAL ?: '—' }}</td>
+    </tr>
+</table>
+
+{{-- OBSERVACIONES --}}
+<table class="data">
+    <tr><td class="section-title">Observaciones</td></tr>
+    <tr><td style="min-height:16px">{{ $urgente->OBSERVACIONES ?: '—' }}</td></tr>
+</table>
+
+{{-- FECHAS --}}
+<table class="data">
+    <tr>
+        <td style="width:33%;text-align:center;font-weight:bold">Fecha prescripción</td>
+        <td style="width:33%;text-align:center;font-weight:bold">Fecha autorizado</td>
+        <td style="width:33%;text-align:center;font-weight:bold">Fecha vencimiento</td>
+    </tr>
+    <tr>
+        <td style="text-align:center;background:#e0e0e0">{{ $urgente->FECHA_ORDEN ?: '—' }}</td>
+        <td style="text-align:center;background:#e0e0e0">{{ $urgente->FECHA_AUTORIZADO ?: '—' }}</td>
+        <td style="text-align:center;background:#e0e0e0">{{ $urgente->FECHA_VENCIMIENTO ?: '—' }}</td>
+    </tr>
+</table>
+
+{{-- CONFORMIDAD DEL PACIENTE --}}
+<table class="data conformidad" style="margin-top:8px">
+    <tr><td colspan="4" class="section-title">Conformidad del paciente</td></tr>
+    <tr>
+        <td style="width:25%;text-align:center;font-weight:bold">Apellido y nombre</td>
+        <td style="width:25%;text-align:center;font-weight:bold">DNI</td>
+        <td style="width:25%;text-align:center;font-weight:bold">Firma</td>
+        <td style="width:25%;text-align:center;font-weight:bold">Fecha recibido</td>
+    </tr>
+    <tr>
+        <td style="height:22px">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+    </tr>
+</table>
+
+{{-- ADJUNTOS --}}
+<table class="data" style="margin-top:8px">
+    <tr><td class="section-title">Adjuntos</td></tr>
+    <tr>
+        <td>
+            @if(count($imagenes) > 0)
+                @php
+                    $maxH = count($imagenes) <= 3 ? '160px' : (count($imagenes) <= 5 ? '90px' : '55px');
+                @endphp
+                @foreach($imagenes as $img)
+                    <img src="{{ $img }}" style="max-height:{{ $maxH }};max-width:{{ $maxH }};margin:3px;border:1px solid #ddd">
+                @endforeach
+            @else
+                <span style="color:#999">No había adjuntos.</span>
+            @endif
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>

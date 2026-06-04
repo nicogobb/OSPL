@@ -22,14 +22,14 @@ class ArchivoService
         $base = self::DIRS[$tipo] ?? self::DIRS['autorizacion'];
         $dir  = "{$base}/{$id}";
 
-        Storage::disk('local')->makeDirectory($dir);
+        Storage::disk('ospl')->makeDirectory($dir);
 
         $guardados = [];
         foreach ($archivos as $archivo) {
             if (!$archivo instanceof UploadedFile || !$archivo->isValid()) continue;
 
             $nombre = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $archivo->getClientOriginalName());
-            $archivo->storeAs($dir, $nombre, 'local');
+            $archivo->storeAs($dir, $nombre, 'ospl');
             $guardados[] = $nombre;
         }
 
@@ -41,20 +41,20 @@ class ArchivoService
         $base = self::DIRS[$tipo] ?? self::DIRS['autorizacion'];
         $dir  = "{$base}/{$id}";
 
-        if (!Storage::disk('local')->exists($dir)) return [];
+        if (!Storage::disk('ospl')->exists($dir)) return [];
 
-        return collect(Storage::disk('local')->files($dir))
+        return collect(Storage::disk('ospl')->files($dir))
             ->map(fn($path) => [
                 'nombre' => basename($path),
                 'path'   => $path,
                 'url'    => route('archivos.download', ['path' => $path]),
-                'size'   => Storage::disk('local')->size($path),
+                'size'   => Storage::disk('ospl')->size($path),
                 'ext'    => strtolower(pathinfo($path, PATHINFO_EXTENSION)),
             ])->all();
     }
 
     public function eliminar(string $path): bool
     {
-        return Storage::disk('local')->delete($path);
+        return Storage::disk('ospl')->delete($path);
     }
 }

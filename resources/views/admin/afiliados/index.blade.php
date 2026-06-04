@@ -27,10 +27,10 @@
                     <td>{{ $a->PRESTACION }}</td>
                     <td>{{ $a->CELULAR ?: $a->TELEFONO }}</td>
                     <td>
-                        <a href="{{ route('admin.afiliados.show', $a->id) }}" class="btn btn-sm btn-primary" title="Ver">
+                        <a href="{{ route('admin.afiliados.show', $a->NRO_DOC) }}" class="btn btn-sm btn-primary" title="Ver">
                             <i class='bx bx-show'></i>
                         </a>
-                        <a href="{{ route('admin.afiliados.edit', $a->id) }}" class="btn btn-sm btn-warning" title="Editar">
+                        <a href="{{ route('admin.afiliados.edit', $a->NRO_DOC) }}" class="btn btn-sm btn-warning" title="Editar">
                             <i class='bx bx-edit'></i>
                         </a>
                     </td>
@@ -44,6 +44,6 @@
 
 @push('scripts')
 <script>
-$('#tablaAfiliados').DataTable();
+initDT('#tablaAfiliados', { order: [[0,'asc']] });
 </script>
 @endpush

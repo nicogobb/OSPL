@@ -59,5 +59,5 @@
 </div>
 @endsection
 @push('scripts')
-<script>$('#tablaEvol').DataTable({ order: [[0,'desc']] });</script>
+<script>initDT('#tablaEvol');</script>
 @endpush

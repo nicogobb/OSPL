@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+
+class UsuarioController extends Controller
+{
+    const ROLES = ['admin','autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'];
+
+    public function index()
+    {
+        $usuarios = User::orderBy('role')->orderBy('APEYNOM')->get();
+        return view('admin.usuarios.index', compact('usuarios'));
+    }
+
+    public function create()
+    {
+        return view('admin.usuarios.create', ['roles' => self::ROLES]);
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'username' => ['required','string','max:100', Rule::unique('users','username')],
+            'APEYNOM'  => ['required','string','max:100'],
+            'role'     => ['required', Rule::in(self::ROLES)],
+            'email'    => ['nullable','email','max:100'],
+            'INICIALES'=> ['nullable','string','max:5'],
+            'password' => ['required','string','min:6','confirmed'],
+        ]);
+
+        User::create([
+            'username'  => $request->username,
+            'password'  => Hash::make($request->password),
+            'role'      => $request->role,
+            'APEYNOM'   => $request->APEYNOM,
+            'INICIALES' => $request->INICIALES ?? '',
+            'email'     => $request->email ?? '',
+            'FIRST'     => 'NO',
+        ]);
+
+        return redirect()->route('admin.usuarios')
+                         ->with('success', 'Usuario "' . $request->username . '" creado.');
+    }
+
+    public function edit($id)
+    {
+        $usuario = User::findOrFail($id);
+        return view('admin.usuarios.edit', ['usuario' => $usuario, 'roles' => self::ROLES]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $usuario = User::findOrFail($id);
+
+        $request->validate([
+            'username'  => ['required','string','max:100', Rule::unique('users','username')->ignore($id)],
+            'APEYNOM'   => ['required','string','max:100'],
+            'role'      => ['required', Rule::in(self::ROLES)],
+            'email'     => ['nullable','email','max:100'],
+            'INICIALES' => ['nullable','string','max:5'],
+        ]);
+
+        $usuario->update([
+            'username'  => $request->username,
+            'role'      => $request->role,
+            'APEYNOM'   => $request->APEYNOM,
+            'INICIALES' => $request->INICIALES ?? '',
+            'email'     => $request->email ?? '',
+        ]);
+
+        return redirect()->route('admin.usuarios')
+                         ->with('success', 'Usuario actualizado.');
+    }
+
+    public function resetPassword(Request $request, $id)
+    {
+        $request->validate([
+            'password' => ['required','string','min:6','confirmed'],
+        ]);
+
+        $usuario = User::findOrFail($id);
+        $usuario->password = Hash::make($request->password);
+        $usuario->FIRST    = 'SI'; // fuerza cambio en el próximo login
+        $usuario->save();
+
+        return redirect()->route('admin.usuarios')
+                         ->with('success', 'Contraseña de "' . $usuario->username . '" reseteada. El usuario deberá cambiarla al ingresar.');
+    }
+
+    public function destroy($id)
+    {
+        $usuario = User::findOrFail($id);
+
+        if ($usuario->id === auth()->id()) {
+            return back()->with('error', 'No podés eliminar tu propio usuario.');
+        }
+
+        $usuario->delete();
+        return redirect()->route('admin.usuarios')
+                         ->with('success', 'Usuario eliminado.');
+    }
+}

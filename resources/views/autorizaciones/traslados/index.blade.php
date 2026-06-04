@@ -32,5 +32,5 @@
 </div>
 @endsection
 @push('scripts')
-<script>$('#tablaTraslados').DataTable({ order: [[0,'desc']] });</script>
+<script>initDT('#tablaTraslados');</script>
 @endpush

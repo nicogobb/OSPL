@@ -4,7 +4,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0"><i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
     <div>
-        <a href="{{ route('admin.afiliados.edit', $afiliado->id) }}" class="btn btn-warning mr-2">
+        <a href="{{ route('admin.afiliados.edit', $afiliado->NRO_DOC) }}" class="btn btn-warning mr-2">
             <i class='bx bx-edit'></i> Editar
         </a>
         <a href="{{ route('admin.afiliados') }}" class="btn btn-secondary">
@@ -87,5 +87,5 @@
 </div>
 @endsection
 @push('scripts')
-<script>$('#tablaAuts').DataTable({ order: [[0,'desc']] });</script>
+<script>initDT('#tablaAuts');</script>
 @endpush

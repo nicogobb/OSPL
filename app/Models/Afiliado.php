@@ -7,8 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Afiliado extends Model
 {
     public $timestamps = false;
+    public $incrementing = false;
 
     protected $table = 'afiliados';
+    protected $primaryKey = 'NRO_DOC';
+    protected $keyType = 'string';
 
     protected $fillable = [
         'SEXO', 'NRO_DOC', 'APELLIDO_NOMBRE', 'CUIL', 'CUIL_TITULAR',

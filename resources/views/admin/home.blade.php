@@ -52,6 +52,9 @@
                 <a href="{{ route('admin.autorizaciones') }}" class="list-group-item list-group-item-action">
                     <i class='bx bx-file text-primary'></i> Ver Autorizaciones
                 </a>
+                <a href="{{ route('admin.usuarios') }}" class="list-group-item list-group-item-action">
+                    <i class='bx bx-user-circle text-primary'></i> Gestión de Usuarios
+                </a>
             </div>
         </div>
     </div>

@@ -131,14 +131,38 @@
             document.getElementById('main-content').classList.toggle('expanded');
         });
 
-        // DataTables default config
+        // DataTables: no mostrar alert nativo, loguear en consola
+        $.fn.dataTable.ext.errMode = 'none';
+        $(document).on('error.dt', function(e, settings, techNote, message) {
+            console.warn('DataTables:', message);
+        });
+
+        // Config global
         $.extend(true, $.fn.dataTable.defaults, {
             language: {
                 url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
             },
-            pageLength: 25,
-            responsive: true
+            pageLength: 25
         });
+
+        // Helper: inicializar DataTable solo si el conteo de columnas es consistente
+        window.initDT = function(selector, opts) {
+            const $t = $(selector);
+            if (!$t.length) return null;
+            const headCols = $t.find('thead tr:first th, thead tr:first td').length;
+            const firstRow = $t.find('tbody tr:first');
+            const bodyCols = firstRow.length ? firstRow.find('td').length : headCols;
+            if (headCols !== bodyCols) {
+                console.warn('DataTable ignorado (' + selector + '): thead=' + headCols + ' tbody=' + bodyCols);
+                return null;
+            }
+            try {
+                return $t.DataTable(Object.assign({ order: [[0, 'desc']] }, opts || {}));
+            } catch(err) {
+                console.warn('DataTable error en ' + selector + ':', err);
+                return null;
+            }
+        };
     </script>
 
     @stack('scripts')

@@ -13,6 +13,10 @@
     <a href="{{ route('admin.autorizaciones') }}" class="nav-link {{ request()->routeIs('admin.autorizaciones*') ? 'active' : '' }}">
         <i class='bx bx-file'></i><span class="nav-text">Autorizaciones</span>
     </a>
+    <div class="sidebar-section">Sistema</div>
+    <a href="{{ route('admin.usuarios') }}" class="nav-link {{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}">
+        <i class='bx bx-user-circle'></i><span class="nav-text">Usuarios</span>
+    </a>
 
 @elseif($role === 'autorizaciones')
     <div class="sidebar-section">General</div>

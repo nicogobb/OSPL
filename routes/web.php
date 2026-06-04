@@ -26,6 +26,15 @@ Route::middleware('auth')->group(function () {
 // Admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/home', [Admin\HomeController::class, 'index'])->name('home');
+
+    // Gestión de usuarios
+    Route::get('/usuarios', [Admin\UsuarioController::class, 'index'])->name('usuarios');
+    Route::get('/usuarios/crear', [Admin\UsuarioController::class, 'create'])->name('usuarios.create');
+    Route::post('/usuarios', [Admin\UsuarioController::class, 'store'])->name('usuarios.store');
+    Route::get('/usuarios/{id}/editar', [Admin\UsuarioController::class, 'edit'])->name('usuarios.edit');
+    Route::put('/usuarios/{id}', [Admin\UsuarioController::class, 'update'])->name('usuarios.update');
+    Route::post('/usuarios/{id}/reset-password', [Admin\UsuarioController::class, 'resetPassword'])->name('usuarios.reset-password');
+    Route::delete('/usuarios/{id}', [Admin\UsuarioController::class, 'destroy'])->name('usuarios.destroy');
     Route::get('/afiliados', [Admin\AfiliadoController::class, 'index'])->name('afiliados');
     Route::get('/afiliados/{id}', [Admin\AfiliadoController::class, 'show'])->name('afiliados.show');
     Route::get('/afiliados/{id}/editar', [Admin\AfiliadoController::class, 'edit'])->name('afiliados.edit');

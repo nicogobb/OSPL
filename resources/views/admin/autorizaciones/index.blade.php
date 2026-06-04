@@ -39,5 +39,5 @@
 </div>
 @endsection
 @push('scripts')
-<script>$('#tablaAuts').DataTable({ order: [[0,'desc']] });</script>
+<script>initDT('#tablaAuts');</script>
 @endpush

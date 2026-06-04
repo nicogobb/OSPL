@@ -1,5 +1,7 @@
 @extends('layouts.app')
-@section('title', 'Autorización #{{ $autorizacion->ID_DOCUMENTO }}')
+@section('title')
+Autorización #{{ $autorizacion->ID_DOCUMENTO }}
+@endsection
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0">

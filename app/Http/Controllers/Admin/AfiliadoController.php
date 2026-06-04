@@ -10,7 +10,7 @@ class AfiliadoController extends Controller
 {
     public function index()
     {
-        $afiliados = Afiliado::latest()->paginate(50);
+        $afiliados = Afiliado::orderBy('APELLIDO_NOMBRE')->paginate(50);
         return view('admin.afiliados.index', compact('afiliados'));
     }
 

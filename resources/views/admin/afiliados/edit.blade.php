@@ -3,14 +3,14 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0"><i class='bx bx-edit'></i> Editar — {{ $afiliado->APELLIDO_NOMBRE }}</h2>
-    <a href="{{ route('admin.afiliados.show', $afiliado->id) }}" class="btn btn-secondary">
+    <a href="{{ route('admin.afiliados.show', $afiliado->NRO_DOC) }}" class="btn btn-secondary">
         <i class='bx bx-arrow-back'></i> Volver
     </a>
 </div>
 
 <div class="card shadow-sm">
     <div class="card-body">
-        <form method="POST" action="{{ route('admin.afiliados.update', $afiliado->id) }}">
+        <form method="POST" action="{{ route('admin.afiliados.update', $afiliado->NRO_DOC) }}">
             @csrf @method('PUT')
             <div class="row">
                 <div class="col-md-6">

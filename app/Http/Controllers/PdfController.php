@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Autorizacion;
 use App\Models\AutUrgente;
 use App\Models\Afiliado;
+use App\Models\Prestador;
 use App\Services\ArchivoService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 
 class PdfController extends Controller
 {
@@ -16,10 +18,15 @@ class PdfController extends Controller
     {
         $autorizacion = Autorizacion::findOrFail($id);
         $afiliado     = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
-        $archivos     = $this->archivos->listar($id, 'autorizacion');
+        $prestador    = Prestador::where('NOMBRE', $autorizacion->PRESTADOR)->first();
 
-        $pdf = Pdf::loadView('pdf.autorizacion', compact('autorizacion', 'afiliado', 'archivos'))
-                  ->setPaper('a4', 'portrait');
+        // Imágenes adjuntas — convertir a base64 para embeber en el PDF
+        $imagenes = $this->imagenesBase64($id, 'autorizacion');
+
+        $pdf = Pdf::loadView('pdf.autorizacion', compact(
+                'autorizacion', 'afiliado', 'prestador', 'imagenes'
+            ))
+            ->setPaper('a4', 'portrait');
 
         return $pdf->download("autorizacion_{$id}.pdf");
     }
@@ -28,10 +35,35 @@ class PdfController extends Controller
     {
         $urgente  = AutUrgente::findOrFail($id);
         $afiliado = Afiliado::where('NRO_DOC', $urgente->NRO_DOC)->first();
+        $imagenes = $this->imagenesBase64($id, 'urgente');
 
-        $pdf = Pdf::loadView('pdf.urgente', compact('urgente', 'afiliado'))
+        $pdf = Pdf::loadView('pdf.urgente', compact('urgente', 'afiliado', 'imagenes'))
                   ->setPaper('a4', 'portrait');
 
         return $pdf->download("urgente_{$id}.pdf");
+    }
+
+    private function imagenesBase64(int $id, string $tipo): array
+    {
+        $archivos = $this->archivos->listar($id, $tipo);
+        $imgs = [];
+
+        foreach ($archivos as $arch) {
+            if (!in_array($arch['ext'], ['jpg','jpeg','png','gif'])) continue;
+
+            try {
+                $contenido = Storage::disk('ospl')->get($arch['path']);
+                $mime = match($arch['ext']) {
+                    'png'  => 'image/png',
+                    'gif'  => 'image/gif',
+                    default => 'image/jpeg',
+                };
+                $imgs[] = 'data:' . $mime . ';base64,' . base64_encode($contenido);
+            } catch (\Exception) {
+                // Archivo no accesible, se omite
+            }
+        }
+
+        return $imgs;
     }
 }
