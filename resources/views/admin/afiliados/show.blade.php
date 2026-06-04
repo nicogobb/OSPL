@@ -1,0 +1,91 @@
+@extends('layouts.app')
+@section('title', 'Detalle Afiliado')
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0"><i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
+    <div>
+        <a href="{{ route('admin.afiliados.edit', $afiliado->id) }}" class="btn btn-warning mr-2">
+            <i class='bx bx-edit'></i> Editar
+        </a>
+        <a href="{{ route('admin.afiliados') }}" class="btn btn-secondary">
+            <i class='bx bx-arrow-back'></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class='bx bx-id-card'></i> Datos personales</div>
+            <div class="card-body">
+                @foreach([
+                    'DNI' => $afiliado->NRO_DOC,
+                    'CUIL' => $afiliado->CUIL,
+                    'CUIL Titular' => $afiliado->CUIL_TITULAR,
+                    'Parentesco' => $afiliado->PARENTESCO,
+                    'Sexo' => $afiliado->SEXO,
+                    'F. Nacimiento' => $afiliado->FECHA_NACIMIENTO,
+                    'Estado civil' => $afiliado->ESTADO_CIVIL,
+                    'Nacionalidad' => $afiliado->NACIONALIDAD,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7 font-weight-500">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class='bx bx-map'></i> Contacto y cobertura</div>
+            <div class="card-body">
+                @foreach([
+                    'Domicilio' => $afiliado->DOMICILIO,
+                    'Departamento' => $afiliado->DEPARTAMENTO,
+                    'Provincia' => $afiliado->PROVINCIA,
+                    'Teléfono' => $afiliado->TELEFONO,
+                    'Celular' => $afiliado->CELULAR,
+                    'Email' => $afiliado->EMAIL,
+                    'Prestación' => $afiliado->PRESTACION,
+                    'Fecha alta' => $afiliado->FECHA_ALTA,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7 font-weight-500">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header"><i class='bx bx-file'></i> Autorizaciones</div>
+    <div class="card-body p-0">
+        <table class="table table-sm mb-0" id="tablaAuts">
+            <thead>
+                <tr><th>#</th><th>Título</th><th>Tipo</th><th>Prestador</th><th>Fecha</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody>
+                @forelse($afiliado->autorizaciones()->latest('ID_DOCUMENTO')->take(50)->get() as $aut)
+                <tr>
+                    <td>{{ $aut->ID_DOCUMENTO }}</td>
+                    <td>{{ $aut->TITULO }}</td>
+                    <td>{{ $aut->TIPO_GESTION }}</td>
+                    <td>{{ $aut->PRESTADOR }}</td>
+                    <td>{{ $aut->FECHA_CARGA }}</td>
+                    <td><span class="badge badge-{{ $aut->ESTADO === 'FINALIZADO' ? 'success' : ($aut->ESTADO === 'pendiente' ? 'warning' : 'secondary') }}">{{ $aut->ESTADO }}</span></td>
+                    <td><a href="{{ route('admin.autorizaciones.show', $aut->ID_DOCUMENTO) }}" class="btn btn-xs btn-primary"><i class='bx bx-show'></i></a></td>
+                </tr>
+                @empty
+                <tr><td colspan="7" class="text-muted text-center py-2">Sin autorizaciones.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+@endsection
+@push('scripts')
+<script>$('#tablaAuts').DataTable({ order: [[0,'desc']] });</script>
+@endpush

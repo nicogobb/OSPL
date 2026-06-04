@@ -1,0 +1,171 @@
+@extends('layouts.app')
+@section('title', 'Autorización #{{ $autorizacion->ID_DOCUMENTO }}')
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0">
+        <i class='bx bx-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
+        <span class="badge badge-{{ $autorizacion->ESTADO === 'FINALIZADO' ? 'success' : ($autorizacion->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }} ml-2" style="font-size:.5em;vertical-align:middle">
+            {{ strtoupper($autorizacion->ESTADO) }}
+        </span>
+    </h2>
+    <div>
+        <a href="{{ route('pdf.autorizacion', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
+            <i class='bx bx-printer'></i> PDF
+        </a>
+        @if(!in_array($autorizacion->ESTADO, ['invalidada','rechazada','FINALIZADO']))
+        <a href="{{ route('autorizaciones.edit', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-warning mr-2">
+            <i class='bx bx-edit'></i> Editar
+        </a>
+        <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
+            <i class='bx bx-x-circle'></i> Rechazar
+        </button>
+        @endif
+        <a href="{{ $afiliado ? route('autorizaciones.afiliados.show', $autorizacion->NRO_DOC) : route('autorizaciones.home') }}" class="btn btn-secondary">
+            <i class='bx bx-arrow-back'></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class='bx bx-user'></i> Afiliado</div>
+            <div class="card-body">
+                @if($afiliado)
+                @foreach([
+                    'Nombre' => $afiliado->APELLIDO_NOMBRE,
+                    'DNI' => $afiliado->NRO_DOC,
+                    'CUIL' => $afiliado->CUIL,
+                    'Provincia' => $afiliado->PROVINCIA,
+                    'Celular' => $afiliado->CELULAR ?: $afiliado->TELEFONO,
+                    'Prestación' => $afiliado->PRESTACION,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+                @else
+                <p class="text-muted">DNI: {{ $autorizacion->NRO_DOC }}</p>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class='bx bx-detail'></i> Autorización</div>
+            <div class="card-body">
+                @foreach([
+                    'Título' => $autorizacion->TITULO,
+                    'Tipo gestión' => $autorizacion->TIPO_GESTION,
+                    'Prestador' => $autorizacion->PRESTADOR,
+                    'Profesional' => $autorizacion->PROFESIONAL,
+                    'Diagnóstico' => $autorizacion->DIAGNOSTICO,
+                    'Destino' => $autorizacion->DESTINO,
+                    'Fecha orden' => $autorizacion->FECHA_ORDEN,
+                    'Fecha vencimiento' => $autorizacion->FECHA_VENCIMIENTO,
+                    'Fecha carga' => $autorizacion->FECHA_CARGA,
+                    'Operador' => $autorizacion->USERNAME . ' (' . $autorizacion->INICIALES . ')',
+                    'Urgente' => $autorizacion->URGENTE,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</div>
+
+@if($autorizacion->DESCRIPCION || $autorizacion->ESPECIFICACION || $autorizacion->OBSERVACIONES)
+<div class="card shadow-sm mb-3">
+    <div class="card-header"><i class='bx bx-comment-detail'></i> Detalle</div>
+    <div class="card-body row">
+        @if($autorizacion->DESCRIPCION)
+        <div class="col-md-4">
+            <p class="text-muted small mb-1">Descripción</p>
+            <p>{{ $autorizacion->DESCRIPCION }}</p>
+        </div>
+        @endif
+        @if($autorizacion->ESPECIFICACION)
+        <div class="col-md-4">
+            <p class="text-muted small mb-1">Especificación</p>
+            <p>{{ $autorizacion->ESPECIFICACION }}</p>
+        </div>
+        @endif
+        @if($autorizacion->OBSERVACIONES)
+        <div class="col-md-4">
+            <p class="text-muted small mb-1">Observaciones</p>
+            <p>{{ $autorizacion->OBSERVACIONES }}</p>
+        </div>
+        @endif
+    </div>
+</div>
+@endif
+
+@if($autorizacion->MOTIVO_RECHAZO)
+<div class="alert alert-danger">
+    <strong><i class='bx bx-x-circle'></i> Rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}
+    <span class="text-muted ml-2">por {{ $autorizacion->USER_RECHAZO }}</span>
+</div>
+@endif
+
+<div class="card shadow-sm mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class='bx bx-paperclip'></i> Archivos adjuntos</span>
+        <button class="btn btn-sm btn-outline-primary" data-toggle="collapse" data-target="#uploadForm">
+            <i class='bx bx-upload'></i> Subir más
+        </button>
+    </div>
+    <div id="uploadForm" class="collapse">
+        <div class="card-body border-bottom">
+            <form method="POST" action="{{ route('archivos.upload', [$autorizacion->ID_DOCUMENTO, 'autorizacion']) }}" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
+                @csrf
+                <input type="file" name="archivos[]" class="form-control-file mr-3" multiple accept=".pdf,.jpg,.jpeg,.png">
+                <button type="submit" class="btn btn-sm btn-primary ml-2">
+                    <i class='bx bx-upload'></i> Subir
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        @if(count($archivos) > 0)
+        <table class="table table-sm mb-0">
+            <thead><tr><th>Archivo</th><th>Tamaño</th><th></th></tr></thead>
+            <tbody>
+            @foreach($archivos as $arch)
+            <tr>
+                <td>
+                    @if(in_array($arch['ext'], ['jpg','jpeg','png']))
+                        <i class='bx bx-image text-info'></i>
+                    @elseif($arch['ext'] === 'pdf')
+                        <i class='bx bx-file-pdf text-danger'></i>
+                    @else
+                        <i class='bx bx-file text-muted'></i>
+                    @endif
+                    {{ $arch['nombre'] }}
+                </td>
+                <td class="text-muted">{{ round($arch['size'] / 1024, 1) }} KB</td>
+                <td>
+                    <a href="{{ $arch['url'] }}" class="btn btn-xs btn-outline-secondary" target="_blank">
+                        <i class='bx bx-download'></i>
+                    </a>
+                    <form method="POST" action="{{ route('archivos.destroy') }}?path={{ urlencode($arch['path']) }}" class="d-inline" onsubmit="return confirm('¿Eliminar?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="btn btn-xs btn-outline-danger"><i class='bx bx-trash'></i></button>
+                    </form>
+                </td>
+            </tr>
+            @endforeach
+            </tbody>
+        </table>
+        @else
+        <p class="text-muted text-center py-3 mb-0">Sin archivos adjuntos.</p>
+        @endif
+    </div>
+</div>
+
+@include('partials.motivo-rechazo-modal')
+@endsection

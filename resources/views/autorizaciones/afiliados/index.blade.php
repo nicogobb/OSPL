@@ -1,0 +1,54 @@
+@extends('layouts.app')
+@section('title', 'Buscar Afiliado')
+@section('content')
+<h2 class="page-title"><i class='bx bx-search'></i> Buscar Afiliado</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="input-group">
+            <input type="text" id="afiliadoSearch" class="form-control form-control-lg"
+                   placeholder="Ingresá nombre, apellido o DNI..." autocomplete="off">
+            <div class="input-group-append">
+                <button class="btn btn-ospl btn-lg" type="button" id="btnSearch">
+                    <i class='bx bx-search'></i> Buscar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="searchResults"></div>
+@endsection
+
+@push('scripts')
+<script>
+function buscarAfiliado() {
+    const q = $('#afiliadoSearch').val().trim();
+    if (q.length < 2) return;
+    $('#searchResults').html('<div class="text-center py-4 text-muted"><i class="bx bx-loader-alt bx-spin" style="font-size:2rem"></i></div>');
+    $.get('{{ route("api.afiliados.buscar") }}', { q }, function(data) {
+        if (!data.length) {
+            $('#searchResults').html('<div class="alert alert-info">No se encontraron afiliados para "<strong>' + q + '</strong>".</div>');
+            return;
+        }
+        let html = '<div class="card shadow-sm"><div class="card-body p-0"><table class="table table-hover mb-0" id="tablaResultados"><thead><tr><th>DNI</th><th>Nombre y Apellido</th><th>CUIL</th><th>Acción</th></tr></thead><tbody>';
+        data.forEach(a => {
+            html += `<tr>
+                <td>${a.NRO_DOC}</td>
+                <td>${a.APELLIDO_NOMBRE ?? ''}</td>
+                <td>${a.CUIL ?? ''}</td>
+                <td><a href="{{ url('autorizaciones/afiliados') }}/${a.NRO_DOC}" class="btn btn-sm btn-primary">
+                    <i class='bx bx-show'></i> Ver autorizaciones
+                </a></td>
+            </tr>`;
+        });
+        html += '</tbody></table></div></div>';
+        $('#searchResults').html(html);
+        $('#tablaResultados').DataTable({ searching: false, paging: false, info: false });
+    });
+}
+$('#btnSearch').on('click', buscarAfiliado);
+$('#afiliadoSearch').on('keypress', e => { if (e.which === 13) buscarAfiliado(); });
+$('#afiliadoSearch').focus();
+</script>
+@endpush

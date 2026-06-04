@@ -1,0 +1,80 @@
+# CLAUDE.md — OSPL Laravel
+
+## Descripción del proyecto
+Migración del sistema OSPL (Obra Social) de PHP procedural a Laravel 13. El sistema gestiona autorizaciones médicas, afiliados y múltiples módulos por rol.
+
+## Stack
+- Laravel 13 + PHP 8.5
+- MySQL (base de datos `OSPL` existente)
+- Blade + Bootstrap 4.6
+- DataTables 1.13
+
+## Base de datos
+- Host: localhost:3306 (root, sin password)
+- DB: `OSPL` (25 tablas, datos de producción del sistema anterior)
+- Las tablas ya existen — NO correr `php artisan migrate` sobre todas las migraciones, ya que las tablas del dominio existen.
+- Solo se crearon las tablas de sistema de Laravel: `cache`, `jobs`, `sessions`, `migrations`
+
+## Autenticación
+- Login por `username` (no email)
+- Passwords legacy en MD5 → se manejan en `app/Auth/Md5UserProvider.php`
+- El provider custom está registrado como `md5-eloquent` en `AppServiceProvider`
+- `FIRST = 'SI'` significa primer login (forzar cambio de contraseña)
+- `FIRST = 'NO'` significa usuario normal
+
+## Roles y módulos
+| Role | Prefijo URL | Home route |
+|---|---|---|
+| admin | /admin/ | admin.home |
+| autorizaciones | /autorizaciones/ | autorizaciones.home |
+| auditoria | /auditoria/ | auditoria.home |
+| saludmental | /saludmental/ | saludmental.home |
+| liquidaciones | /liquidaciones/ | liquidaciones.home |
+| recupero | /recupero/ | recupero.home |
+| comun | /comun/ | comun.home |
+
+El middleware `role` (CheckRole) valida el acceso por rol.
+
+## Email (SMTP)
+- Host: smtp.hostinger.com:465 (SSL)
+- From: contacto@zenda-ospl.com
+- Routing por campo `DESTINO`:
+  - `GRUPO_SUR` → autorizaciongrupodelsur@gmail.com
+  - `MED_ROSARIO` → cmautorizacion2@gmail.com
+  - otros → bandeja-entrada@c2210027.ferozo.com
+- Password SMTP debe configurarse en `.env` (MAIL_PASSWORD)
+
+## Estructura de archivos subidos
+```
+storage/app/autorizaciones/{ID}/        ← adjuntos de autorizaciones
+storage/app/autorizaciones/hc/{ID}/     ← historia clínica
+storage/app/autorizaciones/traslados/{ID}/
+storage/app/autorizaciones/urgentes/{ID}/
+storage/app/autorizaciones/internacion/{ID}/
+```
+
+## Convenciones
+- Los campos de tablas legacy van en MAYÚSCULAS (NRO_DOC, APELLIDO_NOMBRE, etc.)
+- `APELLIDO_NOMBRE` es siempre el campo de nombre completo (unificado, no separar)
+- Usar Eloquent con los modelos en `app/Models/`
+- Controladores organizados por módulo en `app/Http/Controllers/{Modulo}/`
+- Vistas en `resources/views/{modulo}/`
+
+## Estado actual de la migración
+- [x] Configuración base Laravel + MySQL
+- [x] Modelos Eloquent (Afiliado, Autorizacion, AutUrgente, Traslado, Turno, etc.)
+- [x] Middleware CheckRole
+- [x] AuthController (login/logout/cambio de contraseña)
+- [x] Md5UserProvider (compatibilidad con passwords legacy)
+- [x] Rutas (47 rutas definidas para todos los módulos)
+- [x] Layout Blade + Bootstrap (colores corporativos #274156 / #1c6e8c)
+- [x] Menú lateral por rol
+- [x] Vistas home básicas de cada módulo
+- [ ] Vista y lógica completa de autorizaciones (create/show/edit)
+- [ ] Vista y lógica de afiliados (buscar/detalles)
+- [ ] Integración Mail facade para emails
+- [ ] Upload de archivos con Storage
+- [ ] Generación de PDFs (migrar FPDF o usar DomPDF)
+- [ ] Módulo Salud Mental completo
+- [ ] Módulo Liquidaciones
+- [ ] Módulo Recupero

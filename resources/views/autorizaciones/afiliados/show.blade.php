@@ -1,0 +1,82 @@
+@extends('layouts.app')
+@section('title', 'Afiliado')
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0">
+        <i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}
+        <small class="text-muted" style="font-size:.65em">DNI {{ $afiliado->NRO_DOC }}</small>
+    </h2>
+    <div>
+        <a href="{{ route('autorizaciones.nueva') }}?dni={{ $afiliado->NRO_DOC }}" class="btn btn-ospl mr-2">
+            <i class='bx bx-plus'></i> Nueva autorización
+        </a>
+        <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-secondary">
+            <i class='bx bx-arrow-back'></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header"><i class='bx bx-id-card'></i> Datos</div>
+            <div class="card-body">
+                @foreach([
+                    'CUIL' => $afiliado->CUIL,
+                    'Provincia' => $afiliado->PROVINCIA,
+                    'Domicilio' => $afiliado->DOMICILIO,
+                    'Celular' => $afiliado->CELULAR ?: $afiliado->TELEFONO,
+                    'Email' => $afiliado->EMAIL,
+                    'Prestación' => $afiliado->PRESTACION,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class='bx bx-file'></i> Autorizaciones</span>
+                <span class="badge badge-secondary">{{ $autorizaciones->count() }}</span>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm table-hover mb-0" id="tablaAuts">
+                    <thead>
+                        <tr><th>#</th><th>Título</th><th>Tipo</th><th>Prestador</th><th>Fecha</th><th>Estado</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @forelse($autorizaciones as $a)
+                        <tr>
+                            <td>{{ $a->ID_DOCUMENTO }}</td>
+                            <td>{{ $a->TITULO }}</td>
+                            <td>{{ $a->TIPO_GESTION }}</td>
+                            <td>{{ $a->PRESTADOR }}</td>
+                            <td>{{ $a->FECHA_CARGA }}</td>
+                            <td>
+                                <span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }}">
+                                    {{ $a->ESTADO }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ route('autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-xs btn-primary">
+                                    <i class='bx bx-show'></i>
+                                </a>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr><td colspan="7" class="text-center text-muted py-3">Sin autorizaciones.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+@push('scripts')
+<script>$('#tablaAuts').DataTable({ order: [[0,'desc']] });</script>
+@endpush
