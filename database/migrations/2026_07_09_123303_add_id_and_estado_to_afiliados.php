@@ -9,22 +9,35 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // 1. Agregar id auto-increment como PRIMARY KEY
-        // La tabla no tenía PK — NRO_DOC era solo un KEY (índice regular, no unique)
-        // Como no hay duplicados en NRO_DOC, también lo convertimos a UNIQUE
-        DB::statement('ALTER TABLE afiliados
-            ADD COLUMN id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST,
-            DROP KEY NRO_DOC,
-            ADD UNIQUE KEY uq_nro_doc (NRO_DOC)
-        ');
+        // En OSPL (legacy): la tabla no tenía PK ni id, NRO_DOC era KEY regular.
+        // En tenants nuevos: create_afiliados_table ya incluye id y el índice
+        // se llama 'afiliados_nro_doc_index' (convención Laravel).
+        if (!Schema::hasColumn('afiliados', 'id')) {
+            DB::statement('ALTER TABLE afiliados
+                ADD COLUMN id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST,
+                DROP KEY NRO_DOC,
+                ADD UNIQUE KEY uq_nro_doc (NRO_DOC)
+            ');
+        } else {
+            // Fresh tenant: convertir el índice regular a unique si todavía no lo es
+            try {
+                DB::statement('ALTER TABLE afiliados
+                    DROP INDEX afiliados_nro_doc_index,
+                    ADD UNIQUE KEY uq_nro_doc (NRO_DOC)
+                ');
+            } catch (\Throwable) {
+                // Ya es unique o el índice tiene otro nombre — sin acción
+            }
+        }
 
-        // 2. Agregar columna ESTADO para gestión de altas/bajas
-        Schema::table('afiliados', function (Blueprint $table) {
-            $table->enum('ESTADO', ['ACTIVO', 'BAJA'])
-                  ->default('ACTIVO')
-                  ->after('PRESTACION');
-            $table->index('ESTADO', 'idx_afi_estado');
-        });
+        if (!Schema::hasColumn('afiliados', 'ESTADO')) {
+            Schema::table('afiliados', function (Blueprint $table) {
+                $table->enum('ESTADO', ['ACTIVO', 'BAJA'])
+                      ->default('ACTIVO')
+                      ->after('PRESTACION');
+                $table->index('ESTADO', 'idx_afi_estado');
+            });
+        }
     }
 
     public function down(): void
