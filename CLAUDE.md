@@ -1,7 +1,9 @@
-# CLAUDE.md — OSPL Laravel
+# CLAUDE.md — Zenda (plataforma SaaS)
 
 ## Descripción del proyecto
-Migración del sistema OSPL (Obra Social) de PHP procedural a Laravel 13. El sistema gestiona autorizaciones médicas, afiliados y múltiples módulos por rol.
+**Zenda** es una plataforma SaaS multi-tenant para gestión de obras sociales. Cada cliente accede por subdominio (`ospl.zenda.com.ar`), con su propia base de datos MySQL. El código base es único; las diferencias entre clientes se manejan por configuración JSON en la tabla `tenants`.
+
+El primer (y único) cliente actual es **OSPL** (Obra Social del Personal Ladrillero): migración de su sistema legacy PHP procedural a Laravel 13.
 
 ## Stack
 - Laravel 13 + PHP 8.5
@@ -130,6 +132,60 @@ POST /admin/afiliados/sync/apply     → admin.afiliados.sync.apply
 
 La API AJAX de búsqueda (`/api/afiliados/buscar`) devuelve el campo `ESTADO` para que los resultados en JS puedan diferenciar visualmente.
 
+## Arquitectura multi-tenant (Zenda)
+
+### Cómo funciona
+- **DB central (landlord):** `zenda` en MySQL. Tabla `tenants` con `id`, `name`, `slug`, `database`, `config (JSON)`, `is_active`.
+- **DB por cliente (tenant):** cada registro en `tenants` apunta a una base de datos MySQL separada (ej: `OSPL`).
+- **Identificación:** el middleware `InitializeTenancy` (prepended) extrae el subdomain del host. `ospl.zenda.com.ar` → slug `ospl` → busca en landlord → inicializa conexión `tenant`.
+- **Fallback dev:** `TENANCY_FALLBACK=ospl` en `.env` para desarrollo local (sin subdomain). En tests: vacío (`phpunit.xml` lo sobreescribe) para no interferir con `DatabaseTransactions`.
+
+### Conexiones en `config/database.php`
+| Nombre | DB | Uso |
+|---|---|---|
+| `mysql` | del `.env` (OSPL en dev) | conexión por defecto antes de init |
+| `landlord` | `zenda` | tabla `tenants`, modelo `Tenant` |
+| `tenant` | dinámica por request | todos los modelos de negocio tras init |
+
+### Variables `.env` relevantes
+```
+DB_LANDLORD_DATABASE=zenda
+TENANCY_FALLBACK=ospl           # slug a usar si no hay subdomain
+TENANCY_BASE_DOMAIN=zenda.com.ar
+SUPERADMIN_PASSWORD=            # ← DEBE CONFIGURARSE
+```
+
+### Panel super-admin
+URL: `/superadmin` — autenticación por password único (no Laravel auth).
+Solo para el desarrollador. No hace falta DB de usuarios extra.
+
+Funciones: CRUD de tenants, configuración de mail/branding/módulos por JSON.
+
+**Primer uso:** poner `SUPERADMIN_PASSWORD` en `.env` y reiniciar el server.
+
+### Aprovisionamiento de nuevo tenant
+```bash
+# 1. Crear el tenant en el panel super-admin (o via tinker)
+# 2. Provisionar DB + migraciones:
+php artisan tenant:provision {slug}
+```
+El comando crea la DB MySQL si no existe y corre todas las migraciones del tenant.
+
+### Route model binding de Tenant
+Registrado en `AppServiceProvider::boot()` explícitamente sobre la conexión `landlord`:
+```php
+Route::bind('tenant', fn($value) => Tenant::on('landlord')->findOrFail($value));
+```
+
+### Configuración JSON del tenant
+```json
+{
+  "mail": { "from_address": "", "from_name": "", "password": "" },
+  "branding": { "color_primary": "#274156", "color_secondary": "#1c6e8c" },
+  "modules": { "autorizaciones": true, "auditoria": true, ... }
+}
+```
+
 ## Convenciones
 - Los campos de tablas legacy van en MAYÚSCULAS (NRO_DOC, APELLIDO_NOMBRE, etc.)
 - `APELLIDO_NOMBRE` es siempre el campo de nombre completo (unificado, no separar)
@@ -180,6 +236,7 @@ Mutations:
 - [x] Afiliados: PK `id` auto-increment + columna ESTADO (ACTIVO/BAJA) + bloqueo de nuevas autorizaciones para BAJA
 - [x] Sincronización mensual de afiliados desde Excel (preview + apply con checkboxes para bajas)
 - [x] ESTADO BAJA visible en todos los módulos (badge, alerta, restricción de acciones)
+- [x] Arquitectura multi-tenant SaaS (Zenda): DB landlord, TenantManager, InitializeTenancy, panel super-admin
 
 ## Tests automatizados
 

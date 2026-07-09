@@ -13,7 +13,7 @@
             <div class="form-group">
                 <label>Nombre del cliente <span class="text-danger">*</span></label>
                 <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
-                       value="{{ old('name') }}" placeholder="Ej: Obra Social Provincial de La Rioja">
+                       value="{{ old('name') }}" placeholder="Ej: Obra Social del Personal Ladrillero">
                 @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
