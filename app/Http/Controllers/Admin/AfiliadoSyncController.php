@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 
 class AfiliadoSyncController extends Controller
 {
@@ -31,6 +32,21 @@ class AfiliadoSyncController extends Controller
         'FECHA_ALTA'       => ['FECHA_ALTA', 'FECHA ALTA', 'F ALTA'],
         'ESTADO_CIVIL'     => ['ESTADO_CIVIL', 'ESTADO CIVIL'],
         'NACIONALIDAD'     => ['NACIONALIDAD'],
+    ];
+
+    // Campos NOT NULL sin default en la BD → deben tener al menos ''
+    private static array $FIELD_DEFAULTS = [
+        'EMAIL'        => '',
+        'ESTADO_CIVIL' => '',
+        'NACIONALIDAD' => '',
+        'PROVINCIA'    => '',
+        'FECHA_ALTA'   => '',
+        'PRESTACION'   => '',
+    ];
+
+    // Columnas que contienen fechas (se convierten desde serial Excel si son numéricas)
+    private static array $DATE_FIELDS = [
+        'FECHA_NACIMIENTO', 'FECHA_ALTA', 'FECHA_EDICION', 'TS_BEGIN',
     ];
 
     public function index()
@@ -74,9 +90,9 @@ class AfiliadoSyncController extends Controller
         // Cargar todos los afiliados de la BD
         $dbAfiliados = Afiliado::orderBy('APELLIDO_NOMBRE')->get()->keyBy('NRO_DOC');
 
-        $nuevos      = [];
+        $nuevos       = [];
         $actualizados = [];
-        $paraBaja    = [];
+        $paraBaja     = [];
 
         foreach ($excelByDoc as $doc => $excelRow) {
             if (!isset($dbAfiliados[$doc])) {
@@ -131,11 +147,12 @@ class AfiliadoSyncController extends Controller
         $bajas        = 0;
 
         foreach ($excelByDoc as $doc => $excelRow) {
-            // Eliminar valores vacíos para no sobreescribir con nada
+            // Solo mantener valores no vacíos del Excel para no pisar con nada
             $data = array_filter($excelRow, fn($v) => $v !== null && trim((string) $v) !== '');
 
             if (!isset($dbAfiliados[$doc])) {
-                Afiliado::create(array_merge($data, ['ESTADO' => 'ACTIVO']));
+                // Para nuevos: fusionar defaults (campos NOT NULL) con los datos del Excel
+                Afiliado::create(array_merge(self::$FIELD_DEFAULTS, $data, ['ESTADO' => 'ACTIVO']));
                 $creados++;
             } else {
                 $afiliado = $dbAfiliados[$doc];
@@ -160,7 +177,6 @@ class AfiliadoSyncController extends Controller
 
     private function parseExcel(string $fullPath): array
     {
-        // Leer solo valores calculados, sin formato — mucho más liviano en memoria
         $reader = IOFactory::createReaderForFile($fullPath);
         $reader->setReadDataOnly(true);
         $spreadsheet = $reader->load($fullPath);
@@ -178,13 +194,12 @@ class AfiliadoSyncController extends Controller
             }
 
             if ($firstRow) {
-                // Primera fila: construir mapa de columnas
                 foreach ($cellValues as $idx => $rawHeader) {
                     $normalized = $this->normalizeHeader((string) $rawHeader);
                     foreach (self::$COLUMN_MAP as $dbField => $aliases) {
                         foreach ($aliases as $alias) {
                             if ($normalized === $this->normalizeHeader($alias)) {
-                                $colMap[$idx]          = $dbField;
+                                $colMap[$idx]              = $dbField;
                                 $detectedHeaders[$dbField] = $rawHeader;
                                 break 2;
                             }
@@ -195,23 +210,46 @@ class AfiliadoSyncController extends Controller
                 continue;
             }
 
-            // Filas de datos
             $mappedRow = [];
             foreach ($colMap as $idx => $dbField) {
-                $val = isset($cellValues[$idx]) ? trim((string) $cellValues[$idx]) : null;
-                $mappedRow[$dbField] = ($val === '') ? null : $val;
+                $raw = $cellValues[$idx] ?? null;
+                $val = $this->processValue($dbField, $raw);
+                $mappedRow[$dbField] = $val;
             }
 
-            if (array_filter($mappedRow, fn($v) => $v !== null)) {
+            if (array_filter($mappedRow, fn($v) => $v !== null && $v !== '')) {
                 $rows[] = $mappedRow;
             }
         }
 
-        // Liberar memoria del spreadsheet inmediatamente
         $spreadsheet->disconnectWorksheets();
         unset($spreadsheet);
 
         return [$detectedHeaders, $rows];
+    }
+
+    private function processValue(string $dbField, mixed $raw): ?string
+    {
+        if ($raw === null || $raw === '') {
+            return null;
+        }
+
+        // Si el campo es de fecha y el valor es un número, es un serial de Excel
+        if (in_array($dbField, self::$DATE_FIELDS, true) && is_numeric($raw)) {
+            try {
+                $dt = ExcelDate::excelToDateTimeObject((float) $raw);
+                return $dt->format('d/m/Y');
+            } catch (\Throwable) {
+                // Si falla la conversión, devolver el valor original como string
+            }
+        }
+
+        // Para NRO_DOC y CUIL: asegurar que no tengan decimales (Excel los puede leer como float)
+        if (in_array($dbField, ['NRO_DOC', 'CUIL', 'CUIL_TITULAR'], true) && is_numeric($raw)) {
+            return (string) (int) $raw;
+        }
+
+        return trim((string) $raw);
     }
 
     private function normalizeHeader(string $header): string
@@ -231,7 +269,7 @@ class AfiliadoSyncController extends Controller
     {
         $fields = ['APELLIDO_NOMBRE', 'DOMICILIO', 'PRESTACION', 'CUIL', 'TELEFONO', 'CELULAR', 'EMAIL', 'PROVINCIA'];
         foreach ($fields as $field) {
-            if (isset($excelRow[$field]) && $excelRow[$field] !== null) {
+            if (isset($excelRow[$field]) && $excelRow[$field] !== null && $excelRow[$field] !== '') {
                 if (trim((string) $excelRow[$field]) !== trim((string) ($afiliado->$field ?? ''))) {
                     return true;
                 }
