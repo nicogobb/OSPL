@@ -40,6 +40,7 @@ class AfiliadoSyncController extends Controller
 
     public function preview(Request $request)
     {
+        ini_set('memory_limit', '512M');
         $request->validate([
             'archivo' => 'required|file|mimes:xlsx,xls|max:25600',
         ], [
@@ -104,6 +105,7 @@ class AfiliadoSyncController extends Controller
 
     public function apply(Request $request)
     {
+        ini_set('memory_limit', '512M');
         $path     = $request->input('path');
         $fullPath = Storage::disk('local')->path($path);
 
@@ -158,51 +160,56 @@ class AfiliadoSyncController extends Controller
 
     private function parseExcel(string $fullPath): array
     {
-        $spreadsheet = IOFactory::load($fullPath);
+        // Leer solo valores calculados, sin formato — mucho más liviano en memoria
+        $reader = IOFactory::createReaderForFile($fullPath);
+        $reader->setReadDataOnly(true);
+        $spreadsheet = $reader->load($fullPath);
         $worksheet   = $spreadsheet->getActiveSheet();
-        $rawRows     = $worksheet->toArray(null, true, true, false);
 
-        if (empty($rawRows)) {
-            return [[], []];
-        }
+        $colMap          = [];
+        $detectedHeaders = [];
+        $rows            = [];
+        $firstRow        = true;
 
-        $rawHeaders = $rawRows[0];
+        foreach ($worksheet->getRowIterator() as $row) {
+            $cellValues = [];
+            foreach ($row->getCellIterator() as $cell) {
+                $cellValues[] = $cell->getCalculatedValue();
+            }
 
-        // Mapear índice de columna → campo de BD
-        $colMap = [];
-        foreach ($rawHeaders as $idx => $rawHeader) {
-            $normalized = $this->normalizeHeader((string) $rawHeader);
-            foreach (self::$COLUMN_MAP as $dbField => $aliases) {
-                foreach ($aliases as $alias) {
-                    if ($normalized === $this->normalizeHeader($alias)) {
-                        $colMap[$idx] = $dbField;
-                        break 2;
+            if ($firstRow) {
+                // Primera fila: construir mapa de columnas
+                foreach ($cellValues as $idx => $rawHeader) {
+                    $normalized = $this->normalizeHeader((string) $rawHeader);
+                    foreach (self::$COLUMN_MAP as $dbField => $aliases) {
+                        foreach ($aliases as $alias) {
+                            if ($normalized === $this->normalizeHeader($alias)) {
+                                $colMap[$idx]          = $dbField;
+                                $detectedHeaders[$dbField] = $rawHeader;
+                                break 2;
+                            }
+                        }
                     }
                 }
+                $firstRow = false;
+                continue;
             }
-        }
 
-        // Headers detectados: dbField → nombre original en el Excel
-        $detectedHeaders = [];
-        foreach ($rawHeaders as $idx => $rawHeader) {
-            if (isset($colMap[$idx])) {
-                $detectedHeaders[$colMap[$idx]] = $rawHeader;
-            }
-        }
-
-        // Filas de datos
-        $rows = [];
-        for ($i = 1; $i < count($rawRows); $i++) {
-            $rawRow = $rawRows[$i];
-            $row    = [];
+            // Filas de datos
+            $mappedRow = [];
             foreach ($colMap as $idx => $dbField) {
-                $row[$dbField] = isset($rawRow[$idx]) ? trim((string) $rawRow[$idx]) : null;
+                $val = isset($cellValues[$idx]) ? trim((string) $cellValues[$idx]) : null;
+                $mappedRow[$dbField] = ($val === '') ? null : $val;
             }
-            // Ignorar filas completamente vacías
-            if (array_filter($row, fn($v) => $v !== null && $v !== '')) {
-                $rows[] = $row;
+
+            if (array_filter($mappedRow, fn($v) => $v !== null)) {
+                $rows[] = $mappedRow;
             }
         }
+
+        // Liberar memoria del spreadsheet inmediatamente
+        $spreadsheet->disconnectWorksheets();
+        unset($spreadsheet);
 
         return [$detectedHeaders, $rows];
     }
