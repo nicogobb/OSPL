@@ -88,11 +88,15 @@ Mutations:
 - [x] Menú lateral por rol
 - [x] Vistas home básicas de cada módulo
 - [x] API GraphQL con Lighthouse (queries + mutation, relaciones anidadas, paginación)
-- [ ] Vista y lógica completa de autorizaciones (create/show/edit)
-- [ ] Vista y lógica de afiliados (buscar/detalles)
-- [ ] Integración Mail facade para emails
-- [ ] Upload de archivos con Storage
-- [ ] Generación de PDFs (migrar FPDF o usar DomPDF)
-- [ ] Módulo Salud Mental completo
-- [ ] Módulo Liquidaciones
-- [ ] Módulo Recupero
+- [x] Vista y lógica de autorizaciones (create/show/edit — módulo autorizaciones y admin)
+- [x] Vista y lógica de afiliados (buscar/detalles — admin, autorizaciones, comun)
+- [x] Integración Mail facade (autorizacion-creada, autorizacion-rechazada)
+- [x] Upload de archivos con Storage (ArchivoController)
+- [x] Generación de PDFs con DomPDF (PdfController — autorizacion y urgente)
+- [x] Módulo Salud Mental (autorizaciones CRUD + evoluciones)
+- [x] Módulo Auditoria (urgentes — create/show/index)
+- [x] Gestión de usuarios (admin — create/edit/index)
+- [x] Traslados (create/index)
+- [ ] Módulo Liquidaciones (solo home)
+- [ ] Módulo Recupero (solo home)
+- [ ] Tests automatizados
