@@ -6,8 +6,11 @@
         <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
     </a>
     <div class="sidebar-section">Afiliados</div>
-    <a href="{{ route('admin.afiliados') }}" class="nav-link {{ request()->routeIs('admin.afiliados*') ? 'active' : '' }}">
+    <a href="{{ route('admin.afiliados') }}" class="nav-link {{ request()->routeIs('admin.afiliados') ? 'active' : '' }}">
         <i class='bx bx-group'></i><span class="nav-text">Afiliados</span>
+    </a>
+    <a href="{{ route('admin.afiliados.sync') }}" class="nav-link {{ request()->routeIs('admin.afiliados.sync*') ? 'active' : '' }}">
+        <i class='bx bx-sync'></i><span class="nav-text">Sincronizar nómina</span>
     </a>
     <div class="sidebar-section">Autorizaciones</div>
     <a href="{{ route('admin.autorizaciones') }}" class="nav-link {{ request()->routeIs('admin.autorizaciones*') ? 'active' : '' }}">

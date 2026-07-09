@@ -11,7 +11,8 @@
         "laravel/framework": "^13.8",
         "laravel/tinker": "^3.0",
         "mll-lab/laravel-graphiql": "*",
-        "nuwave/lighthouse": "*"
+        "nuwave/lighthouse": "*",
+        "phpoffice/phpspreadsheet": "^5.8"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

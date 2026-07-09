@@ -42,6 +42,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/usuarios/{id}/reset-password', [Admin\UsuarioController::class, 'resetPassword'])->name('usuarios.reset-password');
     Route::delete('/usuarios/{id}', [Admin\UsuarioController::class, 'destroy'])->name('usuarios.destroy');
     Route::get('/afiliados', [Admin\AfiliadoController::class, 'index'])->name('afiliados');
+    Route::get('/afiliados/sync', [Admin\AfiliadoSyncController::class, 'index'])->name('afiliados.sync');
+    Route::post('/afiliados/sync/preview', [Admin\AfiliadoSyncController::class, 'preview'])->name('afiliados.sync.preview');
+    Route::post('/afiliados/sync/apply', [Admin\AfiliadoSyncController::class, 'apply'])->name('afiliados.sync.apply');
     Route::get('/afiliados/{id}', [Admin\AfiliadoController::class, 'show'])->name('afiliados.show');
     Route::get('/afiliados/{id}/editar', [Admin\AfiliadoController::class, 'edit'])->name('afiliados.edit');
     Route::put('/afiliados/{id}', [Admin\AfiliadoController::class, 'update'])->name('afiliados.update');
