@@ -6,7 +6,6 @@ use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class ProvisionTenant extends Command
 {
@@ -48,17 +47,16 @@ class ProvisionTenant extends Command
 
         // 4. Crear usuario admin inicial
         $this->line("  → Creando usuario admin...");
-        $tempPassword = Str::random(10);
         User::on('tenant')->create([
             'username'  => 'admin',
-            'password'  => md5($tempPassword),
+            'password'  => md5('admin'),
             'role'      => 'admin',
             'APEYNOM'   => 'Administrador',
             'INICIALES' => 'ADM',
             'FIRST'     => 'SI',
             'email'     => '',
         ]);
-        $this->info("    ✓ Usuario admin creado (deberá cambiar la contraseña al primer login).");
+        $this->info("    ✓ Usuario admin creado.");
 
         $this->info("✓ Tenant \"{$tenant->name}\" provisionado correctamente.");
         $this->line("  URL: {$tenant->url()}");
@@ -67,10 +65,10 @@ class ProvisionTenant extends Command
             ['Campo', 'Valor'],
             [
                 ['Usuario', 'admin'],
-                ['Contraseña temporal', $tempPassword],
+                ['Contraseña', 'admin'],
             ]
         );
-        $this->warn("  Guardá estas credenciales — no se vuelven a mostrar.");
+        $this->warn("  El sistema pedirá cambio de contraseña al primer login.");
 
         return 0;
     }
