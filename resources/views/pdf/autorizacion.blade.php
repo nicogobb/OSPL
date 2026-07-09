@@ -54,12 +54,12 @@ table.data td.num-orden {
                 : null;
         @endphp
         @if($logoSrc)
-            <img src="{{ $logoSrc }}" alt="OSPL">
+            <img src="{{ $logoSrc }}" alt="{{ $tenant?->shortName() ?? 'OS' }}">
         @endif
     </div>
     <div class="header-org">
         <table class="header-info">
-            <tr><td class="header-org-name">Obra Social del Personal Ladrillero</td></tr>
+            <tr><td class="header-org-name">{{ $tenant?->name ?? 'Obra Social' }}</td></tr>
             <tr><td>Teléfono: 011-57311373</td></tr>
         </table>
     </div>
@@ -88,7 +88,7 @@ table.data td.num-orden {
     <tr><td colspan="2" class="section-title">Datos de la prestación</td></tr>
     <tr>
         <td class="label" style="width:35%">Autorizado por</td>
-        <td>Auditoría OSPL</td>
+        <td>Auditoría {{ $tenant?->shortName() ?? 'OS' }}</td>
     </tr>
     <tr>
         <td class="label">Emisión</td>

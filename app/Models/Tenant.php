@@ -24,6 +24,12 @@ class Tenant extends Model
         return data_get($this->config ?? [], $key, $default);
     }
 
+    // Nombre corto para mostrar en la UI (ej: "OSPL")
+    public function shortName(): string
+    {
+        return $this->config('branding.short_name') ?: strtoupper($this->slug);
+    }
+
     // URL pública principal del tenant
     public function url(): string
     {

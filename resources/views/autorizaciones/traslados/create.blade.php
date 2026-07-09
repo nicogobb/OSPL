@@ -25,7 +25,7 @@
                 </div>
                 <div class="form-group">
                     <label>Obra Social</label>
-                    <input type="text" name="OBRA_SOCIAL" class="form-control" value="{{ old('OBRA_SOCIAL', 'OSPL') }}">
+                    <input type="text" name="OBRA_SOCIAL" class="form-control" value="{{ old('OBRA_SOCIAL', $tenant?->shortName() ?? 'OS') }}">
                 </div>
                 <div class="row">
                     <div class="col"><div class="form-group"><label>Piso</label><input type="text" name="PISO" class="form-control" value="{{ old('PISO') }}"></div></div>

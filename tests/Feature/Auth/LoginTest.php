@@ -25,7 +25,7 @@ class LoginTest extends TestCase
 
     public function test_pagina_login_es_accesible(): void
     {
-        $this->get('/')->assertStatus(200)->assertSee('OSPL');
+        $this->get('/')->assertStatus(200)->assertSee('Iniciar Sesión');
     }
 
     public function test_login_exitoso_redirige_a_home_segun_rol(): void

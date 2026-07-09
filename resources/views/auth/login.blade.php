@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSPL - Iniciar Sesión</title>
+    <title>{{ $tenant?->shortName() ?? 'Sistema' }} - Iniciar Sesión</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <style>
-        :root { --color-primary: #274156; --color-secondary: #1c6e8c; }
+        :root {
+            --color-primary: {{ $tenant?->config('branding.color_primary', '#274156') }};
+            --color-secondary: {{ $tenant?->config('branding.color_secondary', '#1c6e8c') }};
+        }
         body {
             background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
             min-height: 100vh;
@@ -65,8 +68,8 @@
     <div class="login-card">
         <div class="login-logo">
             <i class='bx bx-plus-medical'></i>
-            <h1>OSPL</h1>
-            <p>Obra Social - Sistema de Gestión</p>
+            <h1>{{ $tenant?->shortName() ?? 'Sistema' }}</h1>
+            <p>{{ $tenant?->name ?? 'Sistema de Gestión' }}</p>
         </div>
 
         @if($errors->any())

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'OSPL') - Sistema de Gestión</title>
+    <title>@yield('title', $tenant?->shortName() ?? 'Sistema') - Sistema de Gestión</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
@@ -12,8 +12,8 @@
 
     <style>
         :root {
-            --color-primary: #274156;
-            --color-secondary: #1c6e8c;
+            --color-primary: {{ $tenant?->config('branding.color_primary', '#274156') }};
+            --color-secondary: {{ $tenant?->config('branding.color_secondary', '#1c6e8c') }};
         }
         body { background-color: #f7f7ff; font-family: 'Segoe UI', sans-serif; }
 
@@ -77,7 +77,7 @@
     <nav id="sidebar">
         <div class="sidebar-brand">
             <i class='bx bx-plus-medical'></i>
-            <span>OSPL</span>
+            <span>{{ $tenant?->shortName() ?? 'Sistema' }}</span>
         </div>
         @include('partials.menu')
     </nav>

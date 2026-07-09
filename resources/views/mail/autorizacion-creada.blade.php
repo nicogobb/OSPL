@@ -21,7 +21,7 @@
 <div class="container">
     <div class="header">
         <h1>Nueva autorización médica</h1>
-        <p>OSPL — Sistema de Gestión</p>
+        <p>{{ $tenant?->shortName() ?? 'Sistema' }} — Sistema de Gestión</p>
     </div>
     <div class="body">
         <p>Se ha cargado una nueva autorización en el sistema.</p>
@@ -98,7 +98,7 @@
         @endif
     </div>
     <div class="footer">
-        Enviado automáticamente por OSPL · {{ now()->format('d/m/Y H:i') }}
+        Enviado automáticamente por {{ $tenant?->shortName() ?? 'Sistema' }} · {{ now()->format('d/m/Y H:i') }}
     </div>
 </div>
 </body>

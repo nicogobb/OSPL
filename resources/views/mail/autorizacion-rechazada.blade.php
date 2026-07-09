@@ -30,7 +30,7 @@
         </div>
         @endif
     </div>
-    <div class="footer">OSPL · {{ now()->format('d/m/Y H:i') }}</div>
+    <div class="footer">{{ $tenant?->shortName() ?? 'Sistema' }} · {{ now()->format('d/m/Y H:i') }}</div>
 </div>
 </body>
 </html>

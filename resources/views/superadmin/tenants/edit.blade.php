@@ -67,6 +67,14 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="form-group">
+                        <label>Nombre corto <small class="text-muted">(ej: OSPL)</small></label>
+                        <input type="text" name="short_name" class="form-control"
+                               value="{{ old('short_name', $tenant->config('branding.short_name', strtoupper($tenant->slug))) }}"
+                               placeholder="{{ strtoupper($tenant->slug) }}" style="text-transform:uppercase">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
                         <label>Color primario</label>
                         <div class="d-flex align-items-center">
                             <input type="color" name="color_primary" class="mr-2"

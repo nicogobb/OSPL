@@ -67,6 +67,7 @@ class TenantController extends Controller
         data_set($config, 'mail.password',     $request->mail_password ?: data_get($config, 'mail.password'));
         data_set($config, 'branding.color_primary',   $request->color_primary   ?: '#274156');
         data_set($config, 'branding.color_secondary', $request->color_secondary ?: '#1c6e8c');
+        data_set($config, 'branding.short_name',      strtoupper($request->short_name ?: $tenant->slug));
 
         $modules = [];
         foreach (['autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'] as $mod) {
@@ -104,6 +105,7 @@ class TenantController extends Controller
             'branding' => [
                 'color_primary'   => '#274156',
                 'color_secondary' => '#1c6e8c',
+                'short_name'      => strtoupper($request->slug),
             ],
             'modules' => [
                 'autorizaciones' => true,

@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\Tenant;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
 
 class InitializeTenancy
@@ -30,6 +31,9 @@ class InitializeTenancy
                 $this->tryActivate($fallback, $tenancy);
             }
         }
+
+        // Siempre compartir $tenant a todas las vistas (null si no hay tenant activo)
+        View::share('tenant', $tenancy->current());
 
         return $next($request);
     }
