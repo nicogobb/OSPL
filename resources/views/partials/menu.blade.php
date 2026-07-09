@@ -1,104 +1,104 @@
 @php $role = auth()->user()->role ?? ''; @endphp
 
 @if($role === 'admin')
-    <div class="sidebar-section">General</div>
-    <a href="{{ route('admin.home') }}" class="nav-link {{ request()->routeIs('admin.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">General</div>
+    <a href="{{ route('admin.home') }}" class="nav-item {{ request()->routeIs('admin.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <div class="sidebar-section">Afiliados</div>
-    <a href="{{ route('admin.afiliados') }}" class="nav-link {{ request()->routeIs('admin.afiliados') ? 'active' : '' }}">
-        <i class='bx bx-group'></i><span class="nav-text">Afiliados</span>
+    <div class="nav-section">Afiliados</div>
+    <a href="{{ route('admin.afiliados') }}" class="nav-item {{ request()->routeIs('admin.afiliados') ? 'active' : '' }}">
+        <i class="fa-solid fa-users"></i><span class="nav-text">Afiliados</span>
     </a>
-    <a href="{{ route('admin.afiliados.sync') }}" class="nav-link {{ request()->routeIs('admin.afiliados.sync*') ? 'active' : '' }}">
-        <i class='bx bx-sync'></i><span class="nav-text">Sincronizar nómina</span>
+    <a href="{{ route('admin.afiliados.sync') }}" class="nav-item {{ request()->routeIs('admin.afiliados.sync*') ? 'active' : '' }}">
+        <i class="fa-solid fa-arrows-rotate"></i><span class="nav-text">Sincronizar nómina</span>
     </a>
-    <div class="sidebar-section">Autorizaciones</div>
-    <a href="{{ route('admin.autorizaciones') }}" class="nav-link {{ request()->routeIs('admin.autorizaciones*') ? 'active' : '' }}">
-        <i class='bx bx-file'></i><span class="nav-text">Autorizaciones</span>
+    <div class="nav-section">Autorizaciones</div>
+    <a href="{{ route('admin.autorizaciones') }}" class="nav-item {{ request()->routeIs('admin.autorizaciones*') ? 'active' : '' }}">
+        <i class="fa-solid fa-file-medical"></i><span class="nav-text">Autorizaciones</span>
     </a>
-    <div class="sidebar-section">Sistema</div>
-    <a href="{{ route('admin.usuarios') }}" class="nav-link {{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}">
-        <i class='bx bx-user-circle'></i><span class="nav-text">Usuarios</span>
+    <div class="nav-section">Sistema</div>
+    <a href="{{ route('admin.usuarios') }}" class="nav-item {{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}">
+        <i class="fa-solid fa-user-gear"></i><span class="nav-text">Usuarios</span>
     </a>
 
 @elseif($role === 'autorizaciones')
-    <div class="sidebar-section">General</div>
-    <a href="{{ route('autorizaciones.home') }}" class="nav-link {{ request()->routeIs('autorizaciones.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">General</div>
+    <a href="{{ route('autorizaciones.home') }}" class="nav-item {{ request()->routeIs('autorizaciones.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <div class="sidebar-section">Afiliados</div>
-    <a href="{{ route('autorizaciones.afiliados') }}" class="nav-link {{ request()->routeIs('autorizaciones.afiliados*') ? 'active' : '' }}">
-        <i class='bx bx-search'></i><span class="nav-text">Buscar Afiliado</span>
+    <div class="nav-section">Afiliados</div>
+    <a href="{{ route('autorizaciones.afiliados') }}" class="nav-item {{ request()->routeIs('autorizaciones.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Buscar afiliado</span>
     </a>
-    <div class="sidebar-section">Autorizaciones</div>
-    <a href="{{ route('autorizaciones.nueva') }}" class="nav-link {{ request()->routeIs('autorizaciones.nueva*') ? 'active' : '' }}">
-        <i class='bx bx-plus-circle'></i><span class="nav-text">Nueva Autorización</span>
+    <div class="nav-section">Autorizaciones</div>
+    <a href="{{ route('autorizaciones.nueva') }}" class="nav-item {{ request()->routeIs('autorizaciones.nueva*') ? 'active' : '' }}">
+        <i class="fa-solid fa-circle-plus"></i><span class="nav-text">Nueva autorización</span>
     </a>
-    <a href="{{ route('autorizaciones.traslados') }}" class="nav-link {{ request()->routeIs('autorizaciones.traslados*') ? 'active' : '' }}">
-        <i class='bx bx-transfer'></i><span class="nav-text">Traslados</span>
+    <a href="{{ route('autorizaciones.traslados') }}" class="nav-item {{ request()->routeIs('autorizaciones.traslados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-truck-medical"></i><span class="nav-text">Traslados</span>
     </a>
 
 @elseif($role === 'auditoria')
-    <div class="sidebar-section">General</div>
-    <a href="{{ route('auditoria.home') }}" class="nav-link {{ request()->routeIs('auditoria.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">General</div>
+    <a href="{{ route('auditoria.home') }}" class="nav-item {{ request()->routeIs('auditoria.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <div class="sidebar-section">Urgentes</div>
-    <a href="{{ route('auditoria.urgentes') }}" class="nav-link {{ request()->routeIs('auditoria.urgentes*') ? 'active' : '' }}">
-        <i class='bx bx-alarm'></i><span class="nav-text">Aut. Urgentes</span>
+    <div class="nav-section">Urgentes</div>
+    <a href="{{ route('auditoria.urgentes') }}" class="nav-item {{ request()->routeIs('auditoria.urgentes*') ? 'active' : '' }}">
+        <i class="fa-solid fa-triangle-exclamation"></i><span class="nav-text">Aut. urgentes</span>
     </a>
-    <a href="{{ route('auditoria.urgentes.nueva') }}" class="nav-link {{ request()->routeIs('auditoria.urgentes.nueva') ? 'active' : '' }}">
-        <i class='bx bx-plus-circle'></i><span class="nav-text">Nueva Urgente</span>
+    <a href="{{ route('auditoria.urgentes.nueva') }}" class="nav-item {{ request()->routeIs('auditoria.urgentes.nueva') ? 'active' : '' }}">
+        <i class="fa-solid fa-circle-plus"></i><span class="nav-text">Nueva urgente</span>
     </a>
 
 @elseif($role === 'saludmental')
-    <div class="sidebar-section">General</div>
-    <a href="{{ route('saludmental.home') }}" class="nav-link {{ request()->routeIs('saludmental.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">General</div>
+    <a href="{{ route('saludmental.home') }}" class="nav-item {{ request()->routeIs('saludmental.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <div class="sidebar-section">Gestión</div>
-    <a href="{{ route('saludmental.autorizaciones') }}" class="nav-link {{ request()->routeIs('saludmental.autorizaciones*') ? 'active' : '' }}">
-        <i class='bx bx-file'></i><span class="nav-text">Autorizaciones</span>
+    <div class="nav-section">Gestión</div>
+    <a href="{{ route('saludmental.autorizaciones') }}" class="nav-item {{ request()->routeIs('saludmental.autorizaciones*') ? 'active' : '' }}">
+        <i class="fa-solid fa-brain"></i><span class="nav-text">Autorizaciones</span>
     </a>
 
 @elseif($role === 'liquidaciones')
-    <div class="sidebar-section">General</div>
-    <a href="{{ route('liquidaciones.home') }}" class="nav-link {{ request()->routeIs('liquidaciones.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">General</div>
+    <a href="{{ route('liquidaciones.home') }}" class="nav-item {{ request()->routeIs('liquidaciones.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <div class="sidebar-section">Liquidaciones</div>
-    <a href="{{ route('liquidaciones.autorizaciones') }}" class="nav-link {{ request()->routeIs('liquidaciones.autorizaciones*') ? 'active' : '' }}">
-        <i class='bx bx-file'></i><span class="nav-text">Autorizaciones</span>
+    <div class="nav-section">Liquidaciones</div>
+    <a href="{{ route('liquidaciones.autorizaciones') }}" class="nav-item {{ request()->routeIs('liquidaciones.autorizaciones*') ? 'active' : '' }}">
+        <i class="fa-solid fa-file-medical"></i><span class="nav-text">Autorizaciones</span>
     </a>
-    <a href="{{ route('liquidaciones.traslados') }}" class="nav-link {{ request()->routeIs('liquidaciones.traslados*') ? 'active' : '' }}">
-        <i class='bx bx-car'></i><span class="nav-text">Traslados</span>
+    <a href="{{ route('liquidaciones.traslados') }}" class="nav-item {{ request()->routeIs('liquidaciones.traslados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-truck-medical"></i><span class="nav-text">Traslados</span>
     </a>
-    <a href="{{ route('liquidaciones.internaciones') }}" class="nav-link {{ request()->routeIs('liquidaciones.internaciones*') ? 'active' : '' }}">
-        <i class='bx bx-bed'></i><span class="nav-text">Internaciones</span>
+    <a href="{{ route('liquidaciones.internaciones') }}" class="nav-item {{ request()->routeIs('liquidaciones.internaciones*') ? 'active' : '' }}">
+        <i class="fa-solid fa-bed"></i><span class="nav-text">Internaciones</span>
     </a>
-    <a href="{{ route('liquidaciones.medicacion') }}" class="nav-link {{ request()->routeIs('liquidaciones.medicacion*') ? 'active' : '' }}">
-        <i class='bx bx-capsule'></i><span class="nav-text">Medicación</span>
+    <a href="{{ route('liquidaciones.medicacion') }}" class="nav-item {{ request()->routeIs('liquidaciones.medicacion*') ? 'active' : '' }}">
+        <i class="fa-solid fa-pills"></i><span class="nav-text">Medicación</span>
     </a>
 
 @elseif($role === 'recupero')
-    <div class="sidebar-section">General</div>
-    <a href="{{ route('recupero.home') }}" class="nav-link {{ request()->routeIs('recupero.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">General</div>
+    <a href="{{ route('recupero.home') }}" class="nav-item {{ request()->routeIs('recupero.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <div class="sidebar-section">Recupero</div>
-    <a href="{{ route('recupero.internaciones') }}" class="nav-link {{ request()->routeIs('recupero.internaciones*') ? 'active' : '' }}">
-        <i class='bx bx-bed'></i><span class="nav-text">Internaciones</span>
+    <div class="nav-section">Recupero</div>
+    <a href="{{ route('recupero.internaciones') }}" class="nav-item {{ request()->routeIs('recupero.internaciones*') ? 'active' : '' }}">
+        <i class="fa-solid fa-bed"></i><span class="nav-text">Internaciones</span>
     </a>
-    <a href="{{ route('recupero.afiliados') }}" class="nav-link {{ request()->routeIs('recupero.afiliados*') ? 'active' : '' }}">
-        <i class='bx bx-search'></i><span class="nav-text">Buscar Afiliado</span>
+    <a href="{{ route('recupero.afiliados') }}" class="nav-item {{ request()->routeIs('recupero.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Buscar afiliado</span>
     </a>
 
 @elseif($role === 'comun')
-    <div class="sidebar-section">Mi cuenta</div>
-    <a href="{{ route('comun.home') }}" class="nav-link {{ request()->routeIs('comun.home') ? 'active' : '' }}">
-        <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    <div class="nav-section">Mi cuenta</div>
+    <a href="{{ route('comun.home') }}" class="nav-item {{ request()->routeIs('comun.home') ? 'active' : '' }}">
+        <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <a href="{{ route('comun.afiliados.show') }}" class="nav-link {{ request()->routeIs('comun.afiliados*') ? 'active' : '' }}">
-        <i class='bx bx-id-card'></i><span class="nav-text">Mis Datos</span>
+    <a href="{{ route('comun.afiliados.show') }}" class="nav-item {{ request()->routeIs('comun.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-id-card"></i><span class="nav-text">Mis datos</span>
     </a>
 @endif
