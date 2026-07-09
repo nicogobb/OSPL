@@ -53,6 +53,19 @@ storage/app/autorizaciones/urgentes/{ID}/
 storage/app/autorizaciones/internacion/{ID}/
 ```
 
+## Tabla afiliados
+
+La tabla `afiliados` fue extendida con dos columnas nuevas (migración `2026_07_09_123303`):
+
+- `id` — BIGINT UNSIGNED AUTO_INCREMENT, PK. El Eloquent PK del modelo es ahora `id` (entero). `NRO_DOC` pasó a UNIQUE KEY.
+- `ESTADO` — ENUM('ACTIVO','BAJA') DEFAULT 'ACTIVO'. Los afiliados dados de baja conservan sus datos pero no se les pueden cargar nuevas autorizaciones, traslados ni urgentes.
+
+Métodos del modelo `Afiliado`:
+- `isActivo()` / `isBaja()` — retornan bool
+- `scopeActivos($query)` — filtra por ESTADO='ACTIVO'
+
+Todos los links y rutas que referencian un afiliado usan `$afiliado->id` (no `NRO_DOC`).
+
 ## Convenciones
 - Los campos de tablas legacy van en MAYÚSCULAS (NRO_DOC, APELLIDO_NOMBRE, etc.)
 - `APELLIDO_NOMBRE` es siempre el campo de nombre completo (unificado, no separar)
@@ -100,6 +113,7 @@ Mutations:
 - [x] Módulo Liquidaciones (home con stats, autorizaciones, traslados, internaciones, medicación)
 - [x] Módulo Recupero (home con stats, internaciones con detalle, buscar afiliado)
 - [x] Tests automatizados (73 tests — Unit + Feature contra MySQL real)
+- [x] Afiliados: PK `id` auto-increment + columna ESTADO (ACTIVO/BAJA) + bloqueo de nuevas autorizaciones para BAJA
 
 ## Tests automatizados
 
