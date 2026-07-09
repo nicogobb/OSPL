@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auditoria;
 
 use App\Http\Controllers\Controller;
 use App\Models\AutUrgente;
+use App\Models\Afiliado;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,6 +23,12 @@ class AutUrgenteController extends Controller
 
     public function store(Request $request)
     {
+        $afiliado = Afiliado::where('NRO_DOC', $request->NRO_DOC)->first();
+        if ($afiliado && $afiliado->isBaja()) {
+            return back()->withInput()
+                ->with('error', "El afiliado {$afiliado->APELLIDO_NOMBRE} está dado de baja. No se pueden cargar autorizaciones urgentes.");
+        }
+
         $user = Auth::user();
         AutUrgente::create(array_merge($request->except('_token'), [
             'USER_ID' => $user->id,

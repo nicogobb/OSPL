@@ -41,6 +41,12 @@ class AutorizacionController extends Controller
             'PRESTADOR'         => 'required|string',
         ]);
 
+        $afiliado = Afiliado::where('NRO_DOC', $request->NRO_DOC)->first();
+        if ($afiliado && $afiliado->isBaja()) {
+            return back()->withInput()
+                ->with('error', "El afiliado {$afiliado->APELLIDO_NOMBRE} está dado de baja. No se pueden cargar autorizaciones.");
+        }
+
         $user = Auth::user();
 
         $aut = Autorizacion::create([

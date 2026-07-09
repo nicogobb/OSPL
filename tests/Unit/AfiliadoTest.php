@@ -19,8 +19,8 @@ class AfiliadoTest extends TestCase
     {
         $a = new Afiliado();
         $this->assertEquals('afiliados', $a->getTable());
-        $this->assertEquals('NRO_DOC', $a->getKeyName());
-        $this->assertFalse($a->incrementing);
+        $this->assertEquals('id', $a->getKeyName());
+        $this->assertTrue($a->incrementing);
     }
 
     public function test_relacion_autorizaciones_existe(): void

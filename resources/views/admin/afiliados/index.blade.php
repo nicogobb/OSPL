@@ -14,12 +14,13 @@
                     <th>Provincia</th>
                     <th>Prestación</th>
                     <th>Teléfono</th>
+                    <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($afiliados as $a)
-                <tr>
+                <tr class="{{ $a->isBaja() ? 'table-secondary text-muted' : '' }}">
                     <td>{{ $a->NRO_DOC }}</td>
                     <td>{{ $a->APELLIDO_NOMBRE }}</td>
                     <td>{{ $a->CUIL }}</td>
@@ -27,10 +28,15 @@
                     <td>{{ $a->PRESTACION }}</td>
                     <td>{{ $a->CELULAR ?: $a->TELEFONO }}</td>
                     <td>
-                        <a href="{{ route('admin.afiliados.show', $a->NRO_DOC) }}" class="btn btn-sm btn-primary" title="Ver">
+                        <span class="badge badge-{{ $a->isActivo() ? 'success' : 'danger' }}">
+                            {{ $a->ESTADO }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ route('admin.afiliados.show', $a->id) }}" class="btn btn-sm btn-primary" title="Ver">
                             <i class='bx bx-show'></i>
                         </a>
-                        <a href="{{ route('admin.afiliados.edit', $a->NRO_DOC) }}" class="btn btn-sm btn-warning" title="Editar">
+                        <a href="{{ route('admin.afiliados.edit', $a->id) }}" class="btn btn-sm btn-warning" title="Editar">
                             <i class='bx bx-edit'></i>
                         </a>
                     </td>

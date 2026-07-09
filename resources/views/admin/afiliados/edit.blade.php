@@ -3,7 +3,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0"><i class='bx bx-edit'></i> Editar — {{ $afiliado->APELLIDO_NOMBRE }}</h2>
-    <a href="{{ route('admin.afiliados.show', $afiliado->NRO_DOC) }}" class="btn btn-secondary">
+    <a href="{{ route('admin.afiliados.show', $afiliado->id) }}" class="btn btn-secondary">
         <i class='bx bx-arrow-back'></i> Volver
     </a>
 </div>
@@ -80,6 +80,18 @@
                 </div>
             </div>
             <hr>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Estado del afiliado</label>
+                        <select name="ESTADO" class="form-control">
+                            <option value="ACTIVO" {{ old('ESTADO', $afiliado->ESTADO) === 'ACTIVO' ? 'selected' : '' }}>ACTIVO</option>
+                            <option value="BAJA"   {{ old('ESTADO', $afiliado->ESTADO) === 'BAJA'   ? 'selected' : '' }}>BAJA</option>
+                        </select>
+                        <small class="text-muted">Los afiliados dados de baja no pueden recibir nuevas autorizaciones.</small>
+                    </div>
+                </div>
+            </div>
             <div class="d-flex justify-content-end">
                 <button type="submit" class="btn btn-ospl">
                     <i class='bx bx-save'></i> Guardar cambios

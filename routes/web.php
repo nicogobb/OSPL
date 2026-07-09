@@ -45,6 +45,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/afiliados/{id}', [Admin\AfiliadoController::class, 'show'])->name('afiliados.show');
     Route::get('/afiliados/{id}/editar', [Admin\AfiliadoController::class, 'edit'])->name('afiliados.edit');
     Route::put('/afiliados/{id}', [Admin\AfiliadoController::class, 'update'])->name('afiliados.update');
+    Route::post('/afiliados/{id}/baja', [Admin\AfiliadoController::class, 'darDeBaja'])->name('afiliados.baja');
+    Route::post('/afiliados/{id}/reactivar', [Admin\AfiliadoController::class, 'reactivar'])->name('afiliados.reactivar');
     Route::delete('/afiliados/{id}', [Admin\AfiliadoController::class, 'destroy'])->name('afiliados.destroy');
     Route::get('/autorizaciones', [Admin\AutorizacionController::class, 'index'])->name('autorizaciones');
     Route::get('/autorizaciones/{id}', [Admin\AutorizacionController::class, 'show'])->name('autorizaciones.show');
@@ -117,7 +119,7 @@ Route::middleware(['auth', 'role:comun'])->prefix('comun')->name('comun.')->grou
 Route::middleware('auth')->get('/api/afiliados/buscar', function (\Illuminate\Http\Request $request) {
     $termino = $request->get('q', '');
     if (strlen($termino) < 2) return response()->json([]);
-    return \App\Models\Afiliado::buscar($termino)->limit(20)->get(['NRO_DOC', 'APELLIDO_NOMBRE', 'CUIL', 'CUIL_TITULAR', 'PRESTACION']);
+    return \App\Models\Afiliado::buscar($termino)->limit(20)->get(['NRO_DOC', 'APELLIDO_NOMBRE', 'CUIL', 'CUIL_TITULAR', 'PRESTACION', 'ESTADO']);
 })->name('api.afiliados.buscar');
 
 // Archivos (descarga/upload/eliminar — protegido por auth)

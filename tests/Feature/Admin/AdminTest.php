@@ -31,13 +31,13 @@ class AdminTest extends TestCase
 
     public function test_show_afiliado_existente(): void
     {
-        $nro_doc = \App\Models\Afiliado::value('NRO_DOC');
+        $id = \App\Models\Afiliado::value('id');
 
-        if (!$nro_doc) {
+        if (!$id) {
             $this->markTestSkipped('No hay afiliados en la BD.');
         }
 
-        $this->auth()->get("/admin/afiliados/{$nro_doc}")
+        $this->auth()->get("/admin/afiliados/{$id}")
              ->assertStatus(200);
     }
 

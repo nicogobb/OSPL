@@ -2,16 +2,46 @@
 @section('title', 'Detalle Afiliado')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
+    <div class="d-flex align-items-center">
+        <h2 class="page-title mb-0 mr-3"><i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
+        @if($afiliado->isBaja())
+            <span class="badge badge-danger" style="font-size:.85rem">BAJA</span>
+        @else
+            <span class="badge badge-success" style="font-size:.85rem">ACTIVO</span>
+        @endif
+    </div>
     <div>
-        <a href="{{ route('admin.afiliados.edit', $afiliado->NRO_DOC) }}" class="btn btn-warning mr-2">
+        <a href="{{ route('admin.afiliados.edit', $afiliado->id) }}" class="btn btn-warning mr-2">
             <i class='bx bx-edit'></i> Editar
         </a>
+        @if($afiliado->isActivo())
+        <form method="POST" action="{{ route('admin.afiliados.baja', $afiliado->id) }}" class="d-inline"
+              onsubmit="return confirm('¿Dar de baja a {{ addslashes($afiliado->APELLIDO_NOMBRE) }}? No podrán cargarse nuevas autorizaciones.')">
+            @csrf
+            <button type="submit" class="btn btn-danger mr-2">
+                <i class='bx bx-user-minus'></i> Dar de baja
+            </button>
+        </form>
+        @else
+        <form method="POST" action="{{ route('admin.afiliados.reactivar', $afiliado->id) }}" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-success mr-2">
+                <i class='bx bx-user-check'></i> Reactivar
+            </button>
+        </form>
+        @endif
         <a href="{{ route('admin.afiliados') }}" class="btn btn-secondary">
             <i class='bx bx-arrow-back'></i> Volver
         </a>
     </div>
 </div>
+
+@if($afiliado->isBaja())
+<div class="alert alert-danger">
+    <i class='bx bx-error-circle'></i>
+    Este afiliado está <strong>dado de baja</strong>. No se permiten nuevas autorizaciones, traslados ni urgentes.
+</div>
+@endif
 
 <div class="row">
     <div class="col-md-6 mb-3">
@@ -19,6 +49,7 @@
             <div class="card-header"><i class='bx bx-id-card'></i> Datos personales</div>
             <div class="card-body">
                 @foreach([
+                    'ID interno' => $afiliado->id,
                     'DNI' => $afiliado->NRO_DOC,
                     'CUIL' => $afiliado->CUIL,
                     'CUIL Titular' => $afiliado->CUIL_TITULAR,

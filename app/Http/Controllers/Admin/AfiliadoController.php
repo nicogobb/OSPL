@@ -33,9 +33,23 @@ class AfiliadoController extends Controller
         return redirect()->route('admin.afiliados.show', $id)->with('success', 'Afiliado actualizado.');
     }
 
+    public function darDeBaja($id)
+    {
+        $afiliado = Afiliado::findOrFail($id);
+        $afiliado->update(['ESTADO' => 'BAJA']);
+        return back()->with('success', "Afiliado {$afiliado->APELLIDO_NOMBRE} dado de baja.");
+    }
+
+    public function reactivar($id)
+    {
+        $afiliado = Afiliado::findOrFail($id);
+        $afiliado->update(['ESTADO' => 'ACTIVO']);
+        return back()->with('success', "Afiliado {$afiliado->APELLIDO_NOMBRE} reactivado.");
+    }
+
     public function destroy($id)
     {
         Afiliado::findOrFail($id)->delete();
-        return redirect()->route('admin.afiliados')->with('success', 'Afiliado dado de baja.');
+        return redirect()->route('admin.afiliados')->with('success', 'Afiliado eliminado del sistema.');
     }
 }
