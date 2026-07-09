@@ -3,11 +3,19 @@
 namespace App\Http\Controllers\Recupero;
 
 use App\Http\Controllers\Controller;
+use App\Models\Internacion;
+use App\Models\Autorizacion;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('recupero.home');
+        $stats = [
+            'internaciones'   => Internacion::count(),
+            'autorizaciones'  => Autorizacion::count(),
+            'autorizadas'     => Autorizacion::where('ESTADO', 'autorizada')->count(),
+            'finalizadas'     => Autorizacion::where('ESTADO', 'FINALIZADO')->count(),
+        ];
+        return view('recupero.home', compact('stats'));
     }
 }

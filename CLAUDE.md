@@ -97,6 +97,6 @@ Mutations:
 - [x] Módulo Auditoria (urgentes — create/show/index)
 - [x] Gestión de usuarios (admin — create/edit/index)
 - [x] Traslados (create/index)
-- [ ] Módulo Liquidaciones (solo home)
-- [ ] Módulo Recupero (solo home)
+- [x] Módulo Liquidaciones (home con stats, autorizaciones, traslados, internaciones, medicación)
+- [x] Módulo Recupero (home con stats, internaciones con detalle, buscar afiliado)
 - [ ] Tests automatizados

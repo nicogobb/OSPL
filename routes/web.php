@@ -10,6 +10,12 @@ use App\Http\Controllers\Auditoria;
 use App\Http\Controllers\SaludMental;
 use App\Http\Controllers\Liquidaciones;
 use App\Http\Controllers\Recupero;
+use App\Http\Controllers\Liquidaciones\AutorizacionController as LiqAutorizacionController;
+use App\Http\Controllers\Liquidaciones\TrasladoController as LiqTrasladoController;
+use App\Http\Controllers\Liquidaciones\InternacionController as LiqInternacionController;
+use App\Http\Controllers\Liquidaciones\MedicacionController as LiqMedicacionController;
+use App\Http\Controllers\Recupero\InternacionController as RecInternacionController;
+use App\Http\Controllers\Recupero\AfiliadoController as RecAfiliadoController;
 use App\Http\Controllers\Comun;
 
 // Login / logout
@@ -85,11 +91,20 @@ Route::middleware(['auth', 'role:saludmental'])->prefix('saludmental')->name('sa
 // Liquidaciones
 Route::middleware(['auth', 'role:liquidaciones'])->prefix('liquidaciones')->name('liquidaciones.')->group(function () {
     Route::get('/home', [Liquidaciones\HomeController::class, 'index'])->name('home');
+    Route::get('/autorizaciones', [LiqAutorizacionController::class, 'index'])->name('autorizaciones');
+    Route::get('/autorizaciones/{id}', [LiqAutorizacionController::class, 'show'])->name('autorizaciones.show');
+    Route::get('/traslados', [LiqTrasladoController::class, 'index'])->name('traslados');
+    Route::get('/internaciones', [LiqInternacionController::class, 'index'])->name('internaciones');
+    Route::get('/medicacion', [LiqMedicacionController::class, 'index'])->name('medicacion');
 });
 
 // Recupero
 Route::middleware(['auth', 'role:recupero'])->prefix('recupero')->name('recupero.')->group(function () {
     Route::get('/home', [Recupero\HomeController::class, 'index'])->name('home');
+    Route::get('/internaciones', [RecInternacionController::class, 'index'])->name('internaciones');
+    Route::get('/internaciones/{id}', [RecInternacionController::class, 'show'])->name('internaciones.show');
+    Route::get('/afiliados', [RecAfiliadoController::class, 'index'])->name('afiliados');
+    Route::get('/afiliados/{nro_doc}', [RecAfiliadoController::class, 'show'])->name('afiliados.show');
 });
 
 // Comun (portal afiliado)

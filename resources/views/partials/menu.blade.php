@@ -63,11 +63,31 @@
     <a href="{{ route('liquidaciones.home') }}" class="nav-link {{ request()->routeIs('liquidaciones.home') ? 'active' : '' }}">
         <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
     </a>
+    <div class="sidebar-section">Liquidaciones</div>
+    <a href="{{ route('liquidaciones.autorizaciones') }}" class="nav-link {{ request()->routeIs('liquidaciones.autorizaciones*') ? 'active' : '' }}">
+        <i class='bx bx-file'></i><span class="nav-text">Autorizaciones</span>
+    </a>
+    <a href="{{ route('liquidaciones.traslados') }}" class="nav-link {{ request()->routeIs('liquidaciones.traslados*') ? 'active' : '' }}">
+        <i class='bx bx-car'></i><span class="nav-text">Traslados</span>
+    </a>
+    <a href="{{ route('liquidaciones.internaciones') }}" class="nav-link {{ request()->routeIs('liquidaciones.internaciones*') ? 'active' : '' }}">
+        <i class='bx bx-bed'></i><span class="nav-text">Internaciones</span>
+    </a>
+    <a href="{{ route('liquidaciones.medicacion') }}" class="nav-link {{ request()->routeIs('liquidaciones.medicacion*') ? 'active' : '' }}">
+        <i class='bx bx-capsule'></i><span class="nav-text">Medicación</span>
+    </a>
 
 @elseif($role === 'recupero')
     <div class="sidebar-section">General</div>
     <a href="{{ route('recupero.home') }}" class="nav-link {{ request()->routeIs('recupero.home') ? 'active' : '' }}">
         <i class='bx bx-home'></i><span class="nav-text">Inicio</span>
+    </a>
+    <div class="sidebar-section">Recupero</div>
+    <a href="{{ route('recupero.internaciones') }}" class="nav-link {{ request()->routeIs('recupero.internaciones*') ? 'active' : '' }}">
+        <i class='bx bx-bed'></i><span class="nav-text">Internaciones</span>
+    </a>
+    <a href="{{ route('recupero.afiliados') }}" class="nav-link {{ request()->routeIs('recupero.afiliados*') ? 'active' : '' }}">
+        <i class='bx bx-search'></i><span class="nav-text">Buscar Afiliado</span>
     </a>
 
 @elseif($role === 'comun')
