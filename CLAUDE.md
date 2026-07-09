@@ -99,4 +99,24 @@ Mutations:
 - [x] Traslados (create/index)
 - [x] Módulo Liquidaciones (home con stats, autorizaciones, traslados, internaciones, medicación)
 - [x] Módulo Recupero (home con stats, internaciones con detalle, buscar afiliado)
-- [ ] Tests automatizados
+- [x] Tests automatizados (73 tests — Unit + Feature contra MySQL real)
+
+## Tests automatizados
+
+Correr: `php artisan test`
+
+La suite usa MySQL (base `OSPL`) con `DatabaseTransactions` en los feature tests — sin datos permanentes.
+
+### Unit (sin DB)
+- `UserTest` — `hasRole`, `isAdmin`, `isPrimerLogin`
+- `AutorizacionTest` — scopes `pendientes`/`autorizadas`, tabla y PK
+- `AfiliadoTest` — scope `buscar`, PK string, relación `hasMany`
+
+### Feature (contra MySQL OSPL)
+- `Auth/LoginTest` — login por rol, credenciales inválidas, primer login, logout, sin sesión
+- `Auth/RoleAccessTest` — cada rol accede a su módulo, acceso cruzado devuelve 403
+- `Admin/AdminTest` — home, afiliados, autorizaciones, crear usuario
+- `Liquidaciones/LiquidacionesTest` — home, listados con filtros, show/404
+- `Recupero/RecuperoTest` — home, internaciones, búsqueda de afiliados, show/404
+
+> **Nota:** el `whereHas` entre `internaciones` (utf8mb3_spanish2_ci) y `afiliados` (utf8mb3_general_ci) causa error de colación MySQL. Los controllers de internaciones usan `whereIn` con DNIs pre-consultados para evitarlo.
