@@ -57,6 +57,7 @@ php artisan key:generate
 
 Editar `.env`:
 ```env
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=OSPL
@@ -221,7 +222,12 @@ post_max_size = 30M
 
 ---
 
+## Landing page
+
+Cuando alguien accede al dominio raíz (sin subdominio de tenant), se muestra una landing page de marketing en `resources/views/landing.blade.php`. Incluye descripción de módulos, ventajas y CTA de contacto.
+
 ## Documentación interna
 
 - `CLAUDE.md` — guía técnica detallada para desarrollo (excluido del repo vía `.gitignore`)
 - `TESTING.md` — plan de testing manual comparado con el sistema legacy (excluido del repo)
+- `AWS_DEPLOY_PLAN.md` — guía paso a paso del deploy en AWS (excluido del repo)
