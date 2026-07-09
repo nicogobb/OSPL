@@ -31,15 +31,26 @@ function buscarAfiliado() {
             $('#searchResults').html('<div class="alert alert-info">No se encontraron afiliados para "<strong>' + q + '</strong>".</div>');
             return;
         }
-        let html = '<div class="card shadow-sm"><div class="card-body p-0"><table class="table table-hover mb-0" id="tablaResultados"><thead><tr><th>DNI</th><th>Nombre y Apellido</th><th>CUIL</th><th>Acción</th></tr></thead><tbody>';
+        let html = '<div class="card shadow-sm"><div class="card-body p-0"><table class="table table-hover mb-0" id="tablaResultados"><thead><tr><th>DNI</th><th>Nombre y Apellido</th><th>CUIL</th><th>Estado</th><th>Acción</th></tr></thead><tbody>';
         data.forEach(a => {
-            html += `<tr>
+            const baja    = a.ESTADO === 'BAJA';
+            const rowCls  = baja ? 'table-secondary text-muted' : '';
+            const badge   = baja
+                ? `<span class="badge badge-danger">BAJA</span>`
+                : `<span class="badge badge-success">ACTIVO</span>`;
+            const btn     = baja
+                ? `<a href="{{ url('autorizaciones/afiliados') }}/${a.NRO_DOC}" class="btn btn-sm btn-secondary">
+                       <i class='bx bx-show'></i> Ver historial
+                   </a>`
+                : `<a href="{{ url('autorizaciones/afiliados') }}/${a.NRO_DOC}" class="btn btn-sm btn-primary">
+                       <i class='bx bx-show'></i> Ver autorizaciones
+                   </a>`;
+            html += `<tr class="${rowCls}">
                 <td>${a.NRO_DOC}</td>
                 <td>${a.APELLIDO_NOMBRE ?? ''}</td>
                 <td>${a.CUIL ?? ''}</td>
-                <td><a href="{{ url('autorizaciones/afiliados') }}/${a.NRO_DOC}" class="btn btn-sm btn-primary">
-                    <i class='bx bx-show'></i> Ver autorizaciones
-                </a></td>
+                <td>${badge}</td>
+                <td>${btn}</td>
             </tr>`;
         });
         html += '</tbody></table></div></div>';

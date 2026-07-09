@@ -20,15 +20,20 @@
     <div class="card-body p-0">
         <table class="table table-hover mb-0" id="tablaAfiliados">
             <thead>
-                <tr><th>DNI</th><th>Nombre</th><th>CUIL</th><th>Prestación</th><th>Acciones</th></tr>
+                <tr><th>DNI</th><th>Nombre</th><th>CUIL</th><th>Prestación</th><th>Estado</th><th>Acciones</th></tr>
             </thead>
             <tbody>
                 @forelse($afiliados as $a)
-                <tr>
+                <tr class="{{ $a->isBaja() ? 'table-secondary text-muted' : '' }}">
                     <td>{{ $a->NRO_DOC }}</td>
                     <td>{{ $a->APELLIDO_NOMBRE }}</td>
                     <td>{{ $a->CUIL }}</td>
                     <td>{{ $a->PRESTACION }}</td>
+                    <td>
+                        <span class="badge badge-{{ $a->isActivo() ? 'success' : 'danger' }}">
+                            {{ $a->ESTADO }}
+                        </span>
+                    </td>
                     <td>
                         <a href="{{ route('recupero.afiliados.show', $a->NRO_DOC) }}" class="btn btn-sm btn-primary">
                             <i class='bx bx-show'></i> Ver
@@ -36,7 +41,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="5" class="text-center text-muted py-3">Sin resultados para "{{ request('q') }}"</td></tr>
+                <tr><td colspan="6" class="text-center text-muted py-3">Sin resultados para "{{ request('q') }}"</td></tr>
                 @endforelse
             </tbody>
         </table>

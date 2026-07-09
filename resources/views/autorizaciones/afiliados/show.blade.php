@@ -2,19 +2,35 @@
 @section('title', 'Afiliado')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0">
-        <i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}
-        <small class="text-muted" style="font-size:.65em">DNI {{ $afiliado->NRO_DOC }}</small>
-    </h2>
+    <div class="d-flex align-items-center">
+        <h2 class="page-title mb-0 mr-2">
+            <i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}
+            <small class="text-muted" style="font-size:.65em">DNI {{ $afiliado->NRO_DOC }}</small>
+        </h2>
+        @if($afiliado->isBaja())
+            <span class="badge badge-danger" style="font-size:.85rem">BAJA</span>
+        @else
+            <span class="badge badge-success" style="font-size:.85rem">ACTIVO</span>
+        @endif
+    </div>
     <div>
+        @if($afiliado->isActivo())
         <a href="{{ route('autorizaciones.nueva') }}?dni={{ $afiliado->NRO_DOC }}" class="btn btn-ospl mr-2">
             <i class='bx bx-plus'></i> Nueva autorización
         </a>
+        @endif
         <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-secondary">
             <i class='bx bx-arrow-back'></i> Volver
         </a>
     </div>
 </div>
+
+@if($afiliado->isBaja())
+<div class="alert alert-danger">
+    <i class='bx bx-error-circle'></i>
+    Este afiliado está <strong>dado de baja</strong>. No se pueden cargar nuevas autorizaciones ni traslados.
+</div>
+@endif
 
 <div class="row mb-3">
     <div class="col-md-4">

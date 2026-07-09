@@ -5,8 +5,19 @@
     <a href="{{ route('recupero.afiliados') }}" class="btn btn-sm btn-outline-secondary mr-2">
         <i class='bx bx-arrow-back'></i>
     </a>
-    <h2 class="page-title mb-0"><i class='bx bx-id-card'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
+    <h2 class="page-title mb-0 mr-2"><i class='bx bx-id-card'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
+    @if($afiliado->isBaja())
+        <span class="badge badge-danger" style="font-size:.85rem">BAJA</span>
+    @else
+        <span class="badge badge-success" style="font-size:.85rem">ACTIVO</span>
+    @endif
 </div>
+
+@if($afiliado->isBaja())
+<div class="alert alert-danger">
+    <i class='bx bx-error-circle'></i> Este afiliado está <strong>dado de baja</strong>.
+</div>
+@endif
 
 <div class="row mb-3">
     <div class="col-md-4">
