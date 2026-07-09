@@ -60,6 +60,23 @@ storage/app/autorizaciones/internacion/{ID}/
 - Controladores organizados por módulo en `app/Http/Controllers/{Modulo}/`
 - Vistas en `resources/views/{modulo}/`
 
+## GraphQL API (Lighthouse)
+
+Endpoint: `POST /graphql` — sin autenticación requerida por ahora.
+GraphiQL IDE: `GET /graphiql` (solo en APP_ENV=local).
+Schema: `graphql/schema.graphql`
+Resolvers custom: `app/GraphQL/Mutations/`
+
+Queries disponibles:
+- `autorizaciones(ESTADO, NRO_DOC, first, page)` — paginado, filtros opcionales
+- `autorizacion(ID_DOCUMENTO)` — detalle + afiliado anidado
+- `afiliados(search, first, page)` — busca por nombre/DNI/CUIL
+- `afiliado(NRO_DOC)` — detalle + autorizaciones anidadas
+- `autorizacionesPendientes` — todas las pendientes
+
+Mutations:
+- `updateEstadoAutorizacion(ID_DOCUMENTO, ESTADO, MOTIVO_RECHAZO?, AUDITOR?)` — cambia estado y devuelve el objeto actualizado
+
 ## Estado actual de la migración
 - [x] Configuración base Laravel + MySQL
 - [x] Modelos Eloquent (Afiliado, Autorizacion, AutUrgente, Traslado, Turno, etc.)
@@ -70,6 +87,7 @@ storage/app/autorizaciones/internacion/{ID}/
 - [x] Layout Blade + Bootstrap (colores corporativos #274156 / #1c6e8c)
 - [x] Menú lateral por rol
 - [x] Vistas home básicas de cada módulo
+- [x] API GraphQL con Lighthouse (queries + mutation, relaciones anidadas, paginación)
 - [ ] Vista y lógica completa de autorizaciones (create/show/edit)
 - [ ] Vista y lógica de afiliados (buscar/detalles)
 - [ ] Integración Mail facade para emails
