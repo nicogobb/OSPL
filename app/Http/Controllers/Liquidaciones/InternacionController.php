@@ -13,9 +13,12 @@ class InternacionController extends Controller
         $query = Internacion::with('afiliado')->orderBy('ID', 'desc');
 
         if ($request->filled('q')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('NRO_DOC', 'like', '%' . $request->q . '%')
-                  ->orWhereHas('afiliado', fn($a) => $a->where('APELLIDO_NOMBRE', 'like', '%' . $request->q . '%'));
+            $termino = $request->q;
+            $docs = \App\Models\Afiliado::where('APELLIDO_NOMBRE', 'like', "%{$termino}%")
+                ->pluck('NRO_DOC');
+            $query->where(function ($q) use ($termino, $docs) {
+                $q->where('NRO_DOC', 'like', "%{$termino}%")
+                  ->orWhereIn('NRO_DOC', $docs);
             });
         }
 
