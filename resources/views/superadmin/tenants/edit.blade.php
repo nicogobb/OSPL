@@ -1,0 +1,118 @@
+@extends('superadmin.layout')
+@section('title', 'Editar — ' . $tenant->name)
+
+@section('content')
+<div class="row justify-content-center">
+<div class="col-md-8">
+<div class="card shadow-sm">
+    <div class="card-header font-weight-bold">Editar tenant: {{ $tenant->name }}</div>
+    <div class="card-body">
+        <form method="POST" action="{{ route('superadmin.tenants.update', $tenant->id) }}">
+            @csrf @method('PUT')
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Nombre <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control" value="{{ old('name', $tenant->name) }}" required>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label>Slug <small class="text-muted">(solo lectura)</small></label>
+                        <input type="text" class="form-control" value="{{ $tenant->slug }}" disabled>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select name="is_active" class="form-control">
+                            <option value="1" {{ $tenant->is_active ? 'selected' : '' }}>Activo</option>
+                            <option value="0" {{ !$tenant->is_active ? 'selected' : '' }}>Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Base de datos MySQL</label>
+                <input type="text" name="database" class="form-control" value="{{ old('database', $tenant->database) }}" required>
+            </div>
+
+            <hr>
+            <h6 class="text-muted mb-3">Email</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Dirección remitente</label>
+                        <input type="email" name="mail_from_address" class="form-control"
+                               value="{{ old('mail_from_address', $tenant->config('mail.from_address')) }}">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Nombre remitente</label>
+                        <input type="text" name="mail_from_name" class="form-control"
+                               value="{{ old('mail_from_name', $tenant->config('mail.from_name')) }}">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Password SMTP <small class="text-muted">(dejar vacío para no cambiar)</small></label>
+                <input type="password" name="mail_password" class="form-control" autocomplete="new-password">
+            </div>
+
+            <hr>
+            <h6 class="text-muted mb-3">Branding</h6>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Color primario</label>
+                        <div class="d-flex align-items-center">
+                            <input type="color" name="color_primary" class="mr-2"
+                                   value="{{ old('color_primary', $tenant->config('branding.color_primary', '#274156')) }}">
+                            <input type="text" class="form-control form-control-sm"
+                                   value="{{ $tenant->config('branding.color_primary', '#274156') }}" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Color secundario</label>
+                        <div class="d-flex align-items-center">
+                            <input type="color" name="color_secondary" class="mr-2"
+                                   value="{{ old('color_secondary', $tenant->config('branding.color_secondary', '#1c6e8c')) }}">
+                            <input type="text" class="form-control form-control-sm"
+                                   value="{{ $tenant->config('branding.color_secondary', '#1c6e8c') }}" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <h6 class="text-muted mb-3">Módulos habilitados</h6>
+            <div class="row">
+                @foreach(['autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'] as $mod)
+                <div class="col-md-4 mb-2">
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" id="mod_{{ $mod }}"
+                               name="module_{{ $mod }}" value="1"
+                               {{ $tenant->config("modules.{$mod}", true) ? 'checked' : '' }}>
+                        <label class="custom-control-label text-capitalize" for="mod_{{ $mod }}">{{ $mod }}</label>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ route('superadmin.tenants.show', $tenant->id) }}" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-za">
+                    <i class='bx bx-save'></i> Guardar cambios
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+</div>
+@endsection

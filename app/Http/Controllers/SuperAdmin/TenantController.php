@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Http\Controllers\SuperAdmin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Tenant;
+use Illuminate\Http\Request;
+
+class TenantController extends Controller
+{
+    public function index()
+    {
+        $tenants = Tenant::on('landlord')->orderBy('name')->get();
+        return view('superadmin.tenants.index', compact('tenants'));
+    }
+
+    public function create()
+    {
+        return view('superadmin.tenants.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name'     => 'required|string|max:255',
+            'slug'     => 'required|string|alpha_dash|max:63|unique:landlord.tenants,slug',
+            'database' => 'required|string|max:63',
+        ], [
+            'slug.unique'    => 'Ya existe un tenant con ese slug.',
+            'slug.alpha_dash'=> 'El slug solo puede contener letras, números, guiones y guiones bajos.',
+        ]);
+
+        $tenant = Tenant::on('landlord')->create([
+            'name'      => $request->name,
+            'slug'      => strtolower($request->slug),
+            'database'  => $request->database,
+            'config'    => $this->defaultConfig($request),
+            'is_active' => true,
+        ]);
+
+        return redirect()->route('superadmin.tenants.show', $tenant->id)
+            ->with('success', "Tenant \"{$tenant->name}\" creado. Ejecutá: php artisan tenant:provision {$tenant->slug}");
+    }
+
+    public function show(Tenant $tenant)
+    {
+        return view('superadmin.tenants.show', compact('tenant'));
+    }
+
+    public function edit(Tenant $tenant)
+    {
+        return view('superadmin.tenants.edit', compact('tenant'));
+    }
+
+    public function update(Request $request, Tenant $tenant)
+    {
+        $request->validate([
+            'name'     => 'required|string|max:255',
+            'database' => 'required|string|max:63',
+        ]);
+
+        $config = $tenant->config ?? [];
+
+        // Actualizar config desde formulario
+        data_set($config, 'mail.from_address', $request->mail_from_address);
+        data_set($config, 'mail.from_name',    $request->mail_from_name);
+        data_set($config, 'mail.password',     $request->mail_password ?: data_get($config, 'mail.password'));
+        data_set($config, 'branding.color_primary',   $request->color_primary   ?: '#274156');
+        data_set($config, 'branding.color_secondary', $request->color_secondary ?: '#1c6e8c');
+
+        $modules = [];
+        foreach (['autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'] as $mod) {
+            $modules[$mod] = $request->boolean("module_{$mod}", true);
+        }
+        data_set($config, 'modules', $modules);
+
+        $tenant->update([
+            'name'      => $request->name,
+            'database'  => $request->database,
+            'is_active' => $request->boolean('is_active', true),
+            'config'    => $config,
+        ]);
+
+        return redirect()->route('superadmin.tenants.show', $tenant->id)
+            ->with('success', 'Tenant actualizado.');
+    }
+
+    public function destroy(Tenant $tenant)
+    {
+        $name = $tenant->name;
+        $tenant->delete();
+        return redirect()->route('superadmin.tenants')
+            ->with('success', "Tenant \"{$name}\" eliminado del registro. La base de datos no fue borrada.");
+    }
+
+    private function defaultConfig(Request $request): array
+    {
+        return [
+            'mail' => [
+                'from_address' => $request->mail_from_address ?? '',
+                'from_name'    => $request->name,
+                'password'     => '',
+            ],
+            'branding' => [
+                'color_primary'   => '#274156',
+                'color_secondary' => '#1c6e8c',
+            ],
+            'modules' => [
+                'autorizaciones' => true,
+                'auditoria'      => true,
+                'saludmental'    => true,
+                'liquidaciones'  => true,
+                'recupero'       => true,
+                'comun'          => true,
+            ],
+        ];
+    }
+}

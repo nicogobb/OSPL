@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Tenant extends Model
+{
+    protected $connection = 'landlord';
+    protected $table      = 'tenants';
+
+    protected $fillable = [
+        'name', 'slug', 'database', 'config', 'is_active',
+    ];
+
+    protected $casts = [
+        'config'    => 'array',
+        'is_active' => 'boolean',
+    ];
+
+    // Leer una clave del JSON de configuración del tenant
+    public function config(string $key, mixed $default = null): mixed
+    {
+        return data_get($this->config ?? [], $key, $default);
+    }
+
+    // URL pública principal del tenant
+    public function url(): string
+    {
+        $base = config('tenancy.base_domain', 'zenda.com.ar');
+        return "https://{$this->slug}.{$base}";
+    }
+}

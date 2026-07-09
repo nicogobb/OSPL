@@ -17,6 +17,7 @@ use App\Http\Controllers\Liquidaciones\MedicacionController as LiqMedicacionCont
 use App\Http\Controllers\Recupero\InternacionController as RecInternacionController;
 use App\Http\Controllers\Recupero\AfiliadoController as RecAfiliadoController;
 use App\Http\Controllers\Comun;
+use App\Http\Controllers\SuperAdmin;
 
 // Login / logout
 Route::get('/', [AuthController::class, 'showLogin'])->name('login');
@@ -136,4 +137,22 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/pdf/autorizacion/{id}', [PdfController::class, 'autorizacion'])->name('pdf.autorizacion');
     Route::get('/pdf/urgente/{id}', [PdfController::class, 'urgente'])->name('pdf.urgente');
+});
+
+// Super-admin (panel del desarrollador — autenticación propia, sin tenant middleware)
+Route::prefix('superadmin')->name('superadmin.')->group(function () {
+    Route::get('/login', [SuperAdmin\AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [SuperAdmin\AuthController::class, 'login'])->name('login.post');
+    Route::post('/logout', [SuperAdmin\AuthController::class, 'logout'])->name('logout');
+
+    Route::middleware('superadmin')->group(function () {
+        Route::get('/', [SuperAdmin\DashboardController::class, 'index'])->name('home');
+        Route::get('/tenants', [SuperAdmin\TenantController::class, 'index'])->name('tenants');
+        Route::get('/tenants/nuevo', [SuperAdmin\TenantController::class, 'create'])->name('tenants.create');
+        Route::post('/tenants', [SuperAdmin\TenantController::class, 'store'])->name('tenants.store');
+        Route::get('/tenants/{tenant}', [SuperAdmin\TenantController::class, 'show'])->name('tenants.show');
+        Route::get('/tenants/{tenant}/editar', [SuperAdmin\TenantController::class, 'edit'])->name('tenants.edit');
+        Route::put('/tenants/{tenant}', [SuperAdmin\TenantController::class, 'update'])->name('tenants.update');
+        Route::delete('/tenants/{tenant}', [SuperAdmin\TenantController::class, 'destroy'])->name('tenants.destroy');
+    });
 });
