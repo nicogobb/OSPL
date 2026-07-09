@@ -33,8 +33,13 @@ class Afiliado extends Model
 
     public function scopeBuscar($query, string $termino)
     {
-        return $query->where('APELLIDO_NOMBRE', 'like', "%{$termino}%")
-                     ->orWhere('NRO_DOC', 'like', "%{$termino}%")
-                     ->orWhere('CUIL', 'like', "%{$termino}%");
+        // Búsqueda por DNI/CUIL: usa el índice NRO_DOC (PK) directamente
+        if (is_numeric($termino)) {
+            return $query->where('NRO_DOC', 'like', "{$termino}%")
+                         ->orWhere('CUIL', 'like', "{$termino}%");
+        }
+
+        // Búsqueda por nombre: usa el índice FULLTEXT en vez de LIKE '%..%'
+        return $query->whereRaw('MATCH(APELLIDO_NOMBRE) AGAINST(? IN BOOLEAN MODE)', ["+{$termino}*"]);
     }
 }
