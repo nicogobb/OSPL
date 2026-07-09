@@ -9,6 +9,9 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
+        if (!app('tenancy')->initialized()) {
+            return view('landing');
+        }
         if (Auth::check()) {
             return redirect()->route(Auth::user()->role . '.home');
         }
