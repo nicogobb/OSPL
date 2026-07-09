@@ -8,12 +8,25 @@ Migración del sistema OSPL (Obra Social) de PHP procedural a Laravel 13. El sis
 - MySQL (base de datos `OSPL` existente)
 - Blade + Bootstrap 4.6
 - DataTables 1.13
+- phpoffice/phpspreadsheet ^5.8 (importación de Excel)
+
+## Configuración PHP local (desarrollo)
+Archivo: `/usr/local/etc/php/8.5/php.ini`
+
+| Directiva | Valor |
+|---|---|
+| `memory_limit` | 512M |
+| `upload_max_filesize` | 25M |
+| `post_max_size` | 30M |
+
+PhpSpreadsheet necesita memoria elevada para procesar archivos .xlsx/.xls grandes. El `AfiliadoSyncController` fuerza `ini_set('memory_limit', '512M')` como respaldo.
 
 ## Base de datos
 - Host: localhost:3306 (root, sin password)
 - DB: `OSPL` (25 tablas, datos de producción del sistema anterior)
 - Las tablas ya existen — NO correr `php artisan migrate` sobre todas las migraciones, ya que las tablas del dominio existen.
 - Solo se crearon las tablas de sistema de Laravel: `cache`, `jobs`, `sessions`, `migrations`
+- Migraciones de dominio aplicadas con `--path=database/migrations/<archivo>`
 
 ## Autenticación
 - Login por `username` (no email)
@@ -51,6 +64,7 @@ storage/app/autorizaciones/hc/{ID}/     ← historia clínica
 storage/app/autorizaciones/traslados/{ID}/
 storage/app/autorizaciones/urgentes/{ID}/
 storage/app/autorizaciones/internacion/{ID}/
+storage/app/sync/{uuid}.xlsx            ← archivos temporales del sync (se eliminan tras aplicar)
 ```
 
 ## Tabla afiliados
@@ -64,7 +78,57 @@ Métodos del modelo `Afiliado`:
 - `isActivo()` / `isBaja()` — retornan bool
 - `scopeActivos($query)` — filtra por ESTADO='ACTIVO'
 
-Todos los links y rutas que referencian un afiliado usan `$afiliado->id` (no `NRO_DOC`).
+### Convención de rutas por módulo
+
+| Módulo | Parámetro de ruta | Ejemplo |
+|---|---|---|
+| admin | `$afiliado->id` (entero) | `/admin/afiliados/42` |
+| autorizaciones | `NRO_DOC` (string) | `/autorizaciones/afiliados/12345678` |
+| recupero | `NRO_DOC` (string) | `/recupero/afiliados/12345678` |
+
+### Campos NOT NULL sin default en `afiliados`
+`EMAIL`, `ESTADO_CIVIL`, `NACIONALIDAD`, `PROVINCIA`, `FECHA_ALTA`, `PRESTACION`
+
+Al crear afiliados nuevos (vía sync), se pasan `''` como defaults para estos campos si el Excel no los trae.
+
+### Fechas en la tabla
+`FECHA_NACIMIENTO`, `FECHA_ALTA`, `FECHA_EDICION`, `TS_BEGIN` se almacenan como `varchar` en formato `d/m/Y`. PhpSpreadsheet con `setReadDataOnly(true)` devuelve seriales numéricos de Excel (ej: 22916); el `AfiliadoSyncController` los convierte con `PhpSpreadsheet\Shared\Date::excelToDateTimeObject()`.
+
+## Sincronización mensual de afiliados
+
+**Controller:** `app/Http/Controllers/Admin/AfiliadoSyncController.php`
+
+**Rutas:**
+```
+GET  /admin/afiliados/sync           → admin.afiliados.sync
+POST /admin/afiliados/sync/preview   → admin.afiliados.sync.preview
+POST /admin/afiliados/sync/apply     → admin.afiliados.sync.apply
+```
+(Declaradas antes de `/afiliados/{id}` para evitar conflicto de ruteo.)
+
+**Flujo:**
+1. Admin sube un `.xlsx` o `.xls` con la nómina mensual.
+2. `preview()` parsea el archivo, lo guarda en `storage/local/sync/{uuid}.xlsx` y construye 3 listas:
+   - **Nuevos** — DNI en el Excel pero no en la BD → se insertan automáticamente al aplicar.
+   - **Actualizados** — DNI en ambos, con diferencias en campos clave → se sobreescriben al aplicar.
+   - **Candidatos a baja** — ACTIVO en la BD pero ausente del Excel → checkboxes para que el admin confirme individualmente.
+3. `apply()` re-parsea el archivo temporal, aplica los cambios y elimina el archivo.
+
+**Detección de columnas:** el controller normaliza los encabezados (mayúsculas, sin tildes, sin separadores) y los compara contra alias predefinidos. La única columna obligatoria es la de DNI (`NRO_DOC`, `DNI`, `DOCUMENTO`, etc.).
+
+**Campos cubiertos por el mapper:**
+`NRO_DOC`, `APELLIDO_NOMBRE`, `CUIL`, `CUIL_TITULAR`, `PARENTESCO`, `SEXO`, `FECHA_NACIMIENTO`, `DOMICILIO`, `DEPARTAMENTO`, `PROVINCIA`, `TELEFONO`, `CELULAR`, `CELULAR2`, `EMAIL`, `PRESTACION`, `FECHA_ALTA`, `ESTADO_CIVIL`, `NACIONALIDAD`
+
+## Visualización del ESTADO en los módulos
+
+| Módulo | Búsqueda | Perfil |
+|---|---|---|
+| admin | Badge + fila gris para BAJA | Badge, alerta roja, botones dar de baja / reactivar |
+| autorizaciones | Badge + fila gris para BAJA, botón "Ver historial" | Badge, alerta roja, sin botón "Nueva autorización" |
+| recupero | Badge + fila gris para BAJA | Badge, alerta roja |
+| comun | — | Aviso amarillo al afiliado para que contacte a la OS |
+
+La API AJAX de búsqueda (`/api/afiliados/buscar`) devuelve el campo `ESTADO` para que los resultados en JS puedan diferenciar visualmente.
 
 ## Convenciones
 - Los campos de tablas legacy van en MAYÚSCULAS (NRO_DOC, APELLIDO_NOMBRE, etc.)
@@ -96,7 +160,7 @@ Mutations:
 - [x] Middleware CheckRole
 - [x] AuthController (login/logout/cambio de contraseña)
 - [x] Md5UserProvider (compatibilidad con passwords legacy)
-- [x] Rutas (47 rutas definidas para todos los módulos)
+- [x] Rutas (~55 rutas para todos los módulos)
 - [x] Layout Blade + Bootstrap (colores corporativos #274156 / #1c6e8c)
 - [x] Menú lateral por rol
 - [x] Vistas home básicas de cada módulo
@@ -114,6 +178,8 @@ Mutations:
 - [x] Módulo Recupero (home con stats, internaciones con detalle, buscar afiliado)
 - [x] Tests automatizados (73 tests — Unit + Feature contra MySQL real)
 - [x] Afiliados: PK `id` auto-increment + columna ESTADO (ACTIVO/BAJA) + bloqueo de nuevas autorizaciones para BAJA
+- [x] Sincronización mensual de afiliados desde Excel (preview + apply con checkboxes para bajas)
+- [x] ESTADO BAJA visible en todos los módulos (badge, alerta, restricción de acciones)
 
 ## Tests automatizados
 
@@ -124,13 +190,13 @@ La suite usa MySQL (base `OSPL`) con `DatabaseTransactions` en los feature tests
 ### Unit (sin DB)
 - `UserTest` — `hasRole`, `isAdmin`, `isPrimerLogin`
 - `AutorizacionTest` — scopes `pendientes`/`autorizadas`, tabla y PK
-- `AfiliadoTest` — scope `buscar`, PK string, relación `hasMany`
+- `AfiliadoTest` — scope `buscar`, PK entero `id`, relación `hasMany`
 
 ### Feature (contra MySQL OSPL)
 - `Auth/LoginTest` — login por rol, credenciales inválidas, primer login, logout, sin sesión
 - `Auth/RoleAccessTest` — cada rol accede a su módulo, acceso cruzado devuelve 403
-- `Admin/AdminTest` — home, afiliados, autorizaciones, crear usuario
+- `Admin/AdminTest` — home, afiliados (por `id`), autorizaciones, crear usuario
 - `Liquidaciones/LiquidacionesTest` — home, listados con filtros, show/404
 - `Recupero/RecuperoTest` — home, internaciones, búsqueda de afiliados, show/404
 
-> **Nota:** el `whereHas` entre `internaciones` (utf8mb3_spanish2_ci) y `afiliados` (utf8mb3_general_ci) causa error de colación MySQL. Los controllers de internaciones usan `whereIn` con DNIs pre-consultados para evitarlo.
+> **Nota colación MySQL:** `whereHas` entre `internaciones` (utf8mb3_spanish2_ci) y `afiliados` (utf8mb3_general_ci) causa error 1267. Los controllers de internaciones usan `whereIn` con DNIs pre-consultados para evitarlo.
