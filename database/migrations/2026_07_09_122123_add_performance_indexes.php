@@ -2,39 +2,49 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        // autorizaciones (48k filas, 15MB, sin índices secundarios)
-        Schema::table('autorizaciones', function (Blueprint $table) {
-            // Cubre: listados paginados filtrados por estado ordenados por ID
-            $table->index(['ESTADO', 'ID_DOCUMENTO'], 'idx_aut_estado_id');
-            // Cubre: afiliado->autorizaciones() y búsqueda por DNI
-            $table->index('NRO_DOC', 'idx_aut_nro_doc');
-            // Cubre: routing de emails por destino
-            $table->index('DESTINO', 'idx_aut_destino');
-            // Cubre: filtro de fechas en liquidaciones (formato ISO YYYY-MM-DD, ordenable como string)
-            $table->index('FECHA_AUTORIZADO', 'idx_aut_fecha_autorizado');
+        $indexes = DB::select("SHOW INDEX FROM autorizaciones");
+        $existing = collect($indexes)->pluck('Key_name')->toArray();
+
+        Schema::table('autorizaciones', function (Blueprint $table) use ($existing) {
+            if (!in_array('idx_aut_estado_id', $existing)) {
+                $table->index(['ESTADO', 'ID_DOCUMENTO'], 'idx_aut_estado_id');
+            }
+            if (!in_array('idx_aut_nro_doc', $existing)) {
+                $table->index('NRO_DOC', 'idx_aut_nro_doc');
+            }
+            if (!in_array('idx_aut_destino', $existing)) {
+                $table->index('DESTINO', 'idx_aut_destino');
+            }
+            if (!in_array('idx_aut_fecha_autorizado', $existing)) {
+                $table->index('FECHA_AUTORIZADO', 'idx_aut_fecha_autorizado');
+            }
         });
 
-        // internaciones (5k filas, sin índices secundarios)
-        Schema::table('internaciones', function (Blueprint $table) {
-            // Cubre: Internacion::where('NRO_DOC', $nro_doc) en detalle de afiliado
-            $table->index('NRO_DOC', 'idx_int_nro_doc');
+        $intIndexes = collect(DB::select("SHOW INDEX FROM internaciones"))->pluck('Key_name')->toArray();
+        Schema::table('internaciones', function (Blueprint $table) use ($intIndexes) {
+            if (!in_array('idx_int_nro_doc', $intIndexes)) {
+                $table->index('NRO_DOC', 'idx_int_nro_doc');
+            }
         });
 
-        // traslados (1k filas, sin índices secundarios)
-        Schema::table('traslados', function (Blueprint $table) {
-            // Cubre: filtro por ESTADO en liquidaciones
-            $table->index('ESTADO', 'idx_tras_estado');
+        $trasIndexes = collect(DB::select("SHOW INDEX FROM traslados"))->pluck('Key_name')->toArray();
+        Schema::table('traslados', function (Blueprint $table) use ($trasIndexes) {
+            if (!in_array('idx_tras_estado', $trasIndexes)) {
+                $table->index('ESTADO', 'idx_tras_estado');
+            }
         });
 
-        // afiliados: índice FULLTEXT para búsqueda por nombre
-        // Reemplaza el LIKE '%..%' que hace full scan sobre 7k filas
-        DB::statement('ALTER TABLE afiliados ADD FULLTEXT idx_ft_apellido_nombre (APELLIDO_NOMBRE)');
+        $ftIndexes = collect(DB::select("SHOW INDEX FROM afiliados"))->pluck('Key_name')->toArray();
+        if (!in_array('idx_ft_apellido_nombre', $ftIndexes)) {
+            DB::statement('ALTER TABLE afiliados ADD FULLTEXT idx_ft_apellido_nombre (APELLIDO_NOMBRE)');
+        }
     }
 
     public function down(): void

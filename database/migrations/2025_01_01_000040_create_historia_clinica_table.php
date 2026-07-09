@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('historia_clinica')) {
+            return;
+        }
+
         Schema::create('historia_clinica', function (Blueprint $table) {
             $table->id('ID');
             $table->string('NRO_DOC', 8)->index();
