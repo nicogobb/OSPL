@@ -10,7 +10,7 @@ class UpdateEstadoAutorizacion
 {
     public function __invoke(mixed $root, array $args, GraphQLContext $context, ResolveInfo $resolveInfo): array
     {
-        $estadosValidos = ['autorizada', 'rechazada', 'pendiente'];
+        $estadosValidos = ['AUTORIZADA', 'rechazada', 'pendiente'];
 
         if (! in_array($args['ESTADO'], $estadosValidos)) {
             return [
@@ -40,7 +40,7 @@ class UpdateEstadoAutorizacion
             $autorizacion->AUDITOR = $args['AUDITOR'];
         }
 
-        if ($args['ESTADO'] === 'autorizada') {
+        if ($args['ESTADO'] === 'AUTORIZADA') {
             $autorizacion->FECHA_AUTORIZADO = now()->format('Y-m-d H:i:s');
         }
 

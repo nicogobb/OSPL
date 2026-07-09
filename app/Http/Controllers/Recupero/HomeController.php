@@ -13,7 +13,7 @@ class HomeController extends Controller
         $stats = [
             'internaciones'   => Internacion::count(),
             'autorizaciones'  => Autorizacion::count(),
-            'autorizadas'     => Autorizacion::where('ESTADO', 'autorizada')->count(),
+            'autorizadas'     => Autorizacion::where('ESTADO', 'AUTORIZADA')->count(),
             'finalizadas'     => Autorizacion::where('ESTADO', 'FINALIZADO')->count(),
         ];
         return view('recupero.home', compact('stats'));

@@ -75,7 +75,7 @@
                             <td>{{ $a->TITULO }}</td>
                             <td>{{ $a->PRESTADOR }}</td>
                             <td>
-                                <span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'autorizada' ? 'success' : ($a->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary')) }}">
+                                <span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'AUTORIZADA' ? 'success' : ($a->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary')) }}">
                                     {{ $a->ESTADO }}
                                 </span>
                             </td>

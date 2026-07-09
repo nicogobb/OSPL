@@ -31,6 +31,6 @@ class Autorizacion extends Model
 
     public function scopeAutorizadas($query)
     {
-        return $query->where('ESTADO', 'autorizada');
+        return $query->where('ESTADO', 'AUTORIZADA');
     }
 }

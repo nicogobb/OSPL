@@ -10,7 +10,7 @@ class AutorizacionController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Autorizacion::where('ESTADO', 'autorizada')->latest('ID_DOCUMENTO');
+        $query = Autorizacion::where('ESTADO', 'AUTORIZADA')->latest('ID_DOCUMENTO');
 
         if ($request->filled('prestador')) {
             $query->where('PRESTADOR', 'like', '%' . $request->prestador . '%');
