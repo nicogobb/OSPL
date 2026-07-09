@@ -34,7 +34,7 @@
                         @error('archivo')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
-                        <small class="text-muted">Formatos aceptados: .xlsx, .xls — máximo 20 MB.</small>
+                        <small class="text-muted">Formatos aceptados: .xlsx, .xls — máximo 25 MB.</small>
                     </div>
 
                     <div class="d-flex justify-content-end mt-3">

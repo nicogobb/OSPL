@@ -41,11 +41,13 @@ class AfiliadoSyncController extends Controller
     public function preview(Request $request)
     {
         $request->validate([
-            'archivo' => 'required|file|mimes:xlsx,xls|max:20480',
+            'archivo' => 'required|file|mimes:xlsx,xls|max:25600',
         ], [
-            'archivo.required' => 'Seleccioná un archivo Excel.',
-            'archivo.mimes'    => 'El archivo debe ser .xlsx o .xls.',
-            'archivo.max'      => 'El archivo no puede superar 20 MB.',
+            'archivo.required'  => 'Seleccioná un archivo Excel.',
+            'archivo.file'      => 'El archivo no se pudo subir. Verificá que el archivo sea válido.',
+            'archivo.uploaded'  => 'El archivo es demasiado grande o falló la subida. Máximo permitido: 25 MB.',
+            'archivo.mimes'     => 'El archivo debe ser .xlsx o .xls.',
+            'archivo.max'       => 'El archivo no puede superar 25 MB.',
         ]);
 
         $uuid = (string) Str::uuid();
