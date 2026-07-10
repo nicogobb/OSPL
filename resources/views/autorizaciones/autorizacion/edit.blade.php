@@ -2,9 +2,9 @@
 @section('title', 'Editar Autorización')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-edit'></i> Editar Autorización #{{ $autorizacion->ID_DOCUMENTO }}</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-pen'></i> Editar Autorización #{{ $autorizacion->ID_DOCUMENTO }}</h2>
     <a href="{{ route('autorizaciones.show', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -97,7 +97,7 @@
 </div>
 <div class="d-flex justify-content-end">
     <button type="submit" class="btn btn-ospl btn-lg">
-        <i class='bx bx-save'></i> Guardar cambios
+        <i class='fa-solid fa-floppy-disk'></i> Guardar cambios
     </button>
 </div>
 </form>

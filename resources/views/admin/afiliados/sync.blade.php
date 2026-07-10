@@ -2,9 +2,9 @@
 @section('title', 'Sincronizar Afiliados')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-sync'></i> Sincronización mensual de afiliados</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-arrows-rotate'></i> Sincronización mensual de afiliados</h2>
     <a href="{{ route('admin.afiliados') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -15,7 +15,7 @@
 <div class="row justify-content-center">
     <div class="col-md-7">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-upload'></i> Subir nómina Excel</div>
+            <div class="card-header"><i class='fa-solid fa-upload'></i> Subir nómina Excel</div>
             <div class="card-body">
                 <p class="text-muted mb-3">
                     Subí el archivo Excel de la nómina mensual. El sistema comparará contra la base de datos
@@ -39,7 +39,7 @@
 
                     <div class="d-flex justify-content-end mt-3">
                         <button type="submit" class="btn btn-ospl">
-                            <i class='bx bx-search-alt'></i> Previsualizar cambios
+                            <i class='fa-solid fa-magnifying-glass'></i> Previsualizar cambios
                         </button>
                     </div>
                 </form>
@@ -47,7 +47,7 @@
         </div>
 
         <div class="card shadow-sm mt-4">
-            <div class="card-header"><i class='bx bx-info-circle'></i> Columnas reconocidas</div>
+            <div class="card-header"><i class='fa-solid fa-circle-info'></i> Columnas reconocidas</div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
                     <thead>

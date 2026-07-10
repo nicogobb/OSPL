@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Buscar Afiliado — Recupero')
 @section('content')
-<h2 class="page-title"><i class='bx bx-search'></i> Buscar Afiliado</h2>
+<h2 class="page-title"><i class='fa-solid fa-magnifying-glass'></i> Buscar Afiliado</h2>
 
 <div class="card shadow-sm mb-3">
     <div class="card-body py-2">
@@ -10,7 +10,7 @@
                 <input type="text" name="q" class="form-control" value="{{ request('q') }}"
                     placeholder="Nombre, DNI o CUIL" autofocus style="width:300px">
             </div>
-            <button type="submit" class="btn btn-ospl"><i class='bx bx-search'></i> Buscar</button>
+            <button type="submit" class="btn btn-ospl"><i class='fa-solid fa-magnifying-glass'></i> Buscar</button>
         </form>
     </div>
 </div>
@@ -36,7 +36,7 @@
                     </td>
                     <td>
                         <a href="{{ route('recupero.afiliados.show', $a->NRO_DOC) }}" class="btn btn-sm btn-primary">
-                            <i class='bx bx-show'></i> Ver
+                            <i class='fa-solid fa-eye'></i> Ver
                         </a>
                     </td>
                 </tr>

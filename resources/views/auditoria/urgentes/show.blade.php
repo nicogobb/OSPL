@@ -5,19 +5,19 @@ Urgente #{{ $urgente->ID_DOCUMENTO }}
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0">
-        <i class='bx bx-alarm'></i> Urgente #{{ $urgente->ID_DOCUMENTO }}
+        <i class='fa-solid fa-bell'></i> Urgente #{{ $urgente->ID_DOCUMENTO }}
     </h2>
     <div>
         <a href="{{ route('pdf.urgente', $urgente->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
-            <i class='bx bx-printer'></i> PDF
+            <i class='fa-solid fa-print'></i> PDF
         </a>
         @if(!in_array($urgente->ESTADO, ['invalidada','rechazada']))
         <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('auditoria.urgentes.invalidar', $urgente->ID_DOCUMENTO) }}')">
-            <i class='bx bx-x-circle'></i> Rechazar
+            <i class='fa-solid fa-circle-xmark'></i> Rechazar
         </button>
         @endif
         <a href="{{ route('auditoria.urgentes') }}" class="btn btn-secondary">
-            <i class='bx bx-arrow-back'></i> Volver
+            <i class='fa-solid fa-arrow-left'></i> Volver
         </a>
     </div>
 </div>
@@ -25,7 +25,7 @@ Urgente #{{ $urgente->ID_DOCUMENTO }}
 <div class="row">
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-user'></i> Afiliado</div>
+            <div class="card-header"><i class='fa-solid fa-user'></i> Afiliado</div>
             <div class="card-body">
                 @foreach([
                     'Nombre' => $urgente->APELLIDO_NOMBRE,
@@ -41,7 +41,7 @@ Urgente #{{ $urgente->ID_DOCUMENTO }}
     </div>
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-detail'></i> Autorización urgente</div>
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Autorización urgente</div>
             <div class="card-body">
                 @foreach([
                     'Estado' => $urgente->ESTADO,

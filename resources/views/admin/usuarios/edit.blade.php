@@ -4,10 +4,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0">
-        <i class='bx bx-edit'></i> Editar usuario — <strong>{{ $usuario->username }}</strong>
+        <i class='fa-solid fa-pen'></i> Editar usuario — <strong>{{ $usuario->username }}</strong>
     </h2>
     <a href="{{ route('admin.usuarios') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -60,7 +60,7 @@
 
                 <div class="card mt-3" style="border: 1px solid #dee2e6">
                     <div class="card-header py-2 small text-muted">
-                        <i class='bx bx-info-circle'></i> Información
+                        <i class='fa-solid fa-circle-info'></i> Información
                     </div>
                     <div class="card-body py-2">
                         <div class="row mb-1">
@@ -75,7 +75,7 @@
                         </div>
                         <div class="row mb-1">
                             <div class="col-5 text-muted small">Para cambiar contraseña</div>
-                            <div class="col-7 small">Usá el botón <i class='bx bx-lock-open'></i> en la lista de usuarios.</div>
+                            <div class="col-7 small">Usá el botón <i class='fa-solid fa-lock-open'></i> en la lista de usuarios.</div>
                         </div>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
         <hr>
         <div class="d-flex justify-content-end">
             <button type="submit" class="btn btn-ospl btn-lg">
-                <i class='bx bx-save'></i> Guardar cambios
+                <i class='fa-solid fa-floppy-disk'></i> Guardar cambios
             </button>
         </div>
         </form>

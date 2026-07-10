@@ -2,7 +2,7 @@
 @section('title', 'Tenants')
 @section('topbar-actions')
     <a href="{{ route('superadmin.tenants.create') }}" class="btn btn-za btn-sm">
-        <i class='bx bx-plus'></i> Nuevo tenant
+        <i class='fa-solid fa-plus'></i> Nuevo tenant
     </a>
 @endsection
 
@@ -36,10 +36,10 @@
                     <td class="small text-muted">{{ $t->created_at?->format('d/m/Y') }}</td>
                     <td>
                         <a href="{{ route('superadmin.tenants.show', $t->id) }}" class="btn btn-sm btn-outline-secondary mr-1" title="Ver">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                         <a href="{{ route('superadmin.tenants.edit', $t->id) }}" class="btn btn-sm btn-outline-warning" title="Editar">
-                            <i class='bx bx-edit'></i>
+                            <i class='fa-solid fa-pen'></i>
                         </a>
                     </td>
                 </tr>

@@ -2,14 +2,14 @@
 @section('title', 'Evolución Clínica')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-line-chart'></i> Evolución Clínica — DNI {{ $nro_doc }}</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-chart-line'></i> Evolución Clínica — DNI {{ $nro_doc }}</h2>
     <a href="{{ route('saludmental.autorizaciones') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
 <div class="card shadow-sm mb-4">
-    <div class="card-header"><i class='bx bx-plus'></i> Nueva evolución</div>
+    <div class="card-header"><i class='fa-solid fa-plus'></i> Nueva evolución</div>
     <div class="card-body">
         <form method="POST" action="{{ route('saludmental.evolucion.store') }}">
         @csrf
@@ -29,7 +29,7 @@
             </div>
         </div>
         <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-ospl"><i class='bx bx-save'></i> Cargar evolución</button>
+            <button type="submit" class="btn btn-ospl"><i class='fa-solid fa-floppy-disk'></i> Cargar evolución</button>
         </div>
         </form>
     </div>

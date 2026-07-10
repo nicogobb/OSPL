@@ -3,18 +3,18 @@
 @section('title', 'Autorizaciones')
 
 @section('content')
-<h2 class="page-title"><i class='bx bx-file'></i> Autorizaciones Médicas</h2>
+<h2 class="page-title"><i class='fa-solid fa-file'></i> Autorizaciones Médicas</h2>
 
 <div class="row mb-3">
     <div class="col">
         <a href="{{ route('autorizaciones.nueva') }}" class="btn btn-ospl mr-2">
-            <i class='bx bx-plus'></i> Nueva Autorización
+            <i class='fa-solid fa-plus'></i> Nueva Autorización
         </a>
         <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-outline-secondary mr-2">
-            <i class='bx bx-search'></i> Buscar Afiliado
+            <i class='fa-solid fa-magnifying-glass'></i> Buscar Afiliado
         </a>
         <a href="{{ route('autorizaciones.traslados') }}" class="btn btn-outline-secondary">
-            <i class='bx bx-transfer'></i> Traslados
+            <i class='fa-solid fa-arrows-rotate'></i> Traslados
         </a>
     </div>
 </div>
@@ -45,7 +45,7 @@
                     <td><span class="badge badge-pendiente">{{ $aut->ESTADO }}</span></td>
                     <td>
                         <a href="{{ route('autorizaciones.show', $aut->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                     </td>
                 </tr>

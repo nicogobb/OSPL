@@ -3,9 +3,9 @@
 @section('content')
 <div class="d-flex align-items-center mb-3">
     <a href="{{ route('recupero.afiliados') }}" class="btn btn-sm btn-outline-secondary mr-2">
-        <i class='bx bx-arrow-back'></i>
+        <i class='fa-solid fa-arrow-left'></i>
     </a>
-    <h2 class="page-title mb-0 mr-2"><i class='bx bx-id-card'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
+    <h2 class="page-title mb-0 mr-2"><i class='fa-solid fa-id-card'></i> {{ $afiliado->APELLIDO_NOMBRE }}</h2>
     @if($afiliado->isBaja())
         <span class="badge badge-danger" style="font-size:.85rem">BAJA</span>
     @else
@@ -15,7 +15,7 @@
 
 @if($afiliado->isBaja())
 <div class="alert alert-danger">
-    <i class='bx bx-error-circle'></i> Este afiliado está <strong>dado de baja</strong>.
+    <i class='fa-solid fa-circle-exclamation'></i> Este afiliado está <strong>dado de baja</strong>.
 </div>
 @endif
 
@@ -41,7 +41,7 @@
 
     <div class="col-md-8">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-bed'></i> Internaciones ({{ $internaciones->count() }})</div>
+            <div class="card-header"><i class='fa-solid fa-bed'></i> Internaciones ({{ $internaciones->count() }})</div>
             <div class="card-body p-0">
                 @if($internaciones->isEmpty())
                     <p class="text-muted p-3 mb-0">Sin internaciones registradas.</p>
@@ -58,7 +58,7 @@
                             <td>{{ Str::limit($i->OBSERVACIONES, 60) }}</td>
                             <td>
                                 <a href="{{ route('recupero.internaciones.show', $i->ID) }}" class="btn btn-sm btn-primary">
-                                    <i class='bx bx-show'></i>
+                                    <i class='fa-solid fa-eye'></i>
                                 </a>
                             </td>
                         </tr>
@@ -70,7 +70,7 @@
         </div>
 
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-file'></i> Autorizaciones ({{ $autorizaciones->count() }})</div>
+            <div class="card-header"><i class='fa-solid fa-file'></i> Autorizaciones ({{ $autorizaciones->count() }})</div>
             <div class="card-body p-0">
                 @if($autorizaciones->isEmpty())
                     <p class="text-muted p-3 mb-0">Sin autorizaciones registradas.</p>

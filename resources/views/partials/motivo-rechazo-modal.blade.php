@@ -2,7 +2,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title"><i class='bx bx-x-circle'></i> Rechazar / Invalidar</h5>
+                <h5 class="modal-title"><i class='fa-solid fa-circle-xmark'></i> Rechazar / Invalidar</h5>
                 <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
             </div>
             <form method="POST" id="formRechazo">
@@ -17,7 +17,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-danger">
-                        <i class='bx bx-check'></i> Confirmar rechazo
+                        <i class='fa-solid fa-check'></i> Confirmar rechazo
                     </button>
                 </div>
             </form>

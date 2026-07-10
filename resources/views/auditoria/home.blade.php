@@ -3,15 +3,15 @@
 @section('title', 'Auditoría')
 
 @section('content')
-<h2 class="page-title"><i class='bx bx-alarm'></i> Panel de Auditoría</h2>
+<h2 class="page-title"><i class='fa-solid fa-bell'></i> Panel de Auditoría</h2>
 
 <div class="row mb-3">
     <div class="col">
         <a href="{{ route('auditoria.urgentes.nueva') }}" class="btn btn-ospl mr-2">
-            <i class='bx bx-plus'></i> Nueva Autorización Urgente
+            <i class='fa-solid fa-plus'></i> Nueva Autorización Urgente
         </a>
         <a href="{{ route('auditoria.urgentes') }}" class="btn btn-outline-secondary">
-            <i class='bx bx-list-ul'></i> Ver Urgentes
+            <i class='fa-solid fa-list-ul'></i> Ver Urgentes
         </a>
     </div>
 </div>
@@ -35,7 +35,7 @@
                     <td><span class="badge badge-warning">{{ $aut->ESTADO }}</span></td>
                     <td>
                         <a href="{{ route('auditoria.urgentes.show', $aut->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                     </td>
                 </tr>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Medicación — Liquidaciones')
 @section('content')
-<h2 class="page-title"><i class='bx bx-capsule'></i> Medicación</h2>
+<h2 class="page-title"><i class='fa-solid fa-capsules'></i> Medicación</h2>
 
 <div class="card shadow-sm mb-3">
     <div class="card-body py-2">
@@ -16,7 +16,7 @@
                     <option value="PENDIENTE" {{ request('estado') === 'PENDIENTE' ? 'selected' : '' }}>Pendiente</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='bx bx-filter'></i> Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
             <a href="{{ route('liquidaciones.medicacion') }}" class="btn btn-sm btn-outline-secondary">Limpiar</a>
         </form>
     </div>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Buscar Afiliado')
 @section('content')
-<h2 class="page-title"><i class='bx bx-search'></i> Buscar Afiliado</h2>
+<h2 class="page-title"><i class='fa-solid fa-magnifying-glass'></i> Buscar Afiliado</h2>
 
 <div class="card shadow-sm mb-4">
     <div class="card-body">
@@ -10,7 +10,7 @@
                    placeholder="Ingresá nombre, apellido o DNI..." autocomplete="off">
             <div class="input-group-append">
                 <button class="btn btn-ospl btn-lg" type="button" id="btnSearch">
-                    <i class='bx bx-search'></i> Buscar
+                    <i class='fa-solid fa-magnifying-glass'></i> Buscar
                 </button>
             </div>
         </div>
@@ -25,7 +25,7 @@
 function buscarAfiliado() {
     const q = $('#afiliadoSearch').val().trim();
     if (q.length < 2) return;
-    $('#searchResults').html('<div class="text-center py-4 text-muted"><i class="bx bx-loader-alt bx-spin" style="font-size:2rem"></i></div>');
+    $('#searchResults').html('<div class="text-center py-4 text-muted"><i class="fa-solid fa-spinner bx-spin" style="font-size:2rem"></i></div>');
     $.get('{{ route("api.afiliados.buscar") }}', { q }, function(data) {
         if (!data.length) {
             $('#searchResults').html('<div class="alert alert-info">No se encontraron afiliados para "<strong>' + q + '</strong>".</div>');
@@ -40,10 +40,10 @@ function buscarAfiliado() {
                 : `<span class="badge badge-success">ACTIVO</span>`;
             const btn     = baja
                 ? `<a href="{{ url('autorizaciones/afiliados') }}/${a.NRO_DOC}" class="btn btn-sm btn-secondary">
-                       <i class='bx bx-show'></i> Ver historial
+                       <i class='fa-solid fa-eye'></i> Ver historial
                    </a>`
                 : `<a href="{{ url('autorizaciones/afiliados') }}/${a.NRO_DOC}" class="btn btn-sm btn-primary">
-                       <i class='bx bx-show'></i> Ver autorizaciones
+                       <i class='fa-solid fa-eye'></i> Ver autorizaciones
                    </a>`;
             html += `<tr class="${rowCls}">
                 <td>${a.NRO_DOC}</td>

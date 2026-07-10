@@ -2,9 +2,9 @@
 @section('title', 'Nueva Autorización')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-plus-circle'></i> Nueva Autorización</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-circle-plus'></i> Nueva Autorización</h2>
     <a href="{{ route('autorizaciones.home') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -18,14 +18,14 @@
     {{-- Columna izquierda --}}
     <div class="col-md-6">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-user'></i> Afiliado</div>
+            <div class="card-header"><i class='fa-solid fa-user'></i> Afiliado</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Buscar afiliado</label>
                     <div class="input-group">
                         <input type="text" id="buscarAfiliado" class="form-control" placeholder="Nombre o DNI..." autocomplete="off">
                         <div class="input-group-append">
-                            <button type="button" class="btn btn-secondary" id="btnBuscar"><i class='bx bx-search'></i></button>
+                            <button type="button" class="btn btn-secondary" id="btnBuscar"><i class='fa-solid fa-magnifying-glass'></i></button>
                         </div>
                     </div>
                     <div id="resultadosBusqueda" class="mt-1"></div>
@@ -40,7 +40,7 @@
         </div>
 
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-detail'></i> Datos de la autorización</div>
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Datos de la autorización</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Título / Práctica <span class="text-danger">*</span></label>
@@ -71,7 +71,7 @@
     {{-- Columna derecha --}}
     <div class="col-md-6">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-clinic'></i> Prestador y profesional</div>
+            <div class="card-header"><i class='fa-solid fa-hospital'></i> Prestador y profesional</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Prestador <span class="text-danger">*</span></label>
@@ -111,7 +111,7 @@
         </div>
 
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-calendar'></i> Fechas</div>
+            <div class="card-header"><i class='fa-solid fa-calendar'></i> Fechas</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Fecha de la orden <span class="text-danger">*</span></label>
@@ -127,7 +127,7 @@
         </div>
 
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-paperclip'></i> Adjuntos</div>
+            <div class="card-header"><i class='fa-solid fa-paperclip'></i> Adjuntos</div>
             <div class="card-body">
                 <div class="form-group mb-0">
                     <label>Archivos (opcional)</label>
@@ -151,7 +151,7 @@
 
 <div class="d-flex justify-content-end">
     <button type="submit" class="btn btn-ospl btn-lg">
-        <i class='bx bx-save'></i> Guardar autorización
+        <i class='fa-solid fa-floppy-disk'></i> Guardar autorización
     </button>
 </div>
 </form>

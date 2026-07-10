@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,38 +20,36 @@
             --color-secondary: {{ $tenant?->config('branding.color_secondary', '#1c6e8c') }};
         }
         * { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        body { background: #f1f5f9; }
     </style>
 
     @stack('styles')
 </head>
-<body class="h-full" style="background:#f1f5f9;">
+<body>
 
 @auth
 {{-- ═══════════════════════════ SIDEBAR ═══════════════════════════ --}}
-<aside id="sidebar"
-    class="fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300"
-    style="width:256px; background:var(--color-primary);">
+<aside id="sidebar" style="position:fixed; top:0; left:0; bottom:0; width:256px; display:flex; flex-direction:column; z-index:50; transition:width .3s ease; background:var(--color-primary); overflow:hidden;">
 
     {{-- Brand --}}
-    <div class="flex items-center gap-3 px-5 py-4" style="border-bottom:1px solid rgba(255,255,255,.1)">
-        <div class="flex items-center justify-center w-8 h-8 rounded-lg"
-            style="background:rgba(255,255,255,.15)">
-            <i class="fa-solid fa-shield-halved text-white text-sm"></i>
+    <div class="d-flex align-items-center" style="gap:12px; padding:16px 20px; border-bottom:1px solid rgba(255,255,255,.1); flex-shrink:0;">
+        <div class="d-flex align-items-center justify-content-center" style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.15); flex-shrink:0;">
+            <i class="fa-solid fa-shield-halved" style="color:#fff; font-size:.85rem;"></i>
         </div>
-        <span class="nav-text text-white font-bold text-base tracking-tight truncate">
+        <span class="nav-text" style="color:#fff; font-weight:700; font-size:.95rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden;">
             {{ $tenant?->shortName() ?? 'Sistema' }}
         </span>
     </div>
 
     {{-- Navigation --}}
-    <nav class="flex-1 overflow-y-auto py-3 px-3 space-y-0.5">
+    <nav style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:2px;">
         @include('partials.menu')
     </nav>
 
     {{-- Footer del sidebar --}}
-    <div class="px-3 py-3" style="border-top:1px solid rgba(255,255,255,.08)">
-        <div class="nav-item text-xs" style="color:rgba(255,255,255,.35); cursor:default; padding:6px 12px;">
-            <i class="fa-solid fa-circle-dot" style="font-size:.5rem"></i>
+    <div style="padding:12px; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0;">
+        <div class="nav-item" style="color:rgba(255,255,255,.35); cursor:default; font-size:.75rem;">
+            <i class="fa-solid fa-circle-dot" style="font-size:.5rem;"></i>
             <span class="nav-text">{{ $tenant?->name ?? 'Zenda' }}</span>
         </div>
     </div>
@@ -59,38 +57,30 @@
 @endauth
 
 {{-- ═══════════════════════════ MAIN ═══════════════════════════════ --}}
-<div id="main-content"
-    class="flex flex-col min-h-screen transition-all duration-300"
-    style="@auth margin-left:256px; @endauth">
+<div id="main-content" style="display:flex; flex-direction:column; min-height:100vh; transition:margin-left .3s ease; @auth margin-left:256px; @endauth">
 
     @auth
     {{-- ─── TOPBAR ─── --}}
-    <header class="sticky top-0 z-40 flex items-center justify-between px-6"
-        style="height:56px; background:#fff; border-bottom:1px solid #e2e8f0;">
+    <header style="position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; padding:0 20px; height:56px; background:#fff; border-bottom:1px solid #e2e8f0; flex-shrink:0;">
 
-        <button id="sidebarToggle"
-            class="flex items-center justify-center w-9 h-9 rounded-lg transition-colors hover:bg-slate-100"
-            style="color:#64748b; border:none; background:none;">
+        <button id="sidebarToggle" class="topbar-btn">
             <i class="fa-solid fa-bars"></i>
         </button>
 
-        <div class="flex items-center gap-3">
-            <div class="flex items-center gap-2" style="color:#334155">
-                <div class="flex items-center justify-center w-8 h-8 rounded-full"
-                    style="background:var(--color-primary); color:#fff; font-size:.75rem; font-weight:700;">
+        <div class="d-flex align-items-center" style="gap:12px;">
+            <div class="d-flex align-items-center" style="gap:8px; color:#334155;">
+                <div class="d-flex align-items-center justify-content-center" style="width:32px; height:32px; border-radius:50%; background:var(--color-primary); color:#fff; font-size:.75rem; font-weight:700; flex-shrink:0;">
                     {{ strtoupper(substr(auth()->user()->APEYNOM, 0, 1)) }}
                 </div>
-                <span class="text-sm font-medium" style="color:#1e293b">
+                <span style="font-size:.875rem; font-weight:500; color:#1e293b;">
                     {{ auth()->user()->APEYNOM }}
                 </span>
             </div>
             <div style="width:1px; height:20px; background:#e2e8f0;"></div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit"
-                    class="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-colors hover:bg-red-50"
-                    style="color:#64748b; border:none; background:none; font-weight:500;">
-                    <i class="fa-solid fa-right-from-bracket" style="font-size:.8rem"></i>
+                <button type="submit" class="topbar-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket" style="font-size:.8rem;"></i>
                     Salir
                 </button>
             </form>
@@ -99,17 +89,17 @@
     @endauth
 
     {{-- ─── CONTENT ─── --}}
-    <main class="flex-1 p-6">
+    <main style="flex:1; padding:24px;">
 
         @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show mb-5" role="alert">
-                <i class="fa-solid fa-circle-check me-2"></i>{{ session('success') }}
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <i class="fa-solid fa-circle-check mr-2"></i>{{ session('success') }}
                 <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
             </div>
         @endif
         @if(session('error'))
-            <div class="alert alert-danger alert-dismissible fade show mb-5" role="alert">
-                <i class="fa-solid fa-triangle-exclamation me-2"></i>{{ session('error') }}
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <i class="fa-solid fa-triangle-exclamation mr-2"></i>{{ session('error') }}
                 <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
             </div>
         @endif
@@ -125,18 +115,16 @@
 <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
 
 <script>
-// Sidebar toggle
-const sidebar      = document.getElementById('sidebar');
-const mainContent  = document.getElementById('main-content');
-const toggleBtn    = document.getElementById('sidebarToggle');
+const sidebar     = document.getElementById('sidebar');
+const mainContent = document.getElementById('main-content');
+const toggleBtn   = document.getElementById('sidebarToggle');
 
 toggleBtn?.addEventListener('click', () => {
     const collapsed = sidebar.classList.toggle('collapsed');
-    sidebar.style.width      = collapsed ? '64px' : '256px';
-    mainContent.style.marginLeft = collapsed ? '64px' : '256px';
+    sidebar.style.width             = collapsed ? '64px' : '256px';
+    mainContent.style.marginLeft    = collapsed ? '64px' : '256px';
 });
 
-// DataTables config
 $.fn.dataTable.ext.errMode = 'none';
 $.extend(true, $.fn.dataTable.defaults, {
     language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
@@ -146,9 +134,9 @@ $.extend(true, $.fn.dataTable.defaults, {
 window.initDT = function(selector, opts) {
     const $t = $(selector);
     if (!$t.length) return null;
-    const headCols  = $t.find('thead tr:first th, thead tr:first td').length;
-    const firstRow  = $t.find('tbody tr:first');
-    const bodyCols  = firstRow.length ? firstRow.find('td').length : headCols;
+    const headCols = $t.find('thead tr:first th, thead tr:first td').length;
+    const firstRow = $t.find('tbody tr:first');
+    const bodyCols = firstRow.length ? firstRow.find('td').length : headCols;
     if (headCols !== bodyCols) return null;
     try {
         return $t.DataTable(Object.assign({ order: [[0, 'desc']] }, opts || {}));

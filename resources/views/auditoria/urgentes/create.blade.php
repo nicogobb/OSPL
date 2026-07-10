@@ -2,9 +2,9 @@
 @section('title', 'Nueva Autorización Urgente')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-alarm'></i> Nueva Autorización Urgente</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-bell'></i> Nueva Autorización Urgente</h2>
     <a href="{{ route('auditoria.urgentes') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -13,14 +13,14 @@
 <div class="row">
     <div class="col-md-6">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-user'></i> Afiliado</div>
+            <div class="card-header"><i class='fa-solid fa-user'></i> Afiliado</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Buscar afiliado</label>
                     <div class="input-group">
                         <input type="text" id="buscarAfiliado" class="form-control" placeholder="Nombre o DNI..." autocomplete="off">
                         <div class="input-group-append">
-                            <button type="button" class="btn btn-secondary" id="btnBuscar"><i class='bx bx-search'></i></button>
+                            <button type="button" class="btn btn-secondary" id="btnBuscar"><i class='fa-solid fa-magnifying-glass'></i></button>
                         </div>
                     </div>
                     <div id="resultadosBusqueda" class="mt-1"></div>
@@ -38,7 +38,7 @@
     </div>
     <div class="col-md-6">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-detail'></i> Datos de la urgente</div>
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Datos de la urgente</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Título / Práctica <span class="text-danger">*</span></label>
@@ -72,7 +72,7 @@
 </div>
 <div class="d-flex justify-content-end">
     <button type="submit" class="btn btn-danger btn-lg">
-        <i class='bx bx-alarm'></i> Guardar urgente
+        <i class='fa-solid fa-bell'></i> Guardar urgente
     </button>
 </div>
 </form>

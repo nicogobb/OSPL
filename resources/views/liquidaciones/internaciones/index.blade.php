@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Internaciones — Liquidaciones')
 @section('content')
-<h2 class="page-title"><i class='bx bx-bed'></i> Internaciones</h2>
+<h2 class="page-title"><i class='fa-solid fa-bed'></i> Internaciones</h2>
 
 <div class="card shadow-sm mb-3">
     <div class="card-body py-2">
@@ -9,7 +9,7 @@
             <div class="form-group mr-2">
                 <input type="text" name="q" class="form-control form-control-sm" value="{{ request('q') }}" placeholder="Nombre o DNI">
             </div>
-            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='bx bx-filter'></i> Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
             <a href="{{ route('liquidaciones.internaciones') }}" class="btn btn-sm btn-outline-secondary">Limpiar</a>
         </form>
     </div>

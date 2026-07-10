@@ -1,12 +1,12 @@
 <div class="card shadow-sm mb-4">
-    <div class="card-header"><i class='bx bx-search'></i> Buscar Afiliado</div>
+    <div class="card-header"><i class='fa-solid fa-magnifying-glass'></i> Buscar Afiliado</div>
     <div class="card-body">
         <div class="input-group">
             <input type="text" id="afiliadoSearch" class="form-control"
                    placeholder="Nombre, apellido o DNI..." autocomplete="off">
             <div class="input-group-append">
                 <button class="btn btn-ospl" type="button" id="btnSearch">
-                    <i class='bx bx-search'></i> Buscar
+                    <i class='fa-solid fa-magnifying-glass'></i> Buscar
                 </button>
             </div>
         </div>
@@ -19,7 +19,7 @@
 function buscarAfiliado() {
     const q = $('#afiliadoSearch').val().trim();
     if (q.length < 2) return;
-    $('#searchResults').html('<div class="text-center text-muted py-2"><i class="bx bx-loader-alt bx-spin"></i> Buscando...</div>');
+    $('#searchResults').html('<div class="text-center text-muted py-2"><i class="fa-solid fa-spinner bx-spin"></i> Buscando...</div>');
     $.get('{{ route("api.afiliados.buscar") }}', { q }, function(data) {
         if (!data.length) {
             $('#searchResults').html('<p class="text-muted small mt-2">Sin resultados.</p>');

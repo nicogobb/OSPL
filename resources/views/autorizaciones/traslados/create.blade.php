@@ -2,9 +2,9 @@
 @section('title', 'Nuevo Traslado')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-transfer'></i> Nuevo Traslado</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-arrows-rotate'></i> Nuevo Traslado</h2>
     <a href="{{ route('autorizaciones.traslados') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -13,7 +13,7 @@
 <div class="row">
     <div class="col-md-6">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-user'></i> Paciente</div>
+            <div class="card-header"><i class='fa-solid fa-user'></i> Paciente</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>DNI <span class="text-danger">*</span></label>
@@ -35,7 +35,7 @@
             </div>
         </div>
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-map'></i> Origen / Destino</div>
+            <div class="card-header"><i class='fa-solid fa-map-location-dot'></i> Origen / Destino</div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6">
@@ -56,7 +56,7 @@
     </div>
     <div class="col-md-6">
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-ambulance'></i> Ambulancia</div>
+            <div class="card-header"><i class='fa-solid fa-truck-medical'></i> Ambulancia</div>
             <div class="card-body">
                 <div class="form-group">
                     <label>Tipo de ambulancia</label>
@@ -97,7 +97,7 @@
             </div>
         </div>
         <div class="card shadow-sm mb-3">
-            <div class="card-header"><i class='bx bx-detail'></i> Médicos y diagnóstico</div>
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Médicos y diagnóstico</div>
             <div class="card-body">
                 <div class="form-group"><label>Motivo traslado</label><input type="text" name="MOTIVO_TRASLADO" class="form-control" value="{{ old('MOTIVO_TRASLADO') }}"></div>
                 <div class="form-group"><label>Diagnóstico</label><textarea name="DIAGNOSTICO" class="form-control" rows="2">{{ old('DIAGNOSTICO') }}</textarea></div>
@@ -109,7 +109,7 @@
     </div>
 </div>
 <div class="d-flex justify-content-end">
-    <button type="submit" class="btn btn-ospl btn-lg"><i class='bx bx-save'></i> Guardar traslado</button>
+    <button type="submit" class="btn btn-ospl btn-lg"><i class='fa-solid fa-floppy-disk'></i> Guardar traslado</button>
 </div>
 </form>
 @endsection

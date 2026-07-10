@@ -3,9 +3,9 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-user-circle'></i> Usuarios del sistema</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-user'></i> Usuarios del sistema</h2>
     <a href="{{ route('admin.usuarios.create') }}" class="btn btn-ospl">
-        <i class='bx bx-plus'></i> Nuevo usuario
+        <i class='fa-solid fa-plus'></i> Nuevo usuario
     </a>
 </div>
 
@@ -57,11 +57,11 @@
                     <td>
                         <a href="{{ route('admin.usuarios.edit', $u->id) }}"
                            class="btn btn-sm btn-warning" title="Editar">
-                            <i class='bx bx-edit'></i>
+                            <i class='fa-solid fa-pen'></i>
                         </a>
                         <button class="btn btn-sm btn-info text-white" title="Resetear contraseña"
                                 onclick="abrirReset({{ $u->id }}, '{{ $u->username }}')">
-                            <i class='bx bx-lock-open'></i>
+                            <i class='fa-solid fa-lock-open'></i>
                         </button>
                         @if($u->id !== auth()->id())
                         <form method="POST" action="{{ route('admin.usuarios.destroy', $u->id) }}"
@@ -69,7 +69,7 @@
                               onsubmit="return confirm('¿Eliminar usuario {{ $u->username }}?')">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn btn-sm btn-danger" title="Eliminar">
-                                <i class='bx bx-trash'></i>
+                                <i class='fa-solid fa-trash'></i>
                             </button>
                         </form>
                         @endif
@@ -86,7 +86,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header" style="background:#1c6e8c;color:#fff">
-                <h5 class="modal-title"><i class='bx bx-lock-open'></i> Resetear contraseña</h5>
+                <h5 class="modal-title"><i class='fa-solid fa-lock-open'></i> Resetear contraseña</h5>
                 <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
             </div>
             <form id="formReset" method="POST">
@@ -102,14 +102,14 @@
                         <input type="password" name="password_confirmation" class="form-control" required>
                     </div>
                     <small class="text-muted mt-2 d-block">
-                        <i class='bx bx-info-circle'></i>
+                        <i class='fa-solid fa-circle-info'></i>
                         El usuario deberá cambiar la contraseña en su próximo login.
                     </small>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">
-                        <i class='bx bx-check'></i> Guardar nueva contraseña
+                        <i class='fa-solid fa-check'></i> Guardar nueva contraseña
                     </button>
                 </div>
             </form>

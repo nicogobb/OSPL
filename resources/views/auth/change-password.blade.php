@@ -7,7 +7,7 @@
     <div class="col-md-6">
         <div class="card shadow-sm">
             <div class="card-header" style="background-color: #274156; color: #fff;">
-                <h5 class="mb-0"><i class='bx bx-lock'></i> Cambio de Contraseña Requerido</h5>
+                <h5 class="mb-0"><i class='fa-solid fa-lock'></i> Cambio de Contraseña Requerido</h5>
             </div>
             <div class="card-body">
                 <p class="text-muted">Es tu primer inicio de sesión. Por favor cambiá tu contraseña para continuar.</p>
@@ -27,7 +27,7 @@
                         <input type="password" name="password_confirmation" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-ospl btn-block">
-                        <i class='bx bx-check'></i> Guardar Contraseña
+                        <i class='fa-solid fa-check'></i> Guardar Contraseña
                     </button>
                 </form>
             </div>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Autorizaciones — Liquidaciones')
 @section('content')
-<h2 class="page-title"><i class='bx bx-file'></i> Autorizaciones para Liquidar</h2>
+<h2 class="page-title"><i class='fa-solid fa-file'></i> Autorizaciones para Liquidar</h2>
 
 <div class="card shadow-sm mb-3">
     <div class="card-body py-2">
@@ -18,7 +18,7 @@
                 <label class="mr-1">Hasta</label>
                 <input type="date" name="hasta" class="form-control form-control-sm" value="{{ request('hasta') }}">
             </div>
-            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='bx bx-filter'></i> Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
             <a href="{{ route('liquidaciones.autorizaciones') }}" class="btn btn-sm btn-outline-secondary">Limpiar</a>
         </form>
     </div>
@@ -45,7 +45,7 @@
                     <td>{{ $a->AUDITOR }}</td>
                     <td>
                         <a href="{{ route('liquidaciones.autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                     </td>
                 </tr>

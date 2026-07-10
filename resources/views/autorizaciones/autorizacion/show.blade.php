@@ -5,25 +5,25 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0">
-        <i class='bx bx-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
+        <i class='fa-solid fa-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
         <span class="badge badge-{{ $autorizacion->ESTADO === 'FINALIZADO' ? 'success' : ($autorizacion->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }} ml-2" style="font-size:.5em;vertical-align:middle">
             {{ strtoupper($autorizacion->ESTADO) }}
         </span>
     </h2>
     <div>
         <a href="{{ route('pdf.autorizacion', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
-            <i class='bx bx-printer'></i> PDF
+            <i class='fa-solid fa-print'></i> PDF
         </a>
         @if(!in_array($autorizacion->ESTADO, ['invalidada','rechazada','FINALIZADO']))
         <a href="{{ route('autorizaciones.edit', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-warning mr-2">
-            <i class='bx bx-edit'></i> Editar
+            <i class='fa-solid fa-pen'></i> Editar
         </a>
         <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
-            <i class='bx bx-x-circle'></i> Rechazar
+            <i class='fa-solid fa-circle-xmark'></i> Rechazar
         </button>
         @endif
         <a href="{{ $afiliado ? route('autorizaciones.afiliados.show', $autorizacion->NRO_DOC) : route('autorizaciones.home') }}" class="btn btn-secondary">
-            <i class='bx bx-arrow-back'></i> Volver
+            <i class='fa-solid fa-arrow-left'></i> Volver
         </a>
     </div>
 </div>
@@ -31,7 +31,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 <div class="row">
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-user'></i> Afiliado</div>
+            <div class="card-header"><i class='fa-solid fa-user'></i> Afiliado</div>
             <div class="card-body">
                 @if($afiliado)
                 @foreach([
@@ -56,7 +56,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-detail'></i> Autorización</div>
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Autorización</div>
             <div class="card-body">
                 @foreach([
                     'Título' => $autorizacion->TITULO,
@@ -83,7 +83,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 
 @if($autorizacion->DESCRIPCION || $autorizacion->ESPECIFICACION || $autorizacion->OBSERVACIONES)
 <div class="card shadow-sm mb-3">
-    <div class="card-header"><i class='bx bx-comment-detail'></i> Detalle</div>
+    <div class="card-header"><i class='fa-solid fa-comment'></i> Detalle</div>
     <div class="card-body row">
         @if($autorizacion->DESCRIPCION)
         <div class="col-md-4">
@@ -109,16 +109,16 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 
 @if($autorizacion->MOTIVO_RECHAZO)
 <div class="alert alert-danger">
-    <strong><i class='bx bx-x-circle'></i> Rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}
+    <strong><i class='fa-solid fa-circle-xmark'></i> Rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}
     <span class="text-muted ml-2">por {{ $autorizacion->USER_RECHAZO }}</span>
 </div>
 @endif
 
 <div class="card shadow-sm mb-3">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class='bx bx-paperclip'></i> Archivos adjuntos</span>
+        <span><i class='fa-solid fa-paperclip'></i> Archivos adjuntos</span>
         <button class="btn btn-sm btn-outline-primary" data-toggle="collapse" data-target="#uploadForm">
-            <i class='bx bx-upload'></i> Subir más
+            <i class='fa-solid fa-upload'></i> Subir más
         </button>
     </div>
     <div id="uploadForm" class="collapse">
@@ -127,7 +127,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
                 @csrf
                 <input type="file" name="archivos[]" class="form-control-file mr-3" multiple accept=".pdf,.jpg,.jpeg,.png">
                 <button type="submit" class="btn btn-sm btn-primary ml-2">
-                    <i class='bx bx-upload'></i> Subir
+                    <i class='fa-solid fa-upload'></i> Subir
                 </button>
             </form>
         </div>
@@ -141,22 +141,22 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
             <tr>
                 <td>
                     @if(in_array($arch['ext'], ['jpg','jpeg','png']))
-                        <i class='bx bx-image text-info'></i>
+                        <i class='fa-solid fa-image text-info'></i>
                     @elseif($arch['ext'] === 'pdf')
-                        <i class='bx bx-file-pdf text-danger'></i>
+                        <i class='fa-solid fa-file-pdf text-danger'></i>
                     @else
-                        <i class='bx bx-file text-muted'></i>
+                        <i class='fa-solid fa-file text-muted'></i>
                     @endif
                     {{ $arch['nombre'] }}
                 </td>
                 <td class="text-muted">{{ round($arch['size'] / 1024, 1) }} KB</td>
                 <td>
                     <a href="{{ $arch['url'] }}" class="btn btn-xs btn-outline-secondary" target="_blank">
-                        <i class='bx bx-download'></i>
+                        <i class='fa-solid fa-download'></i>
                     </a>
                     <form method="POST" action="{{ route('archivos.destroy') }}?path={{ urlencode($arch['path']) }}" class="d-inline" onsubmit="return confirm('¿Eliminar?')">
                         @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-xs btn-outline-danger"><i class='bx bx-trash'></i></button>
+                        <button type="submit" class="btn btn-xs btn-outline-danger"><i class='fa-solid fa-trash'></i></button>
                     </form>
                 </td>
             </tr>

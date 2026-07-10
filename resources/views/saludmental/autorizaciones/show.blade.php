@@ -2,16 +2,16 @@
 @section('title', 'Autorización')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}</h2>
     <div>
         <a href="{{ route('saludmental.autorizaciones.edit', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-warning mr-2">
-            <i class='bx bx-edit'></i> Editar
+            <i class='fa-solid fa-pen'></i> Editar
         </a>
         <a href="{{ route('saludmental.evolucion', $autorizacion->NRO_DOC) }}" class="btn btn-secondary mr-2">
-            <i class='bx bx-line-chart'></i> Evolución
+            <i class='fa-solid fa-chart-line'></i> Evolución
         </a>
         <a href="{{ route('saludmental.autorizaciones') }}" class="btn btn-secondary">
-            <i class='bx bx-arrow-back'></i> Volver
+            <i class='fa-solid fa-arrow-left'></i> Volver
         </a>
     </div>
 </div>

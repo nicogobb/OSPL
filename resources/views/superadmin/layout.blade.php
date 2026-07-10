@@ -50,17 +50,17 @@
     <div class="za-brand">Zenda <span>Admin</span></div>
     <nav class="za-nav">
         <a href="{{ route('superadmin.home') }}" class="{{ request()->routeIs('superadmin.home') ? 'active' : '' }}">
-            <i class='bx bx-home-alt'></i> Dashboard
+            <i class='fa-solid fa-house'></i> Dashboard
         </a>
         <a href="{{ route('superadmin.tenants') }}" class="{{ request()->routeIs('superadmin.tenants*') ? 'active' : '' }}">
-            <i class='bx bx-buildings'></i> Tenants
+            <i class='fa-solid fa-building'></i> Tenants
         </a>
     </nav>
     <div class="za-footer">
         <form method="POST" action="{{ route('superadmin.logout') }}">@csrf
             <button type="submit" class="btn btn-sm btn-outline-secondary btn-block"
                     style="color:#94a3b8;border-color:#334155">
-                <i class='bx bx-log-out'></i> Salir
+                <i class='fa-solid fa-right-from-bracket'></i> Salir
             </button>
         </form>
     </div>

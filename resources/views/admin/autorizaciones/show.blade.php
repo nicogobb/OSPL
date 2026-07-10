@@ -5,19 +5,19 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0">
-        <i class='bx bx-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
+        <i class='fa-solid fa-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
     </h2>
     <div>
         <a href="{{ route('pdf.autorizacion', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
-            <i class='bx bx-printer'></i> PDF
+            <i class='fa-solid fa-print'></i> PDF
         </a>
         @if(!in_array($autorizacion->ESTADO, ['invalidada','rechazada']))
         <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('admin.autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
-            <i class='bx bx-x-circle'></i> Invalidar
+            <i class='fa-solid fa-circle-xmark'></i> Invalidar
         </button>
         @endif
         <a href="{{ route('admin.autorizaciones') }}" class="btn btn-secondary">
-            <i class='bx bx-arrow-back'></i> Volver
+            <i class='fa-solid fa-arrow-left'></i> Volver
         </a>
     </div>
 </div>
@@ -25,7 +25,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 <div class="row">
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-info-circle'></i> Datos de la autorización</div>
+            <div class="card-header"><i class='fa-solid fa-circle-info'></i> Datos de la autorización</div>
             <div class="card-body">
                 @foreach([
                     'Estado' => $autorizacion->ESTADO,
@@ -51,7 +51,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
     </div>
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm">
-            <div class="card-header"><i class='bx bx-detail'></i> Detalles adicionales</div>
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Detalles adicionales</div>
             <div class="card-body">
                 <p class="text-muted small mb-1">Descripción</p>
                 <p>{{ $autorizacion->DESCRIPCION ?: '—' }}</p>

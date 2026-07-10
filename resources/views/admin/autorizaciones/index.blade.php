@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Autorizaciones')
 @section('content')
-<h2 class="page-title"><i class='bx bx-file'></i> Autorizaciones</h2>
+<h2 class="page-title"><i class='fa-solid fa-file'></i> Autorizaciones</h2>
 
 <div class="card shadow-sm">
     <div class="card-body p-0">
@@ -28,7 +28,7 @@
                     </td>
                     <td>
                         <a href="{{ route('admin.autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                     </td>
                 </tr>

@@ -47,7 +47,7 @@
             <div class="d-flex justify-content-between mt-4">
                 <a href="{{ route('superadmin.tenants') }}" class="btn btn-outline-secondary">Cancelar</a>
                 <button type="submit" class="btn btn-za">
-                    <i class='bx bx-plus'></i> Crear tenant
+                    <i class='fa-solid fa-plus'></i> Crear tenant
                 </button>
             </div>
         </form>

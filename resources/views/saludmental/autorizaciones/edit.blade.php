@@ -2,9 +2,9 @@
 @section('title', 'Editar Autorización')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-edit'></i> Editar #{{ $autorizacion->ID_DOCUMENTO }}</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-pen'></i> Editar #{{ $autorizacion->ID_DOCUMENTO }}</h2>
     <a href="{{ route('saludmental.autorizaciones.show', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 <div class="card shadow-sm">
@@ -37,7 +37,7 @@
             </div>
         </div>
         <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-ospl"><i class='bx bx-save'></i> Guardar</button>
+            <button type="submit" class="btn btn-ospl"><i class='fa-solid fa-floppy-disk'></i> Guardar</button>
         </div>
         </form>
     </div>

@@ -67,14 +67,14 @@
 <body>
     <div class="login-card">
         <div class="login-logo">
-            <i class='bx bx-plus-medical'></i>
+            <i class='fa-solid fa-plus'></i>
             <h1>{{ $tenant?->shortName() ?? 'Sistema' }}</h1>
             <p>{{ $tenant?->name ?? 'Sistema de Gestión' }}</p>
         </div>
 
         @if($errors->any())
             <div class="alert alert-danger alert-sm py-2">
-                <i class='bx bx-error-circle'></i>
+                <i class='fa-solid fa-circle-exclamation'></i>
                 {{ $errors->first('username') }}
             </div>
         @endif
@@ -85,7 +85,7 @@
                 <label for="username" class="text-muted small font-weight-bold">Usuario</label>
                 <div class="input-group">
                     <div class="input-group-prepend">
-                        <span class="input-group-text"><i class='bx bx-user'></i></span>
+                        <span class="input-group-text"><i class='fa-solid fa-user'></i></span>
                     </div>
                     <input type="text" class="form-control" id="username" name="username"
                            value="{{ old('username') }}" placeholder="Nombre de usuario" required autofocus>
@@ -96,7 +96,7 @@
                 <label for="password" class="text-muted small font-weight-bold">Contraseña</label>
                 <div class="input-group">
                     <div class="input-group-prepend">
-                        <span class="input-group-text"><i class='bx bx-lock-alt'></i></span>
+                        <span class="input-group-text"><i class='fa-solid fa-lock'></i></span>
                     </div>
                     <input type="password" class="form-control" id="password" name="password"
                            placeholder="Contraseña" required>
@@ -111,7 +111,7 @@
             </div>
 
             <button type="submit" class="btn btn-login btn-block">
-                <i class='bx bx-log-in'></i> Iniciar Sesión
+                <i class='fa-solid fa-right-to-bracket'></i> Iniciar Sesión
             </button>
         </form>
     </div>

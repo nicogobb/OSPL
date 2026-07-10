@@ -2,9 +2,9 @@
 @section('title', 'Vista previa — Sincronización')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-sync'></i> Vista previa de cambios</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-arrows-rotate'></i> Vista previa de cambios</h2>
     <a href="{{ route('admin.afiliados.sync') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver / Subir otro archivo
+        <i class='fa-solid fa-arrow-left'></i> Volver / Subir otro archivo
     </a>
 </div>
 
@@ -46,7 +46,7 @@
     @if(count($nuevos))
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-success text-white">
-            <i class='bx bx-user-plus'></i> Nuevos afiliados ({{ count($nuevos) }}) — se agregarán automáticamente
+            <i class='fa-solid fa-user-plus'></i> Nuevos afiliados ({{ count($nuevos) }}) — se agregarán automáticamente
         </div>
         <div class="card-body p-0">
             <table class="table table-sm mb-0" id="tablaNuevos">
@@ -79,7 +79,7 @@
     @if(count($actualizados))
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
-            <i class='bx bx-edit'></i> Datos actualizados ({{ count($actualizados) }}) — se sobreescriben con los del Excel
+            <i class='fa-solid fa-pen'></i> Datos actualizados ({{ count($actualizados) }}) — se sobreescriben con los del Excel
         </div>
         <div class="card-body p-0">
             <table class="table table-sm mb-0" id="tablaActualizados">
@@ -127,7 +127,7 @@
     @if(count($paraBaja))
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
-            <span><i class='bx bx-user-minus'></i> Candidatos a dar de baja ({{ count($paraBaja) }}) — marcá los que querés dar de baja</span>
+            <span><i class='fa-solid fa-user-minus'></i> Candidatos a dar de baja ({{ count($paraBaja) }}) — marcá los que querés dar de baja</span>
             <div>
                 <button type="button" class="btn btn-sm btn-light mr-1" id="btnSelAll">Seleccionar todos</button>
                 <button type="button" class="btn btn-sm btn-outline-light" id="btnDeselAll">Deseleccionar todos</button>
@@ -166,17 +166,17 @@
 
     @if(!count($nuevos) && !count($actualizados) && !count($paraBaja))
     <div class="alert alert-success">
-        <i class='bx bx-check-circle'></i> No hay diferencias entre el Excel y la base de datos. Todo está sincronizado.
+        <i class='fa-solid fa-circle-check'></i> No hay diferencias entre el Excel y la base de datos. Todo está sincronizado.
     </div>
     @endif
 
     <div class="d-flex justify-content-end mt-3 mb-5">
         <a href="{{ route('admin.afiliados.sync') }}" class="btn btn-secondary mr-3">
-            <i class='bx bx-x'></i> Cancelar
+            <i class='fa-solid fa-xmark'></i> Cancelar
         </a>
         <button type="submit" class="btn btn-ospl btn-lg"
                 onclick="return confirm('¿Confirmás aplicar los cambios? Esta acción no se puede deshacer.')">
-            <i class='bx bx-check'></i> Confirmar y aplicar
+            <i class='fa-solid fa-check'></i> Confirmar y aplicar
         </button>
     </div>
 </form>

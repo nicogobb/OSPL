@@ -2,9 +2,9 @@
 @section('title', 'Autorizaciones Urgentes')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-alarm'></i> Autorizaciones Urgentes</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-bell'></i> Autorizaciones Urgentes</h2>
     <a href="{{ route('auditoria.urgentes.nueva') }}" class="btn btn-ospl">
-        <i class='bx bx-plus'></i> Nueva urgente
+        <i class='fa-solid fa-plus'></i> Nueva urgente
     </a>
 </div>
 <div class="card shadow-sm">
@@ -25,7 +25,7 @@
                     <td><span class="badge badge-{{ $u->ESTADO === 'FINALIZADO' ? 'success' : ($u->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }}">{{ $u->ESTADO }}</span></td>
                     <td>
                         <a href="{{ route('auditoria.urgentes.show', $u->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                     </td>
                 </tr>

@@ -1,12 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Mis Datos')
 @section('content')
-<h2 class="page-title"><i class='bx bx-id-card'></i> Mis Datos</h2>
+<h2 class="page-title"><i class='fa-solid fa-id-card'></i> Mis Datos</h2>
 
 @if($afiliado)
 @if($afiliado->isBaja())
 <div class="alert alert-warning">
-    <i class='bx bx-error-circle'></i>
+    <i class='fa-solid fa-circle-exclamation'></i>
     Tu cobertura figura como <strong>dada de baja</strong>. Comunicate con la obra social para regularizar tu situación.
 </div>
 @endif

@@ -2,9 +2,9 @@
 @section('title', 'Traslados')
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-transfer'></i> Traslados</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-arrows-rotate'></i> Traslados</h2>
     <a href="{{ route('autorizaciones.traslados.nueva') }}" class="btn btn-ospl">
-        <i class='bx bx-plus'></i> Nuevo traslado
+        <i class='fa-solid fa-plus'></i> Nuevo traslado
     </a>
 </div>
 <div class="card shadow-sm">

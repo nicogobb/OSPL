@@ -3,9 +3,9 @@
 @section('content')
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="page-title mb-0"><i class='bx bx-user-plus'></i> Nuevo usuario</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-user-plus'></i> Nuevo usuario</h2>
     <a href="{{ route('admin.usuarios') }}" class="btn btn-secondary">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 </div>
 
@@ -73,7 +73,7 @@
         <hr>
         <div class="d-flex justify-content-end">
             <button type="submit" class="btn btn-ospl btn-lg">
-                <i class='bx bx-user-plus'></i> Crear usuario
+                <i class='fa-solid fa-user-plus'></i> Crear usuario
             </button>
         </div>
         </form>

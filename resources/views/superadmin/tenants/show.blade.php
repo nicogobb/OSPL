@@ -2,10 +2,10 @@
 @section('title', $tenant->name)
 @section('topbar-actions')
     <a href="{{ route('superadmin.tenants.edit', $tenant->id) }}" class="btn btn-outline-warning btn-sm mr-2">
-        <i class='bx bx-edit'></i> Editar
+        <i class='fa-solid fa-pen'></i> Editar
     </a>
     <a href="{{ route('superadmin.tenants') }}" class="btn btn-outline-secondary btn-sm">
-        <i class='bx bx-arrow-back'></i> Volver
+        <i class='fa-solid fa-arrow-left'></i> Volver
     </a>
 @endsection
 
@@ -58,7 +58,7 @@
               onsubmit="return confirm('¿Eliminar el tenant {{ addslashes($tenant->name) }}? La base de datos NO se borrará.')">
             @csrf @method('DELETE')
             <button type="submit" class="btn btn-outline-danger btn-sm">
-                <i class='bx bx-trash'></i> Eliminar registro
+                <i class='fa-solid fa-trash'></i> Eliminar registro
             </button>
         </form>
     </div>

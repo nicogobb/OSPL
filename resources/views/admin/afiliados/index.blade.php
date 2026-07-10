@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Afiliados')
 @section('content')
-<h2 class="page-title"><i class='bx bx-group'></i> Afiliados</h2>
+<h2 class="page-title"><i class='fa-solid fa-users'></i> Afiliados</h2>
 
 <div class="card shadow-sm">
     <div class="card-body p-0">
@@ -34,10 +34,10 @@
                     </td>
                     <td>
                         <a href="{{ route('admin.afiliados.show', $a->id) }}" class="btn btn-sm btn-primary" title="Ver">
-                            <i class='bx bx-show'></i>
+                            <i class='fa-solid fa-eye'></i>
                         </a>
                         <a href="{{ route('admin.afiliados.edit', $a->id) }}" class="btn btn-sm btn-warning" title="Editar">
-                            <i class='bx bx-edit'></i>
+                            <i class='fa-solid fa-pen'></i>
                         </a>
                     </td>
                 </tr>

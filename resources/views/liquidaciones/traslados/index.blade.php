@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Traslados — Liquidaciones')
 @section('content')
-<h2 class="page-title"><i class='bx bx-car'></i> Traslados</h2>
+<h2 class="page-title"><i class='fa-solid fa-car'></i> Traslados</h2>
 
 <div class="card shadow-sm mb-3">
     <div class="card-body py-2">
@@ -17,7 +17,7 @@
                     <option value="RECHAZADO" {{ request('estado') === 'RECHAZADO' ? 'selected' : '' }}>Rechazado</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='bx bx-filter'></i> Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
             <a href="{{ route('liquidaciones.traslados') }}" class="btn btn-sm btn-outline-secondary">Limpiar</a>
         </form>
     </div>

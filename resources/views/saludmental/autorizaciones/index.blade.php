@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Autorizaciones - Salud Mental')
 @section('content')
-<h2 class="page-title"><i class='bx bx-file'></i> Autorizaciones — Salud Mental</h2>
+<h2 class="page-title"><i class='fa-solid fa-file'></i> Autorizaciones — Salud Mental</h2>
 <div class="card shadow-sm">
     <div class="card-body p-0">
         <table class="table table-hover mb-0" id="tablaAuts">
@@ -18,8 +18,8 @@
                     <td>{{ $a->FECHA_CARGA }}</td>
                     <td><span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }}">{{ $a->ESTADO }}</span></td>
                     <td>
-                        <a href="{{ route('saludmental.autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary"><i class='bx bx-show'></i></a>
-                        <a href="{{ route('saludmental.evolucion', $a->NRO_DOC) }}" class="btn btn-sm btn-secondary" title="Evolución"><i class='bx bx-line-chart'></i></a>
+                        <a href="{{ route('saludmental.autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary"><i class='fa-solid fa-eye'></i></a>
+                        <a href="{{ route('saludmental.evolucion', $a->NRO_DOC) }}" class="btn btn-sm btn-secondary" title="Evolución"><i class='fa-solid fa-chart-line'></i></a>
                     </td>
                 </tr>
                 @endforeach

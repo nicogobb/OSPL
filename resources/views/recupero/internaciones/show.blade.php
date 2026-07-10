@@ -3,9 +3,9 @@
 @section('content')
 <div class="d-flex align-items-center mb-3">
     <a href="{{ route('recupero.internaciones') }}" class="btn btn-sm btn-outline-secondary mr-2">
-        <i class='bx bx-arrow-back'></i>
+        <i class='fa-solid fa-arrow-left'></i>
     </a>
-    <h2 class="page-title mb-0"><i class='bx bx-bed'></i> Internación #{{ $internacion->ID }}</h2>
+    <h2 class="page-title mb-0"><i class='fa-solid fa-bed'></i> Internación #{{ $internacion->ID }}</h2>
 </div>
 
 <div class="row">

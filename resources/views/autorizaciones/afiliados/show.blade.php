@@ -4,7 +4,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div class="d-flex align-items-center">
         <h2 class="page-title mb-0 mr-2">
-            <i class='bx bx-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}
+            <i class='fa-solid fa-user'></i> {{ $afiliado->APELLIDO_NOMBRE }}
             <small class="text-muted" style="font-size:.65em">DNI {{ $afiliado->NRO_DOC }}</small>
         </h2>
         @if($afiliado->isBaja())
@@ -16,18 +16,18 @@
     <div>
         @if($afiliado->isActivo())
         <a href="{{ route('autorizaciones.nueva') }}?dni={{ $afiliado->NRO_DOC }}" class="btn btn-ospl mr-2">
-            <i class='bx bx-plus'></i> Nueva autorización
+            <i class='fa-solid fa-plus'></i> Nueva autorización
         </a>
         @endif
         <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-secondary">
-            <i class='bx bx-arrow-back'></i> Volver
+            <i class='fa-solid fa-arrow-left'></i> Volver
         </a>
     </div>
 </div>
 
 @if($afiliado->isBaja())
 <div class="alert alert-danger">
-    <i class='bx bx-error-circle'></i>
+    <i class='fa-solid fa-circle-exclamation'></i>
     Este afiliado está <strong>dado de baja</strong>. No se pueden cargar nuevas autorizaciones ni traslados.
 </div>
 @endif
@@ -35,7 +35,7 @@
 <div class="row mb-3">
     <div class="col-md-4">
         <div class="card shadow-sm h-100">
-            <div class="card-header"><i class='bx bx-id-card'></i> Datos</div>
+            <div class="card-header"><i class='fa-solid fa-id-card'></i> Datos</div>
             <div class="card-body">
                 @foreach([
                     'CUIL' => $afiliado->CUIL,
@@ -56,7 +56,7 @@
     <div class="col-md-8">
         <div class="card shadow-sm">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class='bx bx-file'></i> Autorizaciones</span>
+                <span><i class='fa-solid fa-file'></i> Autorizaciones</span>
                 <span class="badge badge-secondary">{{ $autorizaciones->count() }}</span>
             </div>
             <div class="card-body p-0">
@@ -79,7 +79,7 @@
                             </td>
                             <td>
                                 <a href="{{ route('autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-xs btn-primary">
-                                    <i class='bx bx-show'></i>
+                                    <i class='fa-solid fa-eye'></i>
                                 </a>
                             </td>
                         </tr>
