@@ -70,6 +70,13 @@ class TenantController extends Controller
         data_set($config, 'branding.color_primary',   $request->color_primary   ?: '#274156');
         data_set($config, 'branding.color_secondary', $request->color_secondary ?: '#1c6e8c');
         data_set($config, 'branding.short_name',      strtoupper($request->short_name ?: $tenant->slug));
+        data_set($config, 'branding.phone',           $request->phone);
+
+        if ($request->hasFile('logo') && $request->file('logo')->isValid()) {
+            $dir = storage_path('app/tenants/' . $tenant->slug);
+            if (!is_dir($dir)) mkdir($dir, 0775, true);
+            $request->file('logo')->move($dir, 'logo.png');
+        }
 
         $modules = [];
         foreach (['autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'] as $mod) {
@@ -126,6 +133,7 @@ class TenantController extends Controller
                 'color_primary'   => '#274156',
                 'color_secondary' => '#1c6e8c',
                 'short_name'      => strtoupper($request->slug),
+                'phone'           => '',
             ],
             'modules' => [
                 'autorizaciones' => true,

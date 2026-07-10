@@ -7,7 +7,7 @@
 <div class="card shadow-sm">
     <div class="card-header font-weight-bold">Editar tenant: {{ $tenant->name }}</div>
     <div class="card-body">
-        <form method="POST" action="{{ route('superadmin.tenants.update', $tenant->id) }}">
+        <form method="POST" action="{{ route('superadmin.tenants.update', $tenant->id) }}" enctype="multipart/form-data">
             @csrf @method('PUT')
 
             <div class="row">
@@ -76,6 +76,29 @@
 
             <hr>
             <h6 class="text-muted mb-3">Branding</h6>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Logo <small class="text-muted">(PNG, máx 2MB — aparece en PDFs)</small></label>
+                        @php $logoPath = storage_path('app/tenants/' . $tenant->slug . '/logo.png'); @endphp
+                        @if(file_exists($logoPath))
+                            <div class="mb-2">
+                                <img src="data:image/png;base64,{{ base64_encode(file_get_contents($logoPath)) }}"
+                                     style="max-height:50px; border:1px solid #dee2e6; border-radius:6px; padding:4px;">
+                            </div>
+                        @endif
+                        <input type="file" name="logo" class="form-control-file" accept="image/png,image/jpeg,image/gif">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Teléfono <small class="text-muted">(aparece en PDFs)</small></label>
+                        <input type="text" name="phone" class="form-control"
+                               value="{{ old('phone', $tenant->config('branding.phone')) }}"
+                               placeholder="011-12345678">
+                    </div>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-md-4">
                     <div class="form-group">

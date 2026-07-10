@@ -46,7 +46,7 @@ table.data td.num-orden {
 <div class="header-wrap clearfix">
     <div class="header-logo">
         @php
-            $logoPath = base_path('../OSPL_prod/image/logo_corto.png');
+            $logoPath = storage_path('app/tenants/' . ($tenant?->slug ?? '_') . '/logo.png');
             $logoSrc  = file_exists($logoPath)
                 ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
                 : null;
@@ -58,7 +58,9 @@ table.data td.num-orden {
     <div class="header-org">
         <table class="header-info">
             <tr><td class="header-org-name">{{ $tenant?->name ?? 'Obra Social' }}</td></tr>
-            <tr><td>Teléfono: 011-57311373</td></tr>
+            @if($tenant?->config('branding.phone'))
+            <tr><td>Teléfono: {{ $tenant->config('branding.phone') }}</td></tr>
+            @endif
         </table>
     </div>
 </div>
