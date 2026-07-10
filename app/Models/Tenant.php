@@ -33,7 +33,7 @@ class Tenant extends Model
     // URL pública principal del tenant
     public function url(): string
     {
-        $base = config('tenancy.base_domain', 'zenda.com.ar');
+        $base = config('tenancy.base_domain', 'saludar.com.ar');
         return "https://{$this->slug}.{$base}";
     }
 }

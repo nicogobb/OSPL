@@ -65,6 +65,8 @@ class TenantController extends Controller
         data_set($config, 'mail.from_address', $request->mail_from_address);
         data_set($config, 'mail.from_name',    $request->mail_from_name);
         data_set($config, 'mail.password',     $request->mail_password ?: data_get($config, 'mail.password'));
+        data_set($config, 'mail.fallback',     $request->mail_fallback);
+        data_set($config, 'mail.routing',      $this->parseMailRouting($request->mail_routing ?? ''));
         data_set($config, 'branding.color_primary',   $request->color_primary   ?: '#274156');
         data_set($config, 'branding.color_secondary', $request->color_secondary ?: '#1c6e8c');
         data_set($config, 'branding.short_name',      strtoupper($request->short_name ?: $tenant->slug));
@@ -94,6 +96,22 @@ class TenantController extends Controller
             ->with('success', "Tenant \"{$name}\" eliminado del registro. La base de datos no fue borrada.");
     }
 
+    private function parseMailRouting(string $raw): array
+    {
+        $routing = [];
+        foreach (explode("\n", $raw) as $line) {
+            $line = trim($line);
+            if ($line === '' || !str_contains($line, '=')) continue;
+            [$key, $value] = explode('=', $line, 2);
+            $key = strtoupper(trim($key));
+            $value = trim($value);
+            if ($key && $value) {
+                $routing[$key] = $value;
+            }
+        }
+        return $routing;
+    }
+
     private function defaultConfig(Request $request): array
     {
         return [
@@ -101,6 +119,8 @@ class TenantController extends Controller
                 'from_address' => $request->mail_from_address ?? '',
                 'from_name'    => $request->name,
                 'password'     => '',
+                'fallback'     => '',
+                'routing'      => [],
             ],
             'branding' => [
                 'color_primary'   => '#274156',

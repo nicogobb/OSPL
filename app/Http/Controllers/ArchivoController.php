@@ -19,11 +19,11 @@ class ArchivoController extends Controller
             abort(403);
         }
 
-        if (!Storage::disk('ospl')->exists($path)) {
+        if (!Storage::disk('tenant')->exists($path)) {
             abort(404, 'Archivo no encontrado.');
         }
 
-        return Storage::disk('ospl')->download($path, basename($path));
+        return Storage::disk('tenant')->download($path, basename($path));
     }
 
     public function destroy(Request $request)

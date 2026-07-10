@@ -52,7 +52,7 @@ class PdfController extends Controller
             if (!in_array($arch['ext'], ['jpg','jpeg','png','gif'])) continue;
 
             try {
-                $contenido = Storage::disk('ospl')->get($arch['path']);
+                $contenido = Storage::disk('tenant')->get($arch['path']);
                 $mime = match($arch['ext']) {
                     'png'  => 'image/png',
                     'gif'  => 'image/gif',

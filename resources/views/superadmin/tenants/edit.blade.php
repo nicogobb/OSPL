@@ -61,6 +61,18 @@
                 <label>Password SMTP <small class="text-muted">(dejar vacío para no cambiar)</small></label>
                 <input type="password" name="mail_password" class="form-control" autocomplete="new-password">
             </div>
+            <div class="form-group">
+                <label>Email de fallback <small class="text-muted">(destino cuando no hay routing específico)</small></label>
+                <input type="email" name="mail_fallback" class="form-control"
+                       value="{{ old('mail_fallback', $tenant->config('mail.fallback')) }}"
+                       placeholder="bandeja@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label>Routing de emails <small class="text-muted">(una por línea: CLAVE=email)</small></label>
+                <textarea name="mail_routing" class="form-control" rows="4"
+                          placeholder="GRUPO_SUR=destino@ejemplo.com&#10;MED_ROSARIO=otro@ejemplo.com" style="font-family:monospace;font-size:.85rem;">{{ old('mail_routing', collect($tenant->config('mail.routing', []))->map(fn($v,$k) => "$k=$v")->implode("\n")) }}</textarea>
+                <small class="text-muted">Estos valores determinan a qué email se envía cada tipo de autorización según el campo DESTINO.</small>
+            </div>
 
             <hr>
             <h6 class="text-muted mb-3">Branding</h6>

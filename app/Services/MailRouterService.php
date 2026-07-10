@@ -4,21 +4,20 @@ namespace App\Services;
 
 class MailRouterService
 {
-    // Igual que el sistema legacy
-    const DESTINOS = [
-        'GRUPO_SUR'          => 'autorizaciongrupodelsur@gmail.com',
-        'MED_ROSARIO'        => 'cmautorizacion2@gmail.com',
-    ];
-
-    const FALLBACK = 'bandeja-entrada@c2210027.ferozo.com';
-
     public static function resolverDestinatario(string $destino): string
     {
-        return self::DESTINOS[$destino] ?? self::FALLBACK;
+        $tenant  = app('tenancy')->current();
+        $routing = $tenant?->config('mail.routing', []);
+        $fallback = $tenant?->config('mail.fallback', '');
+
+        return $routing[$destino] ?? $fallback;
     }
 
     public static function esDestinoExterno(string $destino): bool
     {
-        return array_key_exists($destino, self::DESTINOS);
+        $tenant  = app('tenancy')->current();
+        $routing = $tenant?->config('mail.routing', []);
+
+        return array_key_exists($destino, $routing);
     }
 }
