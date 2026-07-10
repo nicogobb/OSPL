@@ -50,7 +50,7 @@
     <div style="padding:12px; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0;">
         <div class="nav-item" style="color:rgba(255,255,255,.35); cursor:default; font-size:.75rem;">
             <i class="fa-solid fa-circle-dot" style="font-size:.5rem;"></i>
-            <span class="nav-text">{{ $tenant?->name ?? 'Zenda' }}</span>
+            <span class="nav-text">{{ $tenant?->name ?? 'SaludAR' }}</span>
         </div>
     </div>
 </aside>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenda Admin — @yield('title', 'Panel')</title>
+    <title>SaludAR Admin — @yield('title', 'Panel')</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <style>
@@ -47,7 +47,7 @@
 <body>
 
 <aside class="za-sidebar">
-    <div class="za-brand">Zenda <span>Admin</span></div>
+    <div class="za-brand">SaludAR <span>Admin</span></div>
     <nav class="za-nav">
         <a href="{{ route('superadmin.home') }}" class="{{ request()->routeIs('superadmin.home') ? 'active' : '' }}">
             <i class='fa-solid fa-house'></i> Dashboard

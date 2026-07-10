@@ -1,6 +1,6 @@
-# Zenda — Plataforma SaaS para Obras Sociales
+# SaludAR — Plataforma SaaS para Obras Sociales
 
-**Zenda** es una plataforma multi-tenant SaaS para gestión de obras sociales. Cada cliente tiene su propio subdominio y base de datos MySQL. El código base es único; las diferencias entre clientes se manejan por configuración JSON.
+**SaludAR** es una plataforma multi-tenant SaaS para gestión de obras sociales. Cada cliente tiene su propio subdominio y base de datos MySQL. El código base es único; las diferencias entre clientes se manejan por configuración JSON.
 
 El primer cliente es **OSPL** (Obra Social del Personal Ladrillero): migración de su sistema legacy PHP procedural a Laravel 13.
 
@@ -12,7 +12,7 @@ El primer cliente es **OSPL** (Obra Social del Personal Ladrillero): migración 
 |---|---|
 | Backend | Laravel 13 · PHP 8.5 |
 | Base de datos | MySQL (DB central `zenda` + DB por tenant) |
-| Frontend | Blade · Bootstrap 4.6 · DataTables 1.13 · Boxicons |
+| Frontend | Blade · Bootstrap 4.6 · DataTables 1.13 · Font Awesome 6 |
 | PDF | DomPDF (`barryvdh/laravel-dompdf`) |
 | Email | SMTP Hostinger |
 | Excel | PhpSpreadsheet (`phpoffice/phpspreadsheet ^5.8`) |
@@ -23,9 +23,9 @@ El primer cliente es **OSPL** (Obra Social del Personal Ladrillero): migración 
 ## Arquitectura multi-tenant
 
 ```
-zenda.com.ar          ← dominio base
-ospl.zenda.com.ar     ← tenant OSPL → DB: OSPL
-cliente2.zenda.com.ar ← tenant futuro → DB: cliente2
+saludar.com.ar          ← dominio base
+ospl.saludar.com.ar     ← tenant OSPL → DB: OSPL
+cliente2.saludar.com.ar ← tenant futuro → DB: cliente2
 ```
 
 - **DB central (`zenda`):** tabla `tenants` con configuración de cada cliente.
@@ -66,12 +66,12 @@ DB_PASSWORD=
 
 DB_LANDLORD_DATABASE=zenda
 TENANCY_FALLBACK=ospl
-TENANCY_BASE_DOMAIN=zenda.com.ar
+TENANCY_BASE_DOMAIN=saludar.com.ar
 SUPERADMIN_PASSWORD=tu_password_aqui
 
 MAIL_HOST=smtp.hostinger.com
 MAIL_PORT=465
-MAIL_USERNAME=contacto@zenda-ospl.com
+MAIL_USERNAME=contacto@saludar.com.ar
 MAIL_PASSWORD=
 MAIL_ENCRYPTION=ssl
 ```
@@ -118,7 +118,7 @@ El sistema fuerza el cambio de contraseña en el primer login.
 
 Para desarrollo local, agregar el subdominio a `/etc/hosts`:
 ```bash
-sudo sh -c 'echo "127.0.0.1   {slug}.zenda.local" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1   {slug}.saludar.local" >> /etc/hosts'
 ```
 
 ---

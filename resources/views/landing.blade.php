@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenda — Sistema de gestión para obras sociales</title>
+    <title>SaludAR — Sistema de gestión para obras sociales</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -300,12 +300,12 @@
 {{-- NAV --}}
 <nav>
     <div class="nav-inner">
-        <a href="#" class="nav-logo">Zenda</a>
+        <a href="#" class="nav-logo">SaludAR</a>
         <ul class="nav-links">
             <li><a href="#modulos">Módulos</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#ventajas">Ventajas</a></li>
-            <li><a href="mailto:contacto@zenda.com.ar" class="btn-demo">Solicitar demo</a></li>
+            <li><a href="mailto:contacto@saludar.com.ar" class="btn-demo">Solicitar demo</a></li>
         </ul>
     </div>
 </nav>
@@ -323,7 +323,7 @@
             accesible desde cualquier lugar, sin instalaciones.
         </p>
         <div class="hero-actions">
-            <a href="mailto:contacto@zenda.com.ar" class="btn-primary-white">
+            <a href="mailto:contacto@saludar.com.ar" class="btn-primary-white">
                 <i class="fa-solid fa-calendar-check" style="margin-right:8px"></i>Solicitar demo gratuita
             </a>
             <a href="#modulos" class="btn-outline-white">Ver módulos</a>
@@ -446,7 +446,7 @@
 <section class="section" id="ventajas">
     <div class="section-inner">
         <div class="section-header">
-            <h2>¿Por qué Zenda?</h2>
+            <h2>¿Por qué SaludAR?</h2>
             <p>Diseñado para el contexto de las obras sociales argentinas, con la flexibilidad de adaptarse a cada organización.</p>
         </div>
         <div class="features-grid">
@@ -500,8 +500,8 @@
 <section class="cta-section">
     <div style="max-width:680px;margin:auto;">
         <h2>¿Tu obra social todavía gestiona en papel o en planillas?</h2>
-        <p>Modernizate con Zenda. Pedí una demo sin compromiso y te mostramos cómo funciona con tus datos reales.</p>
-        <a href="mailto:contacto@zenda.com.ar" class="btn-primary-white" style="display:inline-block;font-size:1rem;padding:14px 36px;">
+        <p>Modernizate con SaludAR. Pedí una demo sin compromiso y te mostramos cómo funciona con tus datos reales.</p>
+        <a href="mailto:contacto@saludar.com.ar" class="btn-primary-white" style="display:inline-block;font-size:1rem;padding:14px 36px;">
             <i class="fa-solid fa-paper-plane" style="margin-right:8px"></i>Escribinos
         </a>
     </div>
@@ -509,8 +509,8 @@
 
 {{-- FOOTER --}}
 <footer>
-    <p><strong>Zenda</strong> — Plataforma SaaS para obras sociales</p>
-    <p style="margin-top:6px">contacto@zenda.com.ar</p>
+    <p><strong>SaludAR</strong> — Plataforma SaaS para obras sociales</p>
+    <p style="margin-top:6px">contacto@saludar.com.ar</p>
 </footer>
 
 </body>
