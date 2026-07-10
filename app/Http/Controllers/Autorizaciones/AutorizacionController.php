@@ -79,12 +79,13 @@ class AutorizacionController extends Controller
 
         $afiliado = Afiliado::where('NRO_DOC', $aut->NRO_DOC)->first();
 
-        try {
-            $destinatario = MailRouterService::resolverDestinatario($aut->DESTINO);
-            Mail::to($destinatario)->send(new AutorizacionCreada($aut, $afiliado));
-        } catch (\Exception $e) {
-            Log::error('Email error autorizacion #' . $aut->ID_DOCUMENTO . ': ' . $e->getMessage());
-        }
+        // TODO: habilitar cuando esté configurado MAIL_PASSWORD en .env
+        // try {
+        //     $destinatario = MailRouterService::resolverDestinatario($aut->DESTINO);
+        //     Mail::to($destinatario)->send(new AutorizacionCreada($aut, $afiliado));
+        // } catch (\Exception $e) {
+        //     Log::error('Email error autorizacion #' . $aut->ID_DOCUMENTO . ': ' . $e->getMessage());
+        // }
 
         if ($request->hasFile('archivos')) {
             $this->archivos->guardar($request->file('archivos'), $aut->ID_DOCUMENTO, 'autorizacion');
@@ -126,12 +127,13 @@ class AutorizacionController extends Controller
             'MOTIVO_RECHAZO' => $request->motivo,
             'USER_RECHAZO'   => auth()->user()->username,
         ]);
-        try {
-            Mail::to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
-                ->send(new AutorizacionRechazada($autorizacion));
-        } catch (\Exception $e) {
-            Log::error('Email rechazo #' . $id . ': ' . $e->getMessage());
-        }
+        // TODO: habilitar cuando esté configurado MAIL_PASSWORD en .env
+        // try {
+        //     Mail::to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
+        //         ->send(new AutorizacionRechazada($autorizacion));
+        // } catch (\Exception $e) {
+        //     Log::error('Email rechazo #' . $id . ': ' . $e->getMessage());
+        // }
         return back()->with('success', 'Autorización rechazada.');
     }
 }
