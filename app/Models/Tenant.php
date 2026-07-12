@@ -33,7 +33,20 @@ class Tenant extends Model
     // URL pública principal del tenant
     public function url(): string
     {
-        $base = config('tenancy.base_domain', 'saludar.com.ar');
-        return "https://{$this->slug}.{$base}";
+        return "https://{$this->slug}." . config('tenancy.base_domain');
+    }
+
+    // Destino interno por defecto de una autorización (bandeja propia del tenant, no un mail externo)
+    public function defaultDestino(): string
+    {
+        return $this->config('mail.default_destino') ?: 'DEPARTAMENTO_MEDICO';
+    }
+
+    // Lista de destinos disponibles para el <select> de "Destino" en autorizaciones:
+    // el destino interno + las claves configuradas en mail.routing (destinos externos del tenant)
+    public function destinos(): array
+    {
+        $externos = array_keys($this->config('mail.routing', []));
+        return array_values(array_unique(array_merge([$this->defaultDestino()], $externos)));
     }
 }

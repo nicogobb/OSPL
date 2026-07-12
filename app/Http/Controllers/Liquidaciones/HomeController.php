@@ -13,7 +13,7 @@ class HomeController extends Controller
     public function index()
     {
         $stats = [
-            'autorizaciones_autorizadas' => Autorizacion::where('ESTADO', 'AUTORIZADA')->count(),
+            'autorizaciones_autorizadas' => Autorizacion::whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO'])->count(),
             'traslados_autorizados'      => Traslado::where('ESTADO', 'AUTORIZADO')->count(),
             'internaciones'              => Internacion::count(),
             'medicaciones_autorizadas'   => Medicacion::where('ESTADO', 'AUTORIZADO')->count(),

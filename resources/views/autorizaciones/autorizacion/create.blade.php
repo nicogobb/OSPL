@@ -45,7 +45,12 @@
                 <div class="form-group">
                     <label>Título / Práctica <span class="text-danger">*</span></label>
                     <input type="text" name="TITULO" class="form-control" value="{{ old('TITULO') }}" required
-                           placeholder="Ej: LAB, FKT, RX, ECO...">
+                           placeholder="Ej: LAB, FKT, RX, ECO..." list="prestacionesList" autocomplete="off">
+                    <datalist id="prestacionesList">
+                        @foreach($prestaciones as $p)
+                        <option value="{{ $p->DETALLE }}">
+                        @endforeach
+                    </datalist>
                 </div>
                 <div class="form-group">
                     <label>Tipo de gestión <span class="text-danger">*</span></label>
@@ -97,10 +102,13 @@
                 </div>
                 <div class="form-group">
                     <label>Destino</label>
+                    @php $destinoDefault = $tenant?->defaultDestino() ?? 'DEPARTAMENTO_MEDICO'; @endphp
                     <select name="DESTINO" class="form-control">
-                        <option value="DEPARTAMENTO_MEDICO" {{ old('DESTINO','DEPARTAMENTO_MEDICO') === 'DEPARTAMENTO_MEDICO' ? 'selected':'' }}>Departamento Médico</option>
-                        <option value="GRUPO_SUR" {{ old('DESTINO') === 'GRUPO_SUR' ? 'selected':'' }}>Grupo Sur</option>
-                        <option value="MED_ROSARIO" {{ old('DESTINO') === 'MED_ROSARIO' ? 'selected':'' }}>Med. Rosario</option>
+                        @foreach(($tenant?->destinos() ?? [$destinoDefault]) as $d)
+                        <option value="{{ $d }}" {{ old('DESTINO', $destinoDefault) === $d ? 'selected':'' }}>
+                            {{ $d === $destinoDefault ? 'Departamento Médico (interno)' : ucwords(strtolower(str_replace('_',' ',$d))) }}
+                        </option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="form-group">
@@ -119,9 +127,11 @@
                            value="{{ old('FECHA_ORDEN', date('Y-m-d')) }}" required>
                 </div>
                 <div class="form-group">
-                    <label>Fecha de vencimiento <span class="text-danger">*</span></label>
-                    <input type="date" name="FECHA_VENCIMIENTO" class="form-control"
-                           value="{{ old('FECHA_VENCIMIENTO') }}" required>
+                    <label>Fecha de vencimiento</label>
+                    @php $vencimientoDefault = old('FECHA_VENCIMIENTO', date('Y-m-d', strtotime('+1 month'))); @endphp
+                    <input type="date" id="FECHA_VENCIMIENTO_display" class="form-control" value="{{ $vencimientoDefault }}" disabled>
+                    <input type="hidden" name="FECHA_VENCIMIENTO" id="FECHA_VENCIMIENTO" value="{{ $vencimientoDefault }}">
+                    <small class="text-muted">Se calcula automáticamente: +1 mes desde la fecha de la orden (igual que el sistema anterior).</small>
                 </div>
             </div>
         </div>
@@ -150,7 +160,7 @@
 </div>
 
 <div class="d-flex justify-content-end">
-    <button type="submit" class="btn btn-ospl btn-lg">
+    <button type="submit" class="btn btn-primary btn-lg">
         <i class='fa-solid fa-floppy-disk'></i> Guardar autorización
     </button>
 </div>
@@ -184,11 +194,13 @@ function seleccionarAfiliado(dni, nombre) {
 $('#btnBuscar').on('click', buscar);
 $('#buscarAfiliado').on('keypress', e => { if (e.which === 13) { e.preventDefault(); buscar(); } });
 
-// Fecha vencimiento auto (30 días)
+// Fecha vencimiento: siempre +1 mes desde la fecha de la orden (igual que el sistema anterior), no editable a mano
 $('[name=FECHA_ORDEN]').on('change', function() {
-    const d = new Date(this.value);
-    d.setDate(d.getDate() + 30);
-    $('[name=FECHA_VENCIMIENTO]').val(d.toISOString().slice(0,10));
+    const d = new Date(this.value + 'T00:00:00');
+    d.setMonth(d.getMonth() + 1);
+    const venc = d.toISOString().slice(0,10);
+    $('#FECHA_VENCIMIENTO_display').val(venc);
+    $('#FECHA_VENCIMIENTO').val(venc);
 });
 </script>
 @endpush

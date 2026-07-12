@@ -53,28 +53,31 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/afiliados/{id}/reactivar', [Admin\AfiliadoController::class, 'reactivar'])->name('afiliados.reactivar');
     Route::delete('/afiliados/{id}', [Admin\AfiliadoController::class, 'destroy'])->name('afiliados.destroy');
     Route::get('/autorizaciones', [Admin\AutorizacionController::class, 'index'])->name('autorizaciones');
+    Route::get('/autorizaciones/data', [Admin\AutorizacionController::class, 'data'])->name('autorizaciones.data');
     Route::get('/autorizaciones/{id}', [Admin\AutorizacionController::class, 'show'])->name('autorizaciones.show');
     Route::post('/autorizaciones/{id}/invalidar', [Admin\AutorizacionController::class, 'invalidar'])->name('autorizaciones.invalidar');
 });
 
 // Autorizaciones
-Route::middleware(['auth', 'role:autorizaciones'])->prefix('autorizaciones')->name('autorizaciones.')->group(function () {
+Route::middleware(['auth', 'role:autorizaciones', 'module:autorizaciones'])->prefix('autorizaciones')->name('autorizaciones.')->group(function () {
     Route::get('/home', [Autorizaciones\HomeController::class, 'index'])->name('home');
     Route::get('/afiliados', [Autorizaciones\AfiliadoController::class, 'index'])->name('afiliados');
     Route::get('/afiliados/{nro_doc}', [Autorizaciones\AfiliadoController::class, 'show'])->name('afiliados.show');
     Route::get('/nueva', [Autorizaciones\AutorizacionController::class, 'create'])->name('nueva');
     Route::post('/nueva', [Autorizaciones\AutorizacionController::class, 'store'])->name('nueva.store');
+    // Declaradas antes de /{id} para que no las capture como un ID de autorización
+    Route::get('/traslados', [Autorizaciones\TrasladoController::class, 'index'])->name('traslados');
+    Route::get('/traslados/nuevo', [Autorizaciones\TrasladoController::class, 'create'])->name('traslados.nueva');
+    Route::post('/traslados', [Autorizaciones\TrasladoController::class, 'store'])->name('traslados.store');
+    Route::get('/traslados/{id}', [Autorizaciones\TrasladoController::class, 'show'])->name('traslados.show');
     Route::get('/{id}', [Autorizaciones\AutorizacionController::class, 'show'])->name('show');
     Route::get('/{id}/editar', [Autorizaciones\AutorizacionController::class, 'edit'])->name('edit');
     Route::put('/{id}', [Autorizaciones\AutorizacionController::class, 'update'])->name('update');
     Route::post('/{id}/invalidar', [Autorizaciones\AutorizacionController::class, 'invalidar'])->name('invalidar');
-    Route::get('/traslados', [Autorizaciones\TrasladoController::class, 'index'])->name('traslados');
-    Route::get('/traslados/nuevo', [Autorizaciones\TrasladoController::class, 'create'])->name('traslados.nueva');
-    Route::post('/traslados', [Autorizaciones\TrasladoController::class, 'store'])->name('traslados.store');
 });
 
 // Auditoria
-Route::middleware(['auth', 'role:auditoria'])->prefix('auditoria')->name('auditoria.')->group(function () {
+Route::middleware(['auth', 'role:auditoria', 'module:auditoria'])->prefix('auditoria')->name('auditoria.')->group(function () {
     Route::get('/home', [Auditoria\HomeController::class, 'index'])->name('home');
     Route::get('/urgentes', [Auditoria\AutUrgenteController::class, 'index'])->name('urgentes');
     Route::get('/urgentes/nueva', [Auditoria\AutUrgenteController::class, 'create'])->name('urgentes.nueva');
@@ -84,39 +87,52 @@ Route::middleware(['auth', 'role:auditoria'])->prefix('auditoria')->name('audito
 });
 
 // Salud Mental
-Route::middleware(['auth', 'role:saludmental'])->prefix('saludmental')->name('saludmental.')->group(function () {
+Route::middleware(['auth', 'role:saludmental', 'module:saludmental'])->prefix('saludmental')->name('saludmental.')->group(function () {
     Route::get('/home', [SaludMental\HomeController::class, 'index'])->name('home');
+    Route::get('/afiliados', [SaludMental\AfiliadoController::class, 'index'])->name('afiliados');
+    Route::get('/afiliados/{nro_doc}', [SaludMental\AfiliadoController::class, 'show'])->name('afiliados.show');
     Route::get('/autorizaciones', [SaludMental\AutorizacionController::class, 'index'])->name('autorizaciones');
     Route::get('/autorizaciones/{id}', [SaludMental\AutorizacionController::class, 'show'])->name('autorizaciones.show');
     Route::get('/autorizaciones/{id}/editar', [SaludMental\AutorizacionController::class, 'edit'])->name('autorizaciones.edit');
     Route::put('/autorizaciones/{id}', [SaludMental\AutorizacionController::class, 'update'])->name('autorizaciones.update');
     Route::get('/evolucion/{nro_doc}', [SaludMental\EvolucionController::class, 'index'])->name('evolucion');
     Route::post('/evolucion', [SaludMental\EvolucionController::class, 'store'])->name('evolucion.store');
+    Route::get('/hc/{nro_doc}', [SaludMental\HcController::class, 'index'])->name('hc');
 });
 
 // Liquidaciones
-Route::middleware(['auth', 'role:liquidaciones'])->prefix('liquidaciones')->name('liquidaciones.')->group(function () {
+Route::middleware(['auth', 'role:liquidaciones', 'module:liquidaciones'])->prefix('liquidaciones')->name('liquidaciones.')->group(function () {
     Route::get('/home', [Liquidaciones\HomeController::class, 'index'])->name('home');
     Route::get('/autorizaciones', [LiqAutorizacionController::class, 'index'])->name('autorizaciones');
+    Route::get('/autorizaciones/data', [LiqAutorizacionController::class, 'data'])->name('autorizaciones.data');
     Route::get('/autorizaciones/{id}', [LiqAutorizacionController::class, 'show'])->name('autorizaciones.show');
     Route::get('/traslados', [LiqTrasladoController::class, 'index'])->name('traslados');
     Route::get('/internaciones', [LiqInternacionController::class, 'index'])->name('internaciones');
+    Route::get('/internaciones/data', [LiqInternacionController::class, 'data'])->name('internaciones.data');
     Route::get('/medicacion', [LiqMedicacionController::class, 'index'])->name('medicacion');
 });
 
 // Recupero
-Route::middleware(['auth', 'role:recupero'])->prefix('recupero')->name('recupero.')->group(function () {
+Route::middleware(['auth', 'role:recupero', 'module:recupero'])->prefix('recupero')->name('recupero.')->group(function () {
     Route::get('/home', [Recupero\HomeController::class, 'index'])->name('home');
     Route::get('/internaciones', [RecInternacionController::class, 'index'])->name('internaciones');
+    Route::get('/internaciones/data', [RecInternacionController::class, 'data'])->name('internaciones.data');
     Route::get('/internaciones/{id}', [RecInternacionController::class, 'show'])->name('internaciones.show');
     Route::get('/afiliados', [RecAfiliadoController::class, 'index'])->name('afiliados');
     Route::get('/afiliados/{nro_doc}', [RecAfiliadoController::class, 'show'])->name('afiliados.show');
 });
 
 // Comun (portal afiliado)
-Route::middleware(['auth', 'role:comun'])->prefix('comun')->name('comun.')->group(function () {
+Route::middleware(['auth', 'role:comun', 'module:comun'])->prefix('comun')->name('comun.')->group(function () {
     Route::get('/home', [Comun\HomeController::class, 'index'])->name('home');
-    Route::get('/afiliados', [Comun\AfiliadoController::class, 'show'])->name('afiliados.show');
+    Route::get('/afiliados', [Comun\AfiliadoController::class, 'index'])->name('afiliados.index');
+    Route::get('/afiliados/{cuil_titular}', [Comun\AfiliadoController::class, 'show'])->name('afiliados.show');
+    Route::get('/afiliados/{nro_doc}/autorizaciones', [Comun\AfiliadoController::class, 'autorizaciones'])->name('afiliados.autorizaciones');
+    Route::get('/afiliados/{nro_doc}/hc', [Comun\AfiliadoController::class, 'hc'])->name('afiliados.hc');
+    Route::post('/hc', [Comun\AfiliadoController::class, 'hcStore'])->name('hc.store');
+    Route::get('/autorizaciones/{id}/invalidar', [Comun\AfiliadoController::class, 'invalidarForm'])->name('autorizaciones.invalidar');
+    Route::post('/autorizaciones/{id}/invalidar', [Comun\AfiliadoController::class, 'invalidar'])->name('autorizaciones.invalidar.confirm');
+    Route::match(['get','post'], '/verificar', [Comun\AfiliadoController::class, 'verificar'])->name('verificar');
 });
 
 // API búsqueda de afiliados (compartida entre módulos)
@@ -137,6 +153,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/pdf/autorizacion/{id}', [PdfController::class, 'autorizacion'])->name('pdf.autorizacion');
     Route::get('/pdf/urgente/{id}', [PdfController::class, 'urgente'])->name('pdf.urgente');
+    Route::get('/pdf/traslado/{id}', [PdfController::class, 'traslado'])->name('pdf.traslado');
 });
 
 // Super-admin (panel del desarrollador — autenticación propia, sin tenant middleware)

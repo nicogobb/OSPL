@@ -3,7 +3,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0"><i class='fa-solid fa-arrows-rotate'></i> Traslados</h2>
-    <a href="{{ route('autorizaciones.traslados.nueva') }}" class="btn btn-ospl">
+    <a href="{{ route('autorizaciones.traslados.nueva') }}" class="btn btn-primary">
         <i class='fa-solid fa-plus'></i> Nuevo traslado
     </a>
 </div>
@@ -22,8 +22,12 @@
                     <td>{{ $t->DESDE_LOCALIDAD }}</td>
                     <td>{{ $t->HASTA_LOCALIDAD }}</td>
                     <td>{{ $t->FECHA_TRASLADO }}</td>
-                    <td><span class="badge badge-{{ $t->ESTADO === 'FINALIZADO' ? 'success' : 'warning text-dark' }}">{{ $t->ESTADO }}</span></td>
-                    <td></td>
+                    <td><span class="badge badge-{{ in_array($t->ESTADO, ['FINALIZADO','AUTORIZADO']) ? 'success' : 'warning text-dark' }}">{{ strtoupper($t->ESTADO) }}</span></td>
+                    <td>
+                        <a href="{{ route('autorizaciones.traslados.show', $t->ID) }}" class="btn btn-sm btn-primary">
+                            <i class='fa-solid fa-eye'></i>
+                        </a>
+                    </td>
                 </tr>
                 @endforeach
             </tbody>

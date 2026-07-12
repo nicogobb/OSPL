@@ -18,7 +18,9 @@ class AutorizacionTest extends TestCase
     public function test_scope_autorizadas_filtra_por_estado(): void
     {
         $query = Autorizacion::autorizadas();
-        $this->assertStringContainsString('AUTORIZADA', $query->toRawSql());
+        $sql = $query->toRawSql();
+        $this->assertStringContainsString('FINALIZADO', $sql);
+        $this->assertStringContainsString('AUTORIZADO', $sql);
     }
 
     public function test_tabla_correcta(): void

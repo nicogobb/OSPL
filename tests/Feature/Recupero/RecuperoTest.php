@@ -41,6 +41,19 @@ class RecuperoTest extends TestCase
              ->assertStatus(200);
     }
 
+    public function test_ajax_data_internaciones_devuelve_json_paginado(): void
+    {
+        $this->auth()->get('/recupero/internaciones/data?draw=1&start=0&length=10')
+             ->assertStatus(200)
+             ->assertJsonStructure(['draw', 'recordsTotal', 'recordsFiltered', 'data']);
+    }
+
+    public function test_ajax_data_internaciones_filtro_no_rompe(): void
+    {
+        $this->auth()->get('/recupero/internaciones/data?draw=1&start=0&length=10&q=GrupoSur')
+             ->assertStatus(200);
+    }
+
     public function test_show_internacion_existente(): void
     {
         $id = Internacion::value('ID');

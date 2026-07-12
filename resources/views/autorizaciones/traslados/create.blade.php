@@ -8,7 +8,11 @@
     </a>
 </div>
 
-<form method="POST" action="{{ route('autorizaciones.traslados.store') }}">
+@if($errors->any())
+<div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
+
+<form method="POST" action="{{ route('autorizaciones.traslados.store') }}" enctype="multipart/form-data">
 @csrf
 <div class="row">
     <div class="col-md-6">
@@ -16,12 +20,22 @@
             <div class="card-header"><i class='fa-solid fa-user'></i> Paciente</div>
             <div class="card-body">
                 <div class="form-group">
+                    <label>Buscar afiliado</label>
+                    <div class="input-group">
+                        <input type="text" id="buscarAfiliado" class="form-control" placeholder="Nombre o DNI..." autocomplete="off">
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-secondary" id="btnBuscar"><i class='fa-solid fa-magnifying-glass'></i></button>
+                        </div>
+                    </div>
+                    <div id="resultadosBusqueda" class="mt-1"></div>
+                </div>
+                <div class="form-group">
                     <label>DNI <span class="text-danger">*</span></label>
-                    <input type="text" name="NRO_DOC" class="form-control" required value="{{ old('NRO_DOC') }}">
+                    <input type="text" name="NRO_DOC" id="NRO_DOC" class="form-control" required value="{{ old('NRO_DOC') }}">
                 </div>
                 <div class="form-group">
                     <label>Apellido y Nombre <span class="text-danger">*</span></label>
-                    <input type="text" name="APEYNOM" class="form-control" required value="{{ old('APEYNOM') }}">
+                    <input type="text" name="APEYNOM" id="APEYNOM" class="form-control" required value="{{ old('APEYNOM') }}">
                 </div>
                 <div class="form-group">
                     <label>Obra Social</label>
@@ -106,10 +120,50 @@
                 <div class="form-group"><label>Observaciones</label><textarea name="OBSERVACIONES" class="form-control" rows="2">{{ old('OBSERVACIONES') }}</textarea></div>
             </div>
         </div>
+        <div class="card shadow-sm mb-3">
+            <div class="card-header"><i class='fa-solid fa-paperclip'></i> Adjuntos</div>
+            <div class="card-body">
+                <div class="form-group mb-0">
+                    <label>Archivos <span class="text-danger">*</span></label>
+                    <input type="file" name="archivos[]" class="form-control-file" multiple required
+                           accept=".pdf,.jpg,.jpeg,.png">
+                    <small class="text-muted">Obligatorio: el traslado queda autorizado al cargarlo junto con el adjunto (orden médica, etc.).</small>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <div class="d-flex justify-content-end">
-    <button type="submit" class="btn btn-ospl btn-lg"><i class='fa-solid fa-floppy-disk'></i> Guardar traslado</button>
+    <button type="submit" class="btn btn-primary btn-lg"><i class='fa-solid fa-floppy-disk'></i> Guardar traslado</button>
 </div>
 </form>
 @endsection
+
+@push('scripts')
+<script>
+function buscar() {
+    const q = $('#buscarAfiliado').val().trim();
+    if (q.length < 2) return;
+    $.get('{{ route("api.afiliados.buscar") }}', { q }, function(data) {
+        if (!data.length) { $('#resultadosBusqueda').html('<small class="text-muted">Sin resultados.</small>'); return; }
+        let html = '<div class="list-group">';
+        data.forEach(a => {
+            html += `<button type="button" class="list-group-item list-group-item-action py-1 small"
+                onclick="seleccionarAfiliado('${a.NRO_DOC}','${a.APELLIDO_NOMBRE}')">
+                <strong>${a.APELLIDO_NOMBRE}</strong> — DNI: ${a.NRO_DOC}
+            </button>`;
+        });
+        html += '</div>';
+        $('#resultadosBusqueda').html(html);
+    });
+}
+function seleccionarAfiliado(dni, nombre) {
+    $('#NRO_DOC').val(dni);
+    $('#APEYNOM').val(nombre);
+    $('#resultadosBusqueda').empty();
+    $('#buscarAfiliado').val('');
+}
+$('#btnBuscar').on('click', buscar);
+$('#buscarAfiliado').on('keypress', e => { if (e.which === 13) { e.preventDefault(); buscar(); } });
+</script>
+@endpush

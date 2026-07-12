@@ -9,6 +9,10 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('saludmental.home');
+        $pendientes = Autorizacion::whereIn('ESTADO', ['pendiente', 'PENDIENTE'])
+            ->where('DESTINO', 'SALUD_MENTAL')
+            ->count();
+
+        return view('saludmental.home', compact('pendientes'));
     }
 }

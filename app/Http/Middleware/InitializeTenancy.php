@@ -48,9 +48,29 @@ class InitializeTenancy
 
             if ($tenant) {
                 $tenancy->initialize($tenant);
+                $this->applyTenantMailConfig($tenant);
             }
         } catch (\Throwable) {
             // Landlord DB no disponible (primera instalación, tests sin setup, etc.)
+        }
+    }
+
+    // Cada tenant puede tener su propia casilla de envío (from + credenciales SMTP).
+    // Si no la configuró, se sigue usando el mailer global del .env.
+    private function applyTenantMailConfig(Tenant $tenant): void
+    {
+        $fromAddress = $tenant->config('mail.from_address');
+        if ($fromAddress) {
+            config([
+                'mail.from.address'            => $fromAddress,
+                'mail.from.name'                => $tenant->config('mail.from_name') ?: $tenant->name,
+                'mail.mailers.smtp.username'   => $fromAddress,
+            ]);
+        }
+
+        $password = $tenant->config('mail.password');
+        if ($password) {
+            config(['mail.mailers.smtp.password' => $password]);
         }
     }
 }

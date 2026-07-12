@@ -4,7 +4,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0"><i class='fa-solid fa-user'></i> Usuarios del sistema</h2>
-    <a href="{{ route('admin.usuarios.create') }}" class="btn btn-ospl">
+    <a href="{{ route('admin.usuarios.create') }}" class="btn btn-primary">
         <i class='fa-solid fa-plus'></i> Nuevo usuario
     </a>
 </div>

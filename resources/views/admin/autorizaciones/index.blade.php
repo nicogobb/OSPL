@@ -12,32 +12,39 @@
                     <th>Prestador</th><th>Fecha</th><th>Estado</th><th>Acciones</th>
                 </tr>
             </thead>
-            <tbody>
-                @foreach($autorizaciones as $a)
-                <tr>
-                    <td>{{ $a->ID_DOCUMENTO }}</td>
-                    <td>{{ $a->NRO_DOC }}</td>
-                    <td>{{ $a->TITULO }}</td>
-                    <td>{{ $a->TIPO_GESTION }}</td>
-                    <td>{{ $a->PRESTADOR }}</td>
-                    <td>{{ $a->FECHA_CARGA }}</td>
-                    <td>
-                        <span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }}">
-                            {{ $a->ESTADO }}
-                        </span>
-                    </td>
-                    <td>
-                        <a href="{{ route('admin.autorizaciones.show', $a->ID_DOCUMENTO) }}" class="btn btn-sm btn-primary">
-                            <i class='fa-solid fa-eye'></i>
-                        </a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
+            <tbody></tbody>
         </table>
     </div>
 </div>
 @endsection
 @push('scripts')
-<script>initDT('#tablaAuts');</script>
+<script>
+// Server-side: la tabla tiene decenas de miles de filas, no se cargan todas al HTML.
+initDT('#tablaAuts', {
+    serverSide: true,
+    processing: true,
+    ajax: '{{ route('admin.autorizaciones.data') }}',
+    order: [[0, 'desc']],
+    columns: [
+        { data: 'ID_DOCUMENTO' },
+        { data: 'NRO_DOC' },
+        { data: 'TITULO' },
+        { data: 'TIPO_GESTION' },
+        { data: 'PRESTADOR' },
+        { data: 'FECHA_CARGA' },
+        {
+            data: 'ESTADO',
+            render: (data, type, row) => type === 'display'
+                ? `<span class="badge badge-${row.estado_badge}">${data}</span>`
+                : data,
+        },
+        {
+            data: 'show_url',
+            orderable: false,
+            searchable: false,
+            render: (data) => `<a href="${data}" class="btn btn-sm btn-primary"><i class="fa-solid fa-eye"></i></a>`,
+        },
+    ],
+});
+</script>
 @endpush

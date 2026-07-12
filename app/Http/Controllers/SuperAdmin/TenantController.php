@@ -66,6 +66,7 @@ class TenantController extends Controller
         data_set($config, 'mail.from_name',    $request->mail_from_name);
         data_set($config, 'mail.password',     $request->mail_password ?: data_get($config, 'mail.password'));
         data_set($config, 'mail.fallback',     $request->mail_fallback);
+        data_set($config, 'mail.default_destino', strtoupper($request->mail_default_destino ?: 'DEPARTAMENTO_MEDICO'));
         data_set($config, 'mail.routing',      $this->parseMailRouting($request->mail_routing ?? ''));
         data_set($config, 'branding.color_primary',   $request->color_primary   ?: '#274156');
         data_set($config, 'branding.color_secondary', $request->color_secondary ?: '#1c6e8c');
@@ -78,9 +79,12 @@ class TenantController extends Controller
             $request->file('logo')->move($dir, 'logo.png');
         }
 
+        // Ojo: los checkboxes de módulo, si están desmarcados, NI SIQUIERA viajan en el POST
+        // (así funcionan los checkboxes HTML) — usar boolean(..., true) acá haría que "ausente"
+        // se interprete como "habilitado", y nunca se podría deshabilitar un módulo desde este form.
         $modules = [];
         foreach (['autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'] as $mod) {
-            $modules[$mod] = $request->boolean("module_{$mod}", true);
+            $modules[$mod] = $request->boolean("module_{$mod}");
         }
         data_set($config, 'modules', $modules);
 
@@ -123,11 +127,12 @@ class TenantController extends Controller
     {
         return [
             'mail' => [
-                'from_address' => $request->mail_from_address ?? '',
-                'from_name'    => $request->name,
-                'password'     => '',
-                'fallback'     => '',
-                'routing'      => [],
+                'from_address'    => $request->mail_from_address ?? '',
+                'from_name'       => $request->name,
+                'password'        => '',
+                'fallback'        => '',
+                'default_destino' => 'DEPARTAMENTO_MEDICO',
+                'routing'         => [],
             ],
             'branding' => [
                 'color_primary'   => '#274156',

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Autorizacion;
 use App\Models\AutUrgente;
+use App\Models\Traslado;
 use App\Models\Afiliado;
 use App\Models\Prestador;
 use App\Services\ArchivoService;
@@ -41,6 +42,17 @@ class PdfController extends Controller
                   ->setPaper('a4', 'portrait');
 
         return $pdf->download("urgente_{$id}.pdf");
+    }
+
+    public function traslado(int $id)
+    {
+        $traslado = Traslado::findOrFail($id);
+        $imagenes = $this->imagenesBase64($id, 'traslado');
+
+        $pdf = Pdf::loadView('pdf.traslado', compact('traslado', 'imagenes'))
+                  ->setPaper('a4', 'portrait');
+
+        return $pdf->download("traslado_{$id}.pdf");
     }
 
     private function imagenesBase64(int $id, string $tipo): array

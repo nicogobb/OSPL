@@ -9,7 +9,7 @@
             <input type="text" id="afiliadoSearch" class="form-control form-control-lg"
                    placeholder="Ingresá nombre, apellido o DNI..." autocomplete="off">
             <div class="input-group-append">
-                <button class="btn btn-ospl btn-lg" type="button" id="btnSearch">
+                <button class="btn btn-primary btn-lg" type="button" id="btnSearch">
                     <i class='fa-solid fa-magnifying-glass'></i> Buscar
                 </button>
             </div>

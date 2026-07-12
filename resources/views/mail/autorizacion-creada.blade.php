@@ -5,15 +5,15 @@
 <style>
     body { font-family: Arial, sans-serif; color: #333; background: #f5f5f5; margin: 0; padding: 20px; }
     .container { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-    .header { background: #274156; color: #fff; padding: 24px 30px; }
+    .header { background: {{ $tenant?->config('branding.color_primary', '#274156') }}; color: #fff; padding: 24px 30px; }
     .header h1 { margin: 0; font-size: 20px; }
     .header p { margin: 4px 0 0; opacity: .8; font-size: 13px; }
     .body { padding: 24px 30px; }
     .field { margin-bottom: 12px; }
     .label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .5px; }
-    .value { font-size: 15px; font-weight: 600; color: #274156; }
+    .value { font-size: 15px; font-weight: 600; color: {{ $tenant?->config('branding.color_primary', '#274156') }}; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
-    .badge { display: inline-block; background: #1c6e8c; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; }
+    .badge { display: inline-block; background: {{ $tenant?->config('branding.color_secondary', '#1c6e8c') }}; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; }
     .footer { background: #f9f9f9; padding: 16px 30px; border-top: 1px solid #eee; font-size: 12px; color: #999; }
 </style>
 </head>

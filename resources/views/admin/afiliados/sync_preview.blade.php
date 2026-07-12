@@ -174,7 +174,7 @@
         <a href="{{ route('admin.afiliados.sync') }}" class="btn btn-secondary mr-3">
             <i class='fa-solid fa-xmark'></i> Cancelar
         </a>
-        <button type="submit" class="btn btn-ospl btn-lg"
+        <button type="submit" class="btn btn-primary btn-lg"
                 onclick="return confirm('¿Confirmás aplicar los cambios? Esta acción no se puede deshacer.')">
             <i class='fa-solid fa-check'></i> Confirmar y aplicar
         </button>
@@ -184,6 +184,17 @@
 
 @push('scripts')
 <script>
+@if(count($nuevos) > 10)
+initDT('#tablaNuevos', { order: [[1,'asc']] });
+@endif
+@if(count($paraBaja) > 10)
+// Sin paginación a propósito: es una pantalla de confirmación con checkboxes que se envían
+// en el <form>. Con DataTables paginado, las filas de otras páginas quedan desconectadas del
+// DOM y el navegador NO las incluye al enviar el formulario, aunque el checkbox esté "checked"
+// por JS — por eso "Seleccionar todos" sólo daba de baja a los de la página visible.
+initDT('#tablaParaBaja', { order: [[2,'asc']], columnDefs: [{orderable: false, targets: 0}], paging: false, lengthChange: false, info: false });
+@endif
+
 document.getElementById('btnSelAll')?.addEventListener('click', () => {
     document.querySelectorAll('.chk-baja').forEach(c => c.checked = true);
     const chkAll = document.getElementById('chkAll');
@@ -200,12 +211,5 @@ if (chkAll) {
         document.querySelectorAll('.chk-baja').forEach(c => c.checked = this.checked);
     });
 }
-
-@if(count($nuevos) > 10)
-initDT('#tablaNuevos', { order: [[1,'asc']] });
-@endif
-@if(count($paraBaja) > 10)
-initDT('#tablaParaBaja', { order: [[2,'asc']], columnDefs: [{orderable: false, targets: 0}] });
-@endif
 </script>
 @endpush

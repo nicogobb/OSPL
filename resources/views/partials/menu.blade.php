@@ -1,4 +1,10 @@
-@php $role = auth()->user()->role ?? ''; @endphp
+@php
+    $role = auth()->user()->role ?? '';
+    // El módulo 'admin' no es togglable por tenant (es el panel propio del tenant).
+    $moduleEnabled = $role === 'admin' || ($tenant?->config("modules.$role", true) ?? true);
+@endphp
+
+@if($moduleEnabled)
 
 @if($role === 'admin')
     <div class="nav-section">General</div>
@@ -56,6 +62,10 @@
     <a href="{{ route('saludmental.home') }}" class="nav-item {{ request()->routeIs('saludmental.home') ? 'active' : '' }}">
         <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
+    <div class="nav-section">Afiliados</div>
+    <a href="{{ route('saludmental.afiliados') }}" class="nav-item {{ request()->routeIs('saludmental.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Buscar afiliado</span>
+    </a>
     <div class="nav-section">Gestión</div>
     <a href="{{ route('saludmental.autorizaciones') }}" class="nav-item {{ request()->routeIs('saludmental.autorizaciones*') ? 'active' : '' }}">
         <i class="fa-solid fa-brain"></i><span class="nav-text">Autorizaciones</span>
@@ -94,11 +104,16 @@
     </a>
 
 @elseif($role === 'comun')
-    <div class="nav-section">Mi cuenta</div>
+    <div class="nav-section">General</div>
     <a href="{{ route('comun.home') }}" class="nav-item {{ request()->routeIs('comun.home') ? 'active' : '' }}">
         <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
-    <a href="{{ route('comun.afiliados.show') }}" class="nav-item {{ request()->routeIs('comun.afiliados*') ? 'active' : '' }}">
-        <i class="fa-solid fa-id-card"></i><span class="nav-text">Mis datos</span>
+    <div class="nav-section">Afiliados</div>
+    <a href="{{ route('comun.afiliados.index') }}" class="nav-item {{ request()->routeIs('comun.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Buscar afiliado</span>
     </a>
+    <a href="{{ route('comun.verificar') }}" class="nav-item {{ request()->routeIs('comun.verificar') ? 'active' : '' }}">
+        <i class="fa-solid fa-id-card-clip"></i><span class="nav-text">Verificar padrón</span>
+    </a>
+@endif
 @endif

@@ -17,7 +17,7 @@
                     <option value="RECHAZADO" {{ request('estado') === 'RECHAZADO' ? 'selected' : '' }}>Rechazado</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-primary mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
             <a href="{{ route('liquidaciones.traslados') }}" class="btn btn-sm btn-outline-secondary">Limpiar</a>
         </form>
     </div>
@@ -43,7 +43,7 @@
                     <td>{{ $t->FECHA_TRASLADO }}</td>
                     <td>
                         <span class="badge badge-{{ $t->ESTADO === 'AUTORIZADO' ? 'success' : ($t->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary') }}">
-                            {{ $t->ESTADO }}
+                            {{ strtoupper($t->ESTADO) }}
                         </span>
                     </td>
                 </tr>

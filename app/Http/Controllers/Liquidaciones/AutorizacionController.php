@@ -8,23 +8,76 @@ use Illuminate\Http\Request;
 
 class AutorizacionController extends Controller
 {
-    public function index(Request $request)
+    // Columnas en el mismo orden que la definición `columns` del DataTable en la vista
+    // (2 = Paciente y 7 = Acciones no son ordenables, no tienen columna propia)
+    private const DT_COLUMNS = [
+        0 => 'ID_DOCUMENTO', 1 => 'NRO_DOC', 3 => 'TITULO',
+        4 => 'PRESTADOR', 5 => 'FECHA_AUTORIZADO', 6 => 'AUDITOR',
+    ];
+
+    public function index()
     {
-        $query = Autorizacion::where('ESTADO', 'AUTORIZADA')->latest('ID_DOCUMENTO');
+        return view('liquidaciones.autorizaciones.index');
+    }
 
-        if ($request->filled('prestador')) {
-            $query->where('PRESTADOR', 'like', '%' . $request->prestador . '%');
+    // Endpoint AJAX server-side para el DataTable — mismo motivo que admin.autorizaciones.data:
+    // esta tabla comparte las mismas 44k+ filas con ESTADO FINALIZADO/AUTORIZADO.
+    public function data(Request $request)
+    {
+        $base = fn () => Autorizacion::whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO']);
+
+        $query = $base();
+
+        if ($prestador = trim((string) $request->input('prestador'))) {
+            $query->where('PRESTADOR', 'like', "%{$prestador}%");
         }
-        if ($request->filled('desde')) {
-            $query->where('FECHA_AUTORIZADO', '>=', $request->desde);
+        if ($desde = $request->input('desde')) {
+            $query->where('FECHA_AUTORIZADO', '>=', $desde);
         }
-        if ($request->filled('hasta')) {
-            $query->where('FECHA_AUTORIZADO', '<=', $request->hasta);
+        if ($hasta = $request->input('hasta')) {
+            $query->where('FECHA_AUTORIZADO', '<=', $hasta);
         }
 
-        $autorizaciones = $query->paginate(50)->withQueryString();
+        $recordsTotal = $base()->count();
 
-        return view('liquidaciones.autorizaciones.index', compact('autorizaciones'));
+        if ($search = trim((string) $request->input('search.value'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('NRO_DOC', 'like', "%{$search}%")
+                  ->orWhere('TITULO', 'like', "%{$search}%")
+                  ->orWhere('PRESTADOR', 'like', "%{$search}%")
+                  ->orWhere('AUDITOR', 'like', "%{$search}%");
+            });
+        }
+
+        $recordsFiltered = (clone $query)->count();
+
+        $orderCol   = (int) $request->input('order.0.column', 0);
+        $orderField = self::DT_COLUMNS[$orderCol] ?? 'ID_DOCUMENTO';
+        $orderDir   = $request->input('order.0.dir') === 'asc' ? 'asc' : 'desc';
+
+        $rows = $query->with('afiliado')
+            ->orderBy($orderField, $orderDir)
+            ->skip((int) $request->input('start', 0))
+            ->take(min((int) $request->input('length', 50), 100))
+            ->get();
+
+        $data = $rows->map(fn (Autorizacion $a) => [
+            'ID_DOCUMENTO'     => $a->ID_DOCUMENTO,
+            'NRO_DOC'          => e($a->NRO_DOC),
+            'APELLIDO_NOMBRE'  => e($a->afiliado->APELLIDO_NOMBRE ?? '—'),
+            'TITULO'           => e($a->TITULO),
+            'PRESTADOR'        => e($a->PRESTADOR),
+            'FECHA_AUTORIZADO' => e($a->FECHA_AUTORIZADO),
+            'AUDITOR'          => e($a->AUDITOR),
+            'show_url'         => route('liquidaciones.autorizaciones.show', $a->ID_DOCUMENTO),
+        ]);
+
+        return response()->json([
+            'draw'            => (int) $request->input('draw', 1),
+            'recordsTotal'    => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data'            => $data,
+        ]);
     }
 
     public function show($id)

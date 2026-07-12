@@ -47,6 +47,13 @@ class AdminTest extends TestCase
              ->assertStatus(200);
     }
 
+    public function test_listado_autorizaciones_ajax_devuelve_json_paginado(): void
+    {
+        $this->auth()->get('/admin/autorizaciones/data?draw=1&start=0&length=10')
+             ->assertStatus(200)
+             ->assertJsonStructure(['draw', 'recordsTotal', 'recordsFiltered', 'data']);
+    }
+
     public function test_listado_usuarios(): void
     {
         $this->auth()->get('/admin/usuarios')

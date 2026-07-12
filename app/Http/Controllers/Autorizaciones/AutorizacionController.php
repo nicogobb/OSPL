@@ -49,6 +49,8 @@ class AutorizacionController extends Controller
 
         $user = Auth::user();
 
+        // Igual que el sistema legacy: la orden queda autoaprobada al cargarla
+        // (el usuario del rol "autorizaciones" es quien la autoriza en el momento).
         $aut = Autorizacion::create([
             'TITULO'              => $request->TITULO,
             'DESCRIPCION'         => $request->DESCRIPCION ?? '',
@@ -57,14 +59,14 @@ class AutorizacionController extends Controller
             'FECHA_ORDEN'         => $request->FECHA_ORDEN,
             'FECHA_VENCIMIENTO'   => $request->FECHA_VENCIMIENTO,
             'TIPO_GESTION'        => $request->TIPO_GESTION,
-            'FECHA_AUTORIZADO'    => '',
-            'AUDITOR'             => '',
+            'FECHA_AUTORIZADO'    => now()->format('Y-m-d'),
+            'AUDITOR'             => $user->APEYNOM,
             'INICIALES'           => $user->INICIALES,
-            'ESTADO'              => 'pendiente',
+            'ESTADO'              => 'FINALIZADO',
             'USER_ID'             => (string) $user->id,
             'USERNAME'            => $user->username,
             'ORIGEN'              => $request->ORIGEN ?? '',
-            'DESTINO'             => $request->DESTINO ?? 'DEPARTAMENTO_MEDICO',
+            'DESTINO'             => $request->DESTINO ?? (app('tenancy')->current()?->defaultDestino() ?? 'DEPARTAMENTO_MEDICO'),
             'PRESTADOR'           => $request->PRESTADOR,
             'IMPRESO'             => 'NO',
             'DIAGNOSTICO'         => $request->DIAGNOSTICO ?? '',
@@ -105,8 +107,16 @@ class AutorizacionController extends Controller
 
     public function edit($id)
     {
+        $autorizacion = Autorizacion::findOrFail($id);
+
+        // Igual que el legacy: una vez cargada, la orden queda finalizada y solo un grupo
+        // reducido de usuarios habilitados puede editarla (el resto debe invalidar + recargar).
+        if (!Auth::user()->puedeEditarAutorizaciones()) {
+            return view('autorizaciones.autorizacion.edit-bloqueado', compact('autorizacion'));
+        }
+
         return view('autorizaciones.autorizacion.edit', [
-            'autorizacion'  => Autorizacion::findOrFail($id),
+            'autorizacion'  => $autorizacion,
             'prestadores'   => Prestador::orderBy('NOMBRE')->get(),
             'prestaciones'  => Prestacion::orderBy('DETALLE')->get(),
             'profesionales' => Profesional::orderBy('NOMBRE')->get(),
@@ -115,6 +125,8 @@ class AutorizacionController extends Controller
 
     public function update(Request $request, $id)
     {
+        abort_unless(Auth::user()->puedeEditarAutorizaciones(), 403, 'No tenés permiso para editar autorizaciones ya cargadas.');
+
         Autorizacion::findOrFail($id)->update($request->except('_token', '_method'));
         return redirect()->route('autorizaciones.show', $id)->with('success', 'Autorización actualizada.');
     }

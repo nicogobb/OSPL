@@ -3,31 +3,72 @@
 namespace App\Http\Controllers\SaludMental;
 
 use App\Http\Controllers\Controller;
+use App\Models\Afiliado;
 use App\Models\Autorizacion;
+use App\Models\Prestador;
+use Illuminate\Http\Request;
 
 class AutorizacionController extends Controller
 {
     public function index()
     {
-        $autorizaciones = Autorizacion::latest('ID_DOCUMENTO')->paginate(30);
+        $autorizaciones = Autorizacion::whereIn('ESTADO', ['pendiente', 'PENDIENTE'])
+            ->where('DESTINO', 'SALUD_MENTAL')
+            ->latest('ID_DOCUMENTO')
+            ->get();
+
         return view('saludmental.autorizaciones.index', compact('autorizaciones'));
     }
 
     public function show($id)
     {
         $autorizacion = Autorizacion::findOrFail($id);
-        return view('saludmental.autorizaciones.show', compact('autorizacion'));
+        $afiliado = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
+        return view('saludmental.autorizaciones.show', compact('autorizacion', 'afiliado'));
     }
 
     public function edit($id)
     {
         $autorizacion = Autorizacion::findOrFail($id);
-        return view('saludmental.autorizaciones.edit', compact('autorizacion'));
+        $afiliado = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
+        $prestadores = Prestador::orderBy('NOMBRE')->get();
+        return view('saludmental.autorizaciones.edit', compact('autorizacion', 'afiliado', 'prestadores'));
     }
 
-    public function update(\Illuminate\Http\Request $request, $id)
+    public function update(Request $request, $id)
     {
-        Autorizacion::findOrFail($id)->update($request->except('_token', '_method'));
-        return redirect()->route('saludmental.autorizaciones.show', $id)->with('success', 'Actualizado.');
+        $autorizacion = Autorizacion::findOrFail($id);
+        $accion = $request->input('accion');
+
+        if ($accion === 'autorizar') {
+            $request->validate(['PRESTADOR' => 'required|string']);
+
+            $autorizacion->update([
+                'ESTADO'           => 'AUTORIZADO',
+                'PRESTADOR'        => $request->PRESTADOR,
+                'FECHA_AUTORIZADO' => now()->format('Y-m-d'),
+                'FECHA_VENCIMIENTO'=> now()->addMonth()->format('Y-m-d'),
+                'AUDITOR'          => auth()->user()->APEYNOM,
+                'INICIALES'        => auth()->user()->INICIALES,
+            ]);
+
+            return redirect()->route('saludmental.autorizaciones')
+                ->with('success', "Autorización #{$id} autorizada correctamente.");
+        }
+
+        if ($accion === 'rechazar') {
+            $request->validate(['MOTIVO_RECHAZO' => 'required|string|max:500']);
+
+            $autorizacion->update([
+                'ESTADO'         => 'RECHAZADO',
+                'MOTIVO_RECHAZO' => $request->MOTIVO_RECHAZO,
+                'USER_RECHAZO'   => auth()->user()->username,
+            ]);
+
+            return redirect()->route('saludmental.autorizaciones')
+                ->with('success', "Autorización #{$id} rechazada.");
+        }
+
+        return back()->with('error', 'Acción no válida.');
     }
 }

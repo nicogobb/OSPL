@@ -10,7 +10,7 @@
 
 <div class="card shadow-sm">
     <div class="card-body">
-        <form method="POST" action="{{ route('admin.afiliados.update', $afiliado->NRO_DOC) }}">
+        <form method="POST" action="{{ route('admin.afiliados.update', $afiliado->id) }}">
             @csrf @method('PUT')
             <div class="row">
                 <div class="col-md-6">
@@ -93,7 +93,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-ospl">
+                <button type="submit" class="btn btn-primary">
                     <i class='fa-solid fa-floppy-disk'></i> Guardar cambios
                 </button>
             </div>

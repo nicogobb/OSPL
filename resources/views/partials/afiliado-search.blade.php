@@ -5,7 +5,7 @@
             <input type="text" id="afiliadoSearch" class="form-control"
                    placeholder="Nombre, apellido o DNI..." autocomplete="off">
             <div class="input-group-append">
-                <button class="btn btn-ospl" type="button" id="btnSearch">
+                <button class="btn btn-primary" type="button" id="btnSearch">
                     <i class='fa-solid fa-magnifying-glass'></i> Buscar
                 </button>
             </div>

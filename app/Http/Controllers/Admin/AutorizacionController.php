@@ -8,10 +8,60 @@ use Illuminate\Http\Request;
 
 class AutorizacionController extends Controller
 {
+    // Columnas en el mismo orden que la definición `columns` del DataTable en la vista
+    private const DT_COLUMNS = ['ID_DOCUMENTO', 'NRO_DOC', 'TITULO', 'TIPO_GESTION', 'PRESTADOR', 'FECHA_CARGA', 'ESTADO'];
+
     public function index()
     {
-        $autorizaciones = Autorizacion::latest('ID_DOCUMENTO')->paginate(50);
-        return view('admin.autorizaciones.index', compact('autorizaciones'));
+        return view('admin.autorizaciones.index');
+    }
+
+    // Endpoint AJAX server-side para el DataTable (la tabla tiene decenas de miles de filas,
+    // cargarlas todas de una en el HTML es demasiado lento).
+    public function data(Request $request)
+    {
+        $query = Autorizacion::query();
+
+        if ($search = trim((string) $request->input('search.value'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('NRO_DOC', 'like', "%{$search}%")
+                  ->orWhere('TITULO', 'like', "%{$search}%")
+                  ->orWhere('PRESTADOR', 'like', "%{$search}%")
+                  ->orWhere('TIPO_GESTION', 'like', "%{$search}%")
+                  ->orWhere('ESTADO', 'like', "%{$search}%");
+            });
+        }
+
+        $recordsTotal    = Autorizacion::count();
+        $recordsFiltered = (clone $query)->count();
+
+        $orderCol   = (int) $request->input('order.0.column', 0);
+        $orderField = self::DT_COLUMNS[$orderCol] ?? 'ID_DOCUMENTO';
+        $orderDir   = $request->input('order.0.dir') === 'asc' ? 'asc' : 'desc';
+
+        $rows = $query->orderBy($orderField, $orderDir)
+            ->skip((int) $request->input('start', 0))
+            ->take(min((int) $request->input('length', 50), 100))
+            ->get();
+
+        $data = $rows->map(fn (Autorizacion $a) => [
+            'ID_DOCUMENTO' => $a->ID_DOCUMENTO,
+            'NRO_DOC'      => e($a->NRO_DOC),
+            'TITULO'       => e($a->TITULO),
+            'TIPO_GESTION' => e($a->TIPO_GESTION),
+            'PRESTADOR'    => e($a->PRESTADOR),
+            'FECHA_CARGA'  => e($a->FECHA_CARGA),
+            'ESTADO'       => e(strtoupper($a->ESTADO)),
+            'estado_badge' => $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary'),
+            'show_url'     => route('admin.autorizaciones.show', $a->ID_DOCUMENTO),
+        ]);
+
+        return response()->json([
+            'draw'            => (int) $request->input('draw', 1),
+            'recordsTotal'    => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data'            => $data,
+        ]);
     }
 
     public function show($id)

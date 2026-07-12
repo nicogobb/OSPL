@@ -10,7 +10,7 @@
                 <input type="text" name="q" class="form-control" value="{{ request('q') }}"
                     placeholder="Nombre, DNI o CUIL" autofocus style="width:300px">
             </div>
-            <button type="submit" class="btn btn-ospl"><i class='fa-solid fa-magnifying-glass'></i> Buscar</button>
+            <button type="submit" class="btn btn-primary"><i class='fa-solid fa-magnifying-glass'></i> Buscar</button>
         </form>
     </div>
 </div>

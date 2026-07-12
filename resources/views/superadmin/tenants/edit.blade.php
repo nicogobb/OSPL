@@ -68,9 +68,15 @@
                        placeholder="bandeja@ejemplo.com">
             </div>
             <div class="form-group">
-                <label>Routing de emails <small class="text-muted">(una por línea: CLAVE=email)</small></label>
+                <label>Clave del destino interno <small class="text-muted">(no dispara mail externo, ej: bandeja propia del tenant)</small></label>
+                <input type="text" name="mail_default_destino" class="form-control"
+                       value="{{ old('mail_default_destino', $tenant->config('mail.default_destino', 'DEPARTAMENTO_MEDICO')) }}"
+                       placeholder="DEPARTAMENTO_MEDICO" style="text-transform:uppercase">
+            </div>
+            <div class="form-group">
+                <label>Routing de emails <small class="text-muted">(una por línea: CLAVE=email — estas claves son las opciones externas del campo "Destino" en autorizaciones)</small></label>
                 <textarea name="mail_routing" class="form-control" rows="4"
-                          placeholder="GRUPO_SUR=destino@ejemplo.com&#10;MED_ROSARIO=otro@ejemplo.com" style="font-family:monospace;font-size:.85rem;">{{ old('mail_routing', collect($tenant->config('mail.routing', []))->map(fn($v,$k) => "$k=$v")->implode("\n")) }}</textarea>
+                          placeholder="AUDITORIA_EXTERNA=destino@ejemplo.com&#10;OTRO_PRESTADOR=otro@ejemplo.com" style="font-family:monospace;font-size:.85rem;">{{ old('mail_routing', collect($tenant->config('mail.routing', []))->map(fn($v,$k) => "$k=$v")->implode("\n")) }}</textarea>
                 <small class="text-muted">Estos valores determinan a qué email se envía cada tipo de autorización según el campo DESTINO.</small>
             </div>
 

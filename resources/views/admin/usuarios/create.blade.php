@@ -68,11 +68,17 @@
                     <label>Confirmar contraseña <span class="text-danger">*</span></label>
                     <input type="password" name="password_confirmation" class="form-control" required>
                 </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" name="PUEDE_EDITAR_AUTORIZACIONES" value="1" class="form-check-input" id="puedeEditar"
+                           {{ old('PUEDE_EDITAR_AUTORIZACIONES') ? 'checked' : '' }}>
+                    <label class="form-check-label" for="puedeEditar">Puede editar autorizaciones ya cargadas</label>
+                    <small class="d-block text-muted">Solo aplica al rol "autorizaciones". Por defecto, una orden queda finalizada al cargarla y ya no se puede editar (solo invalidar + cargar de nuevo). Habilitá esto para usuarios que necesiten poder corregirlas directamente.</small>
+                </div>
             </div>
         </div>
         <hr>
         <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-ospl btn-lg">
+            <button type="submit" class="btn btn-primary btn-lg">
                 <i class='fa-solid fa-user-plus'></i> Crear usuario
             </button>
         </div>

@@ -21,7 +21,13 @@
                 </div>
                 <div class="form-group">
                     <label>Título / Práctica</label>
-                    <input type="text" name="TITULO" class="form-control" value="{{ old('TITULO', $autorizacion->TITULO) }}">
+                    <input type="text" name="TITULO" class="form-control" value="{{ old('TITULO', $autorizacion->TITULO) }}"
+                           list="prestacionesList" autocomplete="off">
+                    <datalist id="prestacionesList">
+                        @foreach($prestaciones as $p)
+                        <option value="{{ $p->DETALLE }}">
+                        @endforeach
+                    </datalist>
                 </div>
                 <div class="form-group">
                     <label>Tipo gestión</label>
@@ -73,9 +79,12 @@
                 </div>
                 <div class="form-group">
                     <label>Destino</label>
+                    @php $destinoDefault = $tenant?->defaultDestino() ?? 'DEPARTAMENTO_MEDICO'; @endphp
                     <select name="DESTINO" class="form-control">
-                        @foreach(['DEPARTAMENTO_MEDICO','GRUPO_SUR','MED_ROSARIO'] as $d)
-                        <option value="{{ $d }}" {{ old('DESTINO', $autorizacion->DESTINO) == $d ? 'selected' : '' }}>{{ $d }}</option>
+                        @foreach(($tenant?->destinos() ?? [$destinoDefault]) as $d)
+                        <option value="{{ $d }}" {{ old('DESTINO', $autorizacion->DESTINO) == $d ? 'selected' : '' }}>
+                            {{ $d === $destinoDefault ? 'Departamento Médico (interno)' : ucwords(strtolower(str_replace('_',' ',$d))) }}
+                        </option>
                         @endforeach
                     </select>
                 </div>
@@ -96,7 +105,7 @@
     </div>
 </div>
 <div class="d-flex justify-content-end">
-    <button type="submit" class="btn btn-ospl btn-lg">
+    <button type="submit" class="btn btn-primary btn-lg">
         <i class='fa-solid fa-floppy-disk'></i> Guardar cambios
     </button>
 </div>

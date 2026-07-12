@@ -57,6 +57,12 @@
                         @endforeach
                     </select>
                 </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" name="PUEDE_EDITAR_AUTORIZACIONES" value="1" class="form-check-input" id="puedeEditar"
+                           {{ old('PUEDE_EDITAR_AUTORIZACIONES', $usuario->PUEDE_EDITAR_AUTORIZACIONES) ? 'checked' : '' }}>
+                    <label class="form-check-label" for="puedeEditar">Puede editar autorizaciones ya cargadas</label>
+                    <small class="d-block text-muted">Solo aplica al rol "autorizaciones". Por defecto, una orden queda finalizada al cargarla y ya no se puede editar (solo invalidar + cargar de nuevo). Habilitá esto para usuarios que necesiten poder corregirlas directamente.</small>
+                </div>
 
                 <div class="card mt-3" style="border: 1px solid #dee2e6">
                     <div class="card-header py-2 small text-muted">
@@ -83,7 +89,7 @@
         </div>
         <hr>
         <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-ospl btn-lg">
+            <button type="submit" class="btn btn-primary btn-lg">
                 <i class='fa-solid fa-floppy-disk'></i> Guardar cambios
             </button>
         </div>

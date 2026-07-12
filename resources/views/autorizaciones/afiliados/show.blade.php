@@ -15,7 +15,7 @@
     </div>
     <div>
         @if($afiliado->isActivo())
-        <a href="{{ route('autorizaciones.nueva') }}?dni={{ $afiliado->NRO_DOC }}" class="btn btn-ospl mr-2">
+        <a href="{{ route('autorizaciones.nueva') }}?dni={{ $afiliado->NRO_DOC }}" class="btn btn-primary mr-2">
             <i class='fa-solid fa-plus'></i> Nueva autorización
         </a>
         @endif
@@ -74,7 +74,7 @@
                             <td>{{ $a->FECHA_CARGA }}</td>
                             <td>
                                 <span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }}">
-                                    {{ $a->ESTADO }}
+                                    {{ strtoupper($a->ESTADO) }}
                                 </span>
                             </td>
                             <td>

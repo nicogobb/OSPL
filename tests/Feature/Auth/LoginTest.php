@@ -26,7 +26,7 @@ class LoginTest extends TestCase
     public function test_pagina_login_es_accesible(): void
     {
         // Sin tenant activo (tests vacían TENANCY_FALLBACK), / muestra la landing page
-        $this->get('/')->assertStatus(200)->assertSee('Zenda');
+        $this->get('/')->assertStatus(200)->assertSee('SaludAR');
     }
 
     public function test_login_exitoso_redirige_a_home_segun_rol(): void

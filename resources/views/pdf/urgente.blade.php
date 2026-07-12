@@ -6,21 +6,20 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 10px; color: #000; }
 
-.header-wrap { width: 100%; margin-bottom: 10px; }
-.header-logo { float: left; width: 48%; }
-.header-logo img { max-height: 40px; }
-.header-org { float: right; width: 50%; }
+table.header-wrap { width: 100%; margin-bottom: 10px; border-collapse: collapse; }
+table.header-wrap td { vertical-align: middle; }
+.header-logo { width: 25%; text-align: center; }
+.header-logo img { max-width: 70px; max-height: 50px; }
+.header-org { width: 75%; }
 
 table.header-info { width: 100%; border-collapse: collapse; }
 table.header-info td { padding: 4px 8px; text-align: center; font-size: 10px; border: 1px solid #ccc; }
-.header-org-name { background-color: #5599D0; color: #fff; font-weight: bold; font-size: 11px; }
-
-.clearfix::after { content: ""; display: table; clear: both; }
+.header-org-name { background-color: #0a534c; color: #fff; font-weight: bold; font-size: 11px; }
 
 table.data { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
 table.data td { padding: 5px 6px; border: 1px solid #ccc; font-size: 10px; vertical-align: top; }
 table.data td.section-title {
-    background-color: #5599D0;
+    background-color: #0a534c;
     color: #fff;
     font-weight: bold;
     text-align: center;
@@ -34,7 +33,7 @@ table.data td.num-orden {
     font-weight: bold;
     border: 1px solid #ccc;
     padding: 5px;
-    background-color: #5599D0;
+    background-color: #0a534c;
     color: #fff;
 }
 .conformidad td { height: 22px; }
@@ -43,27 +42,29 @@ table.data td.num-orden {
 <body>
 
 {{-- ENCABEZADO --}}
-<div class="header-wrap clearfix">
-    <div class="header-logo">
-        @php
-            $logoPath = storage_path('app/tenants/' . ($tenant?->slug ?? '_') . '/logo.png');
-            $logoSrc  = file_exists($logoPath)
-                ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
-                : null;
-        @endphp
-        @if($logoSrc)
-            <img src="{{ $logoSrc }}" alt="{{ $tenant?->shortName() ?? 'OS' }}">
-        @endif
-    </div>
-    <div class="header-org">
-        <table class="header-info">
-            <tr><td class="header-org-name">{{ $tenant?->name ?? 'Obra Social' }}</td></tr>
-            @if($tenant?->config('branding.phone'))
-            <tr><td>Teléfono: {{ $tenant->config('branding.phone') }}</td></tr>
+<table class="header-wrap">
+    <tr>
+        <td class="header-logo">
+            @php
+                $logoPath = storage_path('app/tenants/' . ($tenant?->slug ?? '_') . '/logo.png');
+                $logoSrc  = file_exists($logoPath)
+                    ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
+                    : null;
+            @endphp
+            @if($logoSrc)
+                <img src="{{ $logoSrc }}" alt="{{ $tenant?->shortName() ?? 'OS' }}">
             @endif
-        </table>
-    </div>
-</div>
+        </td>
+        <td class="header-org">
+            <table class="header-info">
+                <tr><td class="header-org-name">{{ $tenant?->name ?? 'Obra Social' }}</td></tr>
+                @if($tenant?->config('branding.phone'))
+                <tr><td>Teléfono: {{ $tenant->config('branding.phone') }}</td></tr>
+                @endif
+            </table>
+        </td>
+    </tr>
+</table>
 
 {{-- NÚMERO DE ORDEN --}}
 <table class="data">

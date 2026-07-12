@@ -16,7 +16,7 @@
                     <option value="PENDIENTE" {{ request('estado') === 'PENDIENTE' ? 'selected' : '' }}>Pendiente</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-sm btn-ospl mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
+            <button type="submit" class="btn btn-sm btn-primary mr-1"><i class='fa-solid fa-filter'></i> Filtrar</button>
             <a href="{{ route('liquidaciones.medicacion') }}" class="btn btn-sm btn-outline-secondary">Limpiar</a>
         </form>
     </div>
@@ -39,7 +39,7 @@
                     <td>{{ $m->FECHA_AUTORIZADO }}</td>
                     <td>
                         <span class="badge badge-{{ $m->ESTADO === 'AUTORIZADO' ? 'success' : 'warning text-dark' }}">
-                            {{ $m->ESTADO }}
+                            {{ strtoupper($m->ESTADO) }}
                         </span>
                     </td>
                 </tr>

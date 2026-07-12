@@ -20,11 +20,16 @@ class User extends Authenticatable
         'INICIALES',
         'FIRST',
         'email',
+        'PUEDE_EDITAR_AUTORIZACIONES',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
+    ];
+
+    protected $casts = [
+        'PUEDE_EDITAR_AUTORIZACIONES' => 'boolean',
     ];
 
     public function hasRole(string $role): bool
@@ -40,5 +45,10 @@ class User extends Authenticatable
     public function isPrimerLogin(): bool
     {
         return $this->FIRST === 'SI';
+    }
+
+    public function puedeEditarAutorizaciones(): bool
+    {
+        return (bool) $this->PUEDE_EDITAR_AUTORIZACIONES;
     }
 }

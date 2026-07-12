@@ -31,6 +31,8 @@ class Autorizacion extends Model
 
     public function scopeAutorizadas($query)
     {
-        return $query->where('ESTADO', 'AUTORIZADA');
+        // FINALIZADO es el estado real de "autorizada" en esta app (ver CLAUDE.md — el legacy
+        // autoaprueba al cargar). AUTORIZADO es un alias minoritario que también aparece en la BD.
+        return $query->whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO']);
     }
 }

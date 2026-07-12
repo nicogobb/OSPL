@@ -35,13 +35,14 @@ class UsuarioController extends Controller
         ]);
 
         User::create([
-            'username'  => $request->username,
-            'password'  => Hash::make($request->password),
-            'role'      => $request->role,
-            'APEYNOM'   => $request->APEYNOM,
-            'INICIALES' => $request->INICIALES ?? '',
-            'email'     => $request->email ?? '',
-            'FIRST'     => 'NO',
+            'username'                     => $request->username,
+            'password'                     => Hash::make($request->password),
+            'role'                         => $request->role,
+            'APEYNOM'                      => $request->APEYNOM,
+            'INICIALES'                    => $request->INICIALES ?? '',
+            'email'                        => $request->email ?? '',
+            'FIRST'                        => 'SI',
+            'PUEDE_EDITAR_AUTORIZACIONES'  => $request->boolean('PUEDE_EDITAR_AUTORIZACIONES'),
         ]);
 
         return redirect()->route('admin.usuarios')
@@ -67,11 +68,12 @@ class UsuarioController extends Controller
         ]);
 
         $usuario->update([
-            'username'  => $request->username,
-            'role'      => $request->role,
-            'APEYNOM'   => $request->APEYNOM,
-            'INICIALES' => $request->INICIALES ?? '',
-            'email'     => $request->email ?? '',
+            'username'                     => $request->username,
+            'role'                         => $request->role,
+            'APEYNOM'                      => $request->APEYNOM,
+            'INICIALES'                    => $request->INICIALES ?? '',
+            'email'                        => $request->email ?? '',
+            'PUEDE_EDITAR_AUTORIZACIONES'  => $request->boolean('PUEDE_EDITAR_AUTORIZACIONES'),
         ]);
 
         return redirect()->route('admin.usuarios')

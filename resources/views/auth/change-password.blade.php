@@ -26,7 +26,7 @@
                         <label>Confirmar contraseña</label>
                         <input type="password" name="password_confirmation" class="form-control" required>
                     </div>
-                    <button type="submit" class="btn btn-ospl btn-block">
+                    <button type="submit" class="btn btn-primary btn-block">
                         <i class='fa-solid fa-check'></i> Guardar Contraseña
                     </button>
                 </form>

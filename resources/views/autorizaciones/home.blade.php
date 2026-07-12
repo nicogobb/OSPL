@@ -7,7 +7,7 @@
 
 <div class="row mb-3">
     <div class="col">
-        <a href="{{ route('autorizaciones.nueva') }}" class="btn btn-ospl mr-2">
+        <a href="{{ route('autorizaciones.nueva') }}" class="btn btn-primary mr-2">
             <i class='fa-solid fa-plus'></i> Nueva Autorización
         </a>
         <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-outline-secondary mr-2">

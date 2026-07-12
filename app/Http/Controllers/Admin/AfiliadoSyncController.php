@@ -156,8 +156,12 @@ class AfiliadoSyncController extends Controller
                 $creados++;
             } else {
                 $afiliado = $dbAfiliados[$doc];
-                $afiliado->update(array_merge($data, ['ESTADO' => 'ACTIVO']));
-                $actualizados++;
+                // Solo tocar la BD si hay una diferencia real (mismo criterio que preview()) o si hay que reactivarlo
+                $necesitaUpdate = $this->hasMeaningfulChanges($afiliado, $excelRow) || $afiliado->ESTADO !== 'ACTIVO';
+                if ($necesitaUpdate) {
+                    $afiliado->update(array_merge($data, ['ESTADO' => 'ACTIVO']));
+                    $actualizados++;
+                }
             }
         }
 

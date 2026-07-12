@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role'       => \App\Http\Middleware\CheckRole::class,
             'superadmin' => \App\Http\Middleware\CheckSuperAdmin::class,
+            'module'     => \App\Http\Middleware\CheckModule::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

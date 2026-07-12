@@ -18,5 +18,5 @@ return [
      * Dominio base de la plataforma (sin subdominio).
      * Se usa para construir la URL de cada tenant.
      */
-    'base_domain' => env('TENANCY_BASE_DOMAIN', 'zenda.com.ar'),
+    'base_domain' => env('TENANCY_BASE_DOMAIN', 'saludar.com.ar'),
 ];

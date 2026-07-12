@@ -10,7 +10,7 @@ class AfiliadoController extends Controller
 {
     public function index()
     {
-        $afiliados = Afiliado::orderBy('APELLIDO_NOMBRE')->paginate(50);
+        $afiliados = Afiliado::orderBy('APELLIDO_NOMBRE')->get();
         return view('admin.afiliados.index', compact('afiliados'));
     }
 
@@ -29,7 +29,12 @@ class AfiliadoController extends Controller
     public function update(Request $request, $id)
     {
         $afiliado = Afiliado::findOrFail($id);
-        $afiliado->update($request->except('_token', '_method'));
+
+        $data = collect($request->except('_token', '_method'))
+            ->map(fn($v) => $v ?? '')
+            ->all();
+
+        $afiliado->update($data);
         return redirect()->route('admin.afiliados.show', $id)->with('success', 'Afiliado actualizado.');
     }
 

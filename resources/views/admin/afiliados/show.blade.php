@@ -106,7 +106,7 @@
                     <td>{{ $aut->TIPO_GESTION }}</td>
                     <td>{{ $aut->PRESTADOR }}</td>
                     <td>{{ $aut->FECHA_CARGA }}</td>
-                    <td><span class="badge badge-{{ $aut->ESTADO === 'FINALIZADO' ? 'success' : ($aut->ESTADO === 'pendiente' ? 'warning' : 'secondary') }}">{{ $aut->ESTADO }}</span></td>
+                    <td><span class="badge badge-{{ $aut->ESTADO === 'FINALIZADO' ? 'success' : ($aut->ESTADO === 'pendiente' ? 'warning' : 'secondary') }}">{{ strtoupper($aut->ESTADO) }}</span></td>
                     <td><a href="{{ route('admin.autorizaciones.show', $aut->ID_DOCUMENTO) }}" class="btn btn-xs btn-primary"><i class='fa-solid fa-eye'></i></a></td>
                 </tr>
                 @empty

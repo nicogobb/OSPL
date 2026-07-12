@@ -8,7 +8,11 @@
     </a>
 </div>
 
-<form method="POST" action="{{ route('auditoria.urgentes.store') }}">
+@if($errors->any())
+<div class="alert alert-danger">{{ $errors->first() }}</div>
+@endif
+
+<form method="POST" action="{{ route('auditoria.urgentes.store') }}" enctype="multipart/form-data">
 @csrf
 <div class="row">
     <div class="col-md-6">
@@ -42,7 +46,13 @@
             <div class="card-body">
                 <div class="form-group">
                     <label>Título / Práctica <span class="text-danger">*</span></label>
-                    <input type="text" name="TITULO" class="form-control" required value="{{ old('TITULO') }}">
+                    <input type="text" name="TITULO" class="form-control" required value="{{ old('TITULO') }}"
+                           list="prestacionesList" autocomplete="off">
+                    <datalist id="prestacionesList">
+                        @foreach($prestaciones as $p)
+                        <option value="{{ $p->DETALLE }}">
+                        @endforeach
+                    </datalist>
                 </div>
                 <div class="form-group">
                     <label>Diagnóstico</label>
@@ -65,7 +75,17 @@
                     <textarea name="OBSERVACIONES" class="form-control" rows="2">{{ old('OBSERVACIONES') }}</textarea>
                 </div>
                 <input type="hidden" name="TIPO_GESTION" value="URGENTE">
-                <input type="hidden" name="FECHA_VENCIMIENTO" value="">
+            </div>
+        </div>
+        <div class="card shadow-sm mb-3">
+            <div class="card-header"><i class='fa-solid fa-paperclip'></i> Adjuntos</div>
+            <div class="card-body">
+                <div class="form-group mb-0">
+                    <label>Archivos <span class="text-danger">*</span></label>
+                    <input type="file" name="archivos[]" class="form-control-file" multiple required
+                           accept=".pdf,.jpg,.jpeg,.png">
+                    <small class="text-muted">Obligatorio: la urgente queda autorizada al cargarla junto con el adjunto (orden médica, etc.).</small>
+                </div>
             </div>
         </div>
     </div>
