@@ -1,1 +1,1 @@
-@include(env('LANDING_VIEW', 'landing-comingsoon'))
+@include(env('LANDING_VIEW', 'landing-marketing'))

@@ -2,7 +2,14 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+// Re-siembra la demo pública (tenant "test") con datos ficticios cada madrugada — es una DB
+// compartida entre todos los visitantes, así que se resetea sola en vez de depender de que
+// alguien la limpie a mano. Requiere que el cron del servidor tenga
+// "* * * * * php artisan schedule:run" corriendo (ver CLAUDE.md, sección "Demo pública").
+Schedule::command('tenant:seed-demo test')->dailyAt('05:00');

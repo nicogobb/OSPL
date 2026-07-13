@@ -94,12 +94,14 @@
 
 <div class="container">
     <div class="logo">
-        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
-            <path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="#ffffff"/>
+        <svg viewBox="0 0 32 32" width="64" height="64" aria-hidden="true">
+            <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="#4fb0a5" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="24.5" r="2.2" fill="#ffffff"/>
         </svg>
     </div>
 
-    <h1 class="brand">SaludAR</h1>
+    <h1 class="brand">Salud<span style="color:#4fb0a5">AR</span></h1>
     <p class="tagline">Gestión moderna para obras sociales</p>
 
     <div class="divider"></div>

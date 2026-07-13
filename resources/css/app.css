@@ -50,6 +50,12 @@
     white-space: nowrap;
     transition: background .15s, color .15s;
 }
+.nav-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1 1 auto;
+}
 .nav-item:hover {
     background: rgba(255,255,255,.1);
     color: #fff;

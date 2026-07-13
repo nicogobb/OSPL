@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Auth;
@@ -10,6 +11,20 @@ use Tests\TestCase;
 class LoginTest extends TestCase
 {
     use DatabaseTransactions;
+
+    // Mismo patrón que CheckModuleTest/PadronTest: stub en memoria del singleton 'tenancy'
+    // para poder renderizar auth.login (que solo se muestra con un tenant activo) sin
+    // depender de un subdominio real ni de la conexión landlord.
+    private function fakeTenancyCon(?Tenant $tenant): void
+    {
+        app()->instance('tenancy', new class($tenant) {
+            public function __construct(private ?Tenant $tenant) {}
+            public function current(): ?Tenant { return $this->tenant; }
+            public function initialized(): bool { return $this->tenant !== null; }
+            public function initialize(Tenant $tenant): void {}
+            public function end(): void {}
+        });
+    }
 
     private function createUser(array $attrs = []): User
     {
@@ -28,6 +43,17 @@ class LoginTest extends TestCase
     {
         // Sin tenant activo (tests vacían TENANCY_FALLBACK), / muestra la landing page
         $this->get('/')->assertStatus(200)->assertSee('SaludAR');
+    }
+
+    public function test_pagina_login_con_tenant_activo_muestra_el_formulario(): void
+    {
+        $this->fakeTenancyCon(new Tenant(['name' => 'Obra Social del Personal Ladrillero', 'slug' => 'ospl', 'config' => []]));
+
+        $this->get('/')
+             ->assertStatus(200)
+             ->assertSee('login-card', false)
+             ->assertSee('field-input', false)
+             ->assertSee('Obra Social del Personal Ladrillero');
     }
 
     public function test_login_exitoso_redirige_a_home_segun_rol(): void

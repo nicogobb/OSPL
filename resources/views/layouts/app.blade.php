@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap4.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
 
     @vite(['resources/css/app.css'])
@@ -19,9 +20,36 @@
         :root {
             --color-primary: {{ $tenant?->config('branding.color_primary', '#274156') }};
             --color-secondary: {{ $tenant?->config('branding.color_secondary', '#1c6e8c') }};
+            --color-tertiary: #4fb0a5; /* verde-agua fijo de la marca SaludAR, no configurable por tenant */
         }
         * { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
         body { background: #f1f5f9; }
+
+        /* Sidebar como overlay en mobile — pisa los estilos inline de #sidebar/#main-content.
+           El !important en transition es necesario: el <aside> ya trae inline
+           "transition:width .3s ease" (para el collapse de desktop) y sin !important esa
+           declaración inline le gana en especificidad, así que el slide-in no animaba. */
+        @media (max-width: 767.98px) {
+            #sidebar {
+                transform: translateX(-100%);
+                transition: transform .32s cubic-bezier(.4,0,.2,1) !important;
+                width: 256px !important;
+            }
+            #sidebar.mobile-open { transform: translateX(0); }
+            #main-content { margin-left: 0 !important; }
+            #sidebarBackdrop {
+                position: fixed; inset: 0; z-index: 45;
+                background: rgba(0,0,0,.45);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .3s ease, visibility .3s ease;
+            }
+            #sidebarBackdrop.show { opacity: 1; visibility: visible; }
+            main { padding: 16px; }
+        }
+        @media (max-width: 480px) {
+            .topbar-username { display: none; }
+        }
     </style>
 
     @stack('styles')
@@ -34,9 +62,12 @@
 
     {{-- Brand --}}
     <div class="d-flex align-items-center" style="gap:12px; padding:16px 20px; border-bottom:1px solid rgba(255,255,255,.1); flex-shrink:0;">
-        <div class="d-flex align-items-center justify-content-center" style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.15); flex-shrink:0;">
-            <i class="fa-solid fa-shield-halved" style="color:#fff; font-size:.85rem;"></i>
-        </div>
+        <svg viewBox="0 0 32 32" width="32" height="32" style="flex-shrink:0;" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="rgba(255,255,255,.15)"/>
+            <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--color-tertiary)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="24.5" r="2.2" fill="#ffffff"/>
+        </svg>
         <span class="nav-text" style="color:#fff; font-weight:700; font-size:.95rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden;">
             {{ $tenant?->shortName() ?? 'Sistema' }}
         </span>
@@ -51,10 +82,11 @@
     <div style="padding:12px; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0;">
         <div class="nav-item" style="color:rgba(255,255,255,.35); cursor:default; font-size:.75rem;">
             <i class="fa-solid fa-circle-dot" style="font-size:.5rem;"></i>
-            <span class="nav-text">{{ $tenant?->name ?? 'SaludAR' }}</span>
+            <span class="nav-text">{{ 'SaludAR' }}</span>
         </div>
     </div>
 </aside>
+<div id="sidebarBackdrop"></div>
 @endauth
 
 {{-- ═══════════════════════════ MAIN ═══════════════════════════════ --}}
@@ -73,7 +105,7 @@
                 <div class="d-flex align-items-center justify-content-center" style="width:32px; height:32px; border-radius:50%; background:var(--color-primary); color:#fff; font-size:.75rem; font-weight:700; flex-shrink:0;">
                     {{ strtoupper(substr(auth()->user()->APEYNOM, 0, 1)) }}
                 </div>
-                <span style="font-size:.875rem; font-weight:500; color:#1e293b;">
+                <span class="topbar-username" style="font-size:.875rem; font-weight:500; color:#1e293b;">
                     {{ auth()->user()->APEYNOM }}
                 </span>
             </div>
@@ -114,16 +146,30 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap4.min.js"></script>
 
 <script>
 const sidebar     = document.getElementById('sidebar');
 const mainContent = document.getElementById('main-content');
 const toggleBtn   = document.getElementById('sidebarToggle');
+const backdrop    = document.getElementById('sidebarBackdrop');
+const isMobile    = () => window.matchMedia('(max-width: 767.98px)').matches;
 
 toggleBtn?.addEventListener('click', () => {
+    if (isMobile()) {
+        sidebar.classList.toggle('mobile-open');
+        backdrop?.classList.toggle('show');
+        return;
+    }
     const collapsed = sidebar.classList.toggle('collapsed');
     sidebar.style.width             = collapsed ? '64px' : '256px';
     mainContent.style.marginLeft    = collapsed ? '64px' : '256px';
+});
+
+backdrop?.addEventListener('click', () => {
+    sidebar.classList.remove('mobile-open');
+    backdrop.classList.remove('show');
 });
 
 $.fn.dataTable.ext.errMode = 'none';
@@ -140,7 +186,7 @@ window.initDT = function(selector, opts) {
     const bodyCols = firstRow.length ? firstRow.find('td').length : headCols;
     if (headCols !== bodyCols) return null;
     try {
-        return $t.DataTable(Object.assign({ order: [[0, 'desc']] }, opts || {}));
+        return $t.DataTable(Object.assign({ order: [[0, 'desc']], responsive: true }, opts || {}));
     } catch(e) { return null; }
 };
 </script>

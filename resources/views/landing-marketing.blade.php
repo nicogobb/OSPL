@@ -14,6 +14,7 @@
         :root {
             --primary: #274156;
             --secondary: #1c6e8c;
+            --tertiary: #4fb0a5;
             --accent: #22a7c8;
             --light: #f0f6fa;
             --text: #1a2e3d;
@@ -48,11 +49,24 @@
             justify-content: space-between;
         }
         .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
             font-size: 1.4rem;
             font-weight: 800;
             color: var(--primary);
             letter-spacing: -0.5px;
             text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
         .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
@@ -280,6 +294,26 @@
         }
         .cta-section p { color: rgba(255,255,255,.8); font-size: 1rem; margin-bottom: 32px; }
 
+        /* ─── DEMO PÚBLICA ─── */
+        .demo-card {
+            background: #fff;
+            border: 1px solid #e2ecf3;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 460px;
+            margin: 0 auto;
+            box-shadow: 0 12px 32px rgba(27,65,86,.08);
+        }
+        .demo-card table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+        .demo-card th, .demo-card td { text-align: left; padding: 7px 4px; border-bottom: 1px solid #eef2f5; }
+        .demo-card th { color: var(--muted); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+        .demo-card td code, .demo-password code { background: var(--light); padding: 2px 7px; border-radius: 5px; font-size: .85rem; color: var(--primary); }
+        .demo-password {
+            margin-top: 16px; padding: 12px 14px; background: var(--light); border-radius: 10px;
+            display: flex; align-items: center; justify-content: space-between; font-size: .88rem; color: var(--text);
+        }
+        .demo-note { font-size: .78rem; color: var(--muted); margin-top: 14px; text-align: center; }
+
         /* ─── FOOTER ─── */
         footer {
             background: #0f1e28;
@@ -301,12 +335,21 @@
 {{-- NAV --}}
 <nav>
     <div class="nav-inner">
-        <a href="#" class="nav-logo">SaludAR</a>
+        <a href="#" class="nav-logo">
+            <span class="nav-logo-icon">
+                <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                    <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--tertiary)" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="16" cy="24.5" r="2.2" fill="#ffffff"/>
+                </svg>
+            </span>
+            <span>Salud<span style="color:var(--tertiary)">AR</span></span>
+        </a>
         <ul class="nav-links">
             <li><a href="#modulos">Módulos</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#ventajas">Ventajas</a></li>
-            <li><a href="mailto:contacto@saludar.com.ar" class="btn-demo">Solicitar demo</a></li>
+            <li><a href="#demo" class="btn-demo">Probar demo</a></li>
         </ul>
     </div>
 </nav>
@@ -331,28 +374,6 @@
         </div>
     </div>
 </section>
-
-{{-- STATS --}}
-<div class="stats-strip">
-    <div class="stats-inner">
-        <div class="stat">
-            <div class="stat-num">9</div>
-            <div class="stat-label">Módulos integrados</div>
-        </div>
-        <div class="stat">
-            <div class="stat-num">7</div>
-            <div class="stat-label">Roles de acceso</div>
-        </div>
-        <div class="stat">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">En la nube</div>
-        </div>
-        <div class="stat">
-            <div class="stat-num">AWS</div>
-            <div class="stat-label">Infraestructura</div>
-        </div>
-    </div>
-</div>
 
 {{-- MÓDULOS --}}
 <section class="section" id="modulos">
@@ -493,6 +514,42 @@
                     <p>Subís el Excel del mes y el sistema detecta altas, modificaciones y candidatos a baja automáticamente.</p>
                 </div>
             </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                <div>
+                    <h6>100% a medida</h6>
+                    <p>¿Te falta un módulo, un reporte o una integración puntual? Se desarrolla — el sistema está pensado para adaptarse a cómo trabaja tu obra social, no al revés.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- DEMO PÚBLICA --}}
+<section class="section section-alt" id="demo">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2>Probá la demo, sin pedir permiso</h2>
+            <p>Un tenant público con datos 100% ficticios para que explores el sistema por tu cuenta, con cualquiera de los roles.</p>
+        </div>
+        <div class="demo-card">
+            <table>
+                <thead><tr><th>Rol</th><th>Usuario</th></tr></thead>
+                <tbody>
+                    <tr><td>Admin</td><td><code>admin</code></td></tr>
+                    <tr><td>Autorizaciones</td><td><code>autorizaciones</code></td></tr>
+                    <tr><td>Auditoría</td><td><code>auditoria</code></td></tr>
+                    <tr><td>Liquidaciones</td><td><code>liquidaciones</code></td></tr>
+                </tbody>
+            </table>
+            <div class="demo-password">
+                <span>Contraseña para todos</span>
+                <code>Demo2026!</code>
+            </div>
+            <a href="https://test.saludar.com.ar/" target="_blank" rel="noopener" class="btn-demo" style="display:block;text-align:center;margin-top:20px;padding:12px;">
+                Entrar a la demo <i class="fa-solid fa-arrow-right" style="margin-left:6px"></i>
+            </a>
+            <p class="demo-note">Datos ficticios, sin información real de ninguna obra social. Se reinicia todos los días.</p>
         </div>
     </div>
 </section>
@@ -510,7 +567,7 @@
 
 {{-- FOOTER --}}
 <footer>
-    <p><strong>SaludAR</strong> — Plataforma SaaS para obras sociales</p>
+    <p><strong>Salud<span style="color:var(--tertiary)">AR</span></strong> — Plataforma SaaS para obras sociales</p>
     <p style="margin-top:6px">contacto@saludar.com.ar</p>
 </footer>
 
