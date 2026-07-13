@@ -6,6 +6,11 @@
         <i class='fa-solid fa-arrow-left'></i>
     </a>
     <h2 class="page-title mb-0"><i class='fa-solid fa-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}</h2>
+    @if(!in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
+    <button class="btn btn-danger ml-auto" onclick="confirmarRechazo('{{ route('liquidaciones.autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
+        <i class='fa-solid fa-circle-xmark'></i> Invalidar
+    </button>
+    @endif
 </div>
 
 <div class="row">
@@ -43,4 +48,6 @@
         @endif
     </div>
 </div>
+
+@include('partials.motivo-rechazo-modal')
 @endsection

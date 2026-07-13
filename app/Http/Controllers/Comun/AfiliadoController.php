@@ -6,11 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Afiliado;
 use App\Models\Autorizacion;
 use App\Models\HistoriaClinica;
+use App\Services\RecordService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class AfiliadoController extends Controller
 {
+    public function __construct(private RecordService $records) {}
+
     public function index(Request $request)
     {
         $termino = $request->get('q', '');
@@ -112,6 +115,8 @@ class AfiliadoController extends Controller
             'ESTADO'         => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo_invalidacion,
         ]);
+
+        $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
 
         return redirect()->route('comun.afiliados.autorizaciones', $autorizacion->NRO_DOC)
             ->with('success', 'Autorización invalidada correctamente.');

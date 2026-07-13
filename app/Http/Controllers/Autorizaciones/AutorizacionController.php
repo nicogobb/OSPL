@@ -12,6 +12,7 @@ use App\Models\Prestacion;
 use App\Models\Profesional;
 use App\Services\ArchivoService;
 use App\Services\MailRouterService;
+use App\Services\RecordService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Log;
 
 class AutorizacionController extends Controller
 {
-    public function __construct(private ArchivoService $archivos) {}
+    public function __construct(private ArchivoService $archivos, private RecordService $records) {}
 
     public function create()
     {
@@ -93,6 +94,8 @@ class AutorizacionController extends Controller
             $this->archivos->guardar($request->file('archivos'), $aut->ID_DOCUMENTO, 'autorizacion');
         }
 
+        $this->records->log('AUTORIZACIONES', $aut->ID_DOCUMENTO, $aut->NRO_DOC, $aut->ESTADO);
+
         return redirect()->route('autorizaciones.show', $aut->ID_DOCUMENTO)
                          ->with('success', 'Autorización #' . $aut->ID_DOCUMENTO . ' creada correctamente.');
     }
@@ -135,7 +138,7 @@ class AutorizacionController extends Controller
     {
         $autorizacion = Autorizacion::findOrFail($id);
         $autorizacion->update([
-            'ESTADO'         => 'rechazada',
+            'ESTADO'         => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo,
             'USER_RECHAZO'   => auth()->user()->username,
         ]);
@@ -146,6 +149,7 @@ class AutorizacionController extends Controller
         // } catch (\Exception $e) {
         //     Log::error('Email rechazo #' . $id . ': ' . $e->getMessage());
         // }
+        $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
         return back()->with('success', 'Autorización rechazada.');
     }
 }

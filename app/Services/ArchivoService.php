@@ -15,6 +15,7 @@ class ArchivoService
         'traslado'     => 'autorizaciones/traslados',
         'turno'        => 'autorizaciones/turnos',
         'internacion'  => 'autorizaciones/internacion',
+        'medicacion'   => 'autorizaciones/medicacion',
     ];
 
     public function guardar(array $archivos, int $id, string $tipo = 'autorizacion'): array

@@ -9,6 +9,11 @@
             <i class="fa-solid fa-pen-to-square"></i> Procesar
         </a>
         @endif
+        @if(!in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
+        <button class="btn btn-danger" onclick="confirmarRechazo('{{ route('saludmental.autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
+            <i class="fa-solid fa-circle-xmark"></i> Invalidar
+        </button>
+        @endif
         <a href="{{ route('saludmental.autorizaciones') }}" class="btn btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Volver
         </a>
@@ -70,4 +75,6 @@
     </a>
 </div>
 @endif
+
+@include('partials.motivo-rechazo-modal')
 @endsection

@@ -14,6 +14,9 @@
         <a href="{{ route('admin.afiliados.edit', $afiliado->id) }}" class="btn btn-warning mr-2">
             <i class='fa-solid fa-pen'></i> Editar
         </a>
+        <a href="{{ route('admin.afiliados.hc', $afiliado->id) }}" class="btn btn-secondary mr-2">
+            <i class='fa-solid fa-folder-open'></i> Historia clínica
+        </a>
         @if($afiliado->isActivo())
         <form method="POST" action="{{ route('admin.afiliados.baja', $afiliado->id) }}" class="d-inline"
               onsubmit="return confirm('¿Dar de baja a {{ addslashes($afiliado->APELLIDO_NOMBRE) }}? No podrán cargarse nuevas autorizaciones.')">

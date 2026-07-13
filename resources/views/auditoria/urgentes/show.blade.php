@@ -14,7 +14,12 @@ Urgente #{{ $urgente->ID_DOCUMENTO }}
         <a href="{{ route('pdf.urgente', $urgente->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
             <i class='fa-solid fa-print'></i> PDF
         </a>
-        @if(!in_array($urgente->ESTADO, ['invalidada','rechazada']))
+        @if(auth()->user()->puedeEditarAutorizaciones() && !in_array($urgente->ESTADO, ['INVALIDADA']))
+        <a href="{{ route('auditoria.urgentes.edit', $urgente->ID_DOCUMENTO) }}" class="btn btn-warning mr-2">
+            <i class='fa-solid fa-pen'></i> Editar
+        </a>
+        @endif
+        @if(!in_array($urgente->ESTADO, ['INVALIDADA']))
         <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('auditoria.urgentes.invalidar', $urgente->ID_DOCUMENTO) }}')">
             <i class='fa-solid fa-circle-xmark'></i> Rechazar
         </button>

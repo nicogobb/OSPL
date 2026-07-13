@@ -43,11 +43,27 @@
     <a href="{{ route('autorizaciones.traslados') }}" class="nav-item {{ request()->routeIs('autorizaciones.traslados*') ? 'active' : '' }}">
         <i class="fa-solid fa-truck-medical"></i><span class="nav-text">Traslados</span>
     </a>
+    <a href="{{ route('autorizaciones.internaciones') }}" class="nav-item {{ request()->routeIs('autorizaciones.internaciones*') ? 'active' : '' }}">
+        <i class="fa-solid fa-bed"></i><span class="nav-text">Internaciones</span>
+    </a>
+    <a href="{{ route('autorizaciones.medicacion') }}" class="nav-item {{ request()->routeIs('autorizaciones.medicacion*') ? 'active' : '' }}">
+        <i class="fa-solid fa-pills"></i><span class="nav-text">Medicación</span>
+    </a>
+    <a href="{{ route('autorizaciones.turnos') }}" class="nav-item {{ request()->routeIs('autorizaciones.turnos*') ? 'active' : '' }}">
+        <i class="fa-solid fa-calendar-check"></i><span class="nav-text">Turnos</span>
+    </a>
+    <a href="{{ route('autorizaciones.patologias') }}" class="nav-item {{ request()->routeIs('autorizaciones.patologias*') ? 'active' : '' }}">
+        <i class="fa-solid fa-notes-medical"></i><span class="nav-text">Patologías</span>
+    </a>
 
 @elseif($role === 'auditoria')
     <div class="nav-section">General</div>
     <a href="{{ route('auditoria.home') }}" class="nav-item {{ request()->routeIs('auditoria.home') ? 'active' : '' }}">
         <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
+    </a>
+    <div class="nav-section">Afiliados</div>
+    <a href="{{ route('auditoria.afiliados') }}" class="nav-item {{ request()->routeIs('auditoria.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Buscar afiliado</span>
     </a>
     <div class="nav-section">Urgentes</div>
     <a href="{{ route('auditoria.urgentes') }}" class="nav-item {{ request()->routeIs('auditoria.urgentes*') ? 'active' : '' }}">
@@ -76,6 +92,10 @@
     <a href="{{ route('liquidaciones.home') }}" class="nav-item {{ request()->routeIs('liquidaciones.home') ? 'active' : '' }}">
         <i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span>
     </a>
+    <div class="nav-section">Afiliados</div>
+    <a href="{{ route('liquidaciones.afiliados') }}" class="nav-item {{ request()->routeIs('liquidaciones.afiliados*') ? 'active' : '' }}">
+        <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Buscar afiliado</span>
+    </a>
     <div class="nav-section">Liquidaciones</div>
     <a href="{{ route('liquidaciones.autorizaciones') }}" class="nav-item {{ request()->routeIs('liquidaciones.autorizaciones*') ? 'active' : '' }}">
         <i class="fa-solid fa-file-medical"></i><span class="nav-text">Autorizaciones</span>
@@ -88,6 +108,9 @@
     </a>
     <a href="{{ route('liquidaciones.medicacion') }}" class="nav-item {{ request()->routeIs('liquidaciones.medicacion*') ? 'active' : '' }}">
         <i class="fa-solid fa-pills"></i><span class="nav-text">Medicación</span>
+    </a>
+    <a href="{{ route('liquidaciones.padron') }}" class="nav-item {{ request()->routeIs('liquidaciones.padron*') ? 'active' : '' }}">
+        <i class="fa-solid fa-id-card-clip"></i><span class="nav-text">Buscar en padrones</span>
     </a>
 
 @elseif($role === 'recupero')

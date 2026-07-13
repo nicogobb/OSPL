@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Autorizacion;
+use App\Services\RecordService;
 use Illuminate\Http\Request;
 
 class AutorizacionController extends Controller
 {
+    public function __construct(private RecordService $records) {}
+
     // Columnas en el mismo orden que la definición `columns` del DataTable en la vista
     private const DT_COLUMNS = ['ID_DOCUMENTO', 'NRO_DOC', 'TITULO', 'TIPO_GESTION', 'PRESTADOR', 'FECHA_CARGA', 'ESTADO'];
 
@@ -74,10 +77,11 @@ class AutorizacionController extends Controller
     {
         $autorizacion = Autorizacion::findOrFail($id);
         $autorizacion->update([
-            'ESTADO' => 'invalidada',
+            'ESTADO' => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo,
             'USER_RECHAZO' => auth()->user()->username,
         ]);
+        $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
         return back()->with('success', 'Autorización invalidada.');
     }
 }

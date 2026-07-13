@@ -6,12 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Traslado;
 use App\Models\Afiliado;
 use App\Services\ArchivoService;
+use App\Services\RecordService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TrasladoController extends Controller
 {
-    public function __construct(private ArchivoService $archivos) {}
+    public function __construct(private ArchivoService $archivos, private RecordService $records) {}
 
     public function index()
     {
@@ -84,6 +85,7 @@ class TrasladoController extends Controller
         ]));
 
         $this->archivos->guardar($archivos, $traslado->ID, 'traslado');
+        $this->records->log('TRASLADOS', $traslado->ID, $traslado->NRO_DOC, $traslado->ESTADO);
 
         return redirect()->route('autorizaciones.traslados')->with('success', 'Traslado cargado y autorizado.');
     }

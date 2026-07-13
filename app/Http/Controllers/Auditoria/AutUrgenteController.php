@@ -7,12 +7,13 @@ use App\Models\AutUrgente;
 use App\Models\Afiliado;
 use App\Models\Prestacion;
 use App\Services\ArchivoService;
+use App\Services\RecordService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AutUrgenteController extends Controller
 {
-    public function __construct(private ArchivoService $archivos) {}
+    public function __construct(private ArchivoService $archivos, private RecordService $records) {}
 
     public function index()
     {
@@ -74,6 +75,7 @@ class AutUrgenteController extends Controller
         ]));
 
         $this->archivos->guardar($archivos, $urgente->ID_DOCUMENTO, 'urgente');
+        $this->records->log('URGENTES', $urgente->ID_DOCUMENTO, $urgente->NRO_DOC, $urgente->ESTADO);
 
         return redirect()->route('auditoria.urgentes')->with('success', 'Autorización urgente cargada.');
     }
@@ -89,10 +91,58 @@ class AutUrgenteController extends Controller
     {
         $urgente = AutUrgente::findOrFail($id);
         $urgente->update([
-            'ESTADO' => 'rechazada',
+            'ESTADO' => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo,
             'USER_RECHAZO' => auth()->user()->username,
         ]);
-        return back()->with('success', 'Autorización rechazada.');
+        $this->records->log('URGENTES', $urgente->ID_DOCUMENTO, $urgente->NRO_DOC, $urgente->ESTADO);
+        return back()->with('success', 'Autorización invalidada.');
+    }
+
+    public function edit($id)
+    {
+        $urgente = AutUrgente::findOrFail($id);
+
+        // Mismo criterio que autorizaciones: solo un grupo reducido de usuarios habilitados
+        // puede tocar una urgente ya finalizada.
+        if (!Auth::user()->puedeEditarAutorizaciones()) {
+            return view('auditoria.urgentes.edit-bloqueado', compact('urgente'));
+        }
+
+        return view('auditoria.urgentes.edit', [
+            'urgente'      => $urgente,
+            'prestaciones' => Prestacion::orderBy('DETALLE')->get(),
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        abort_unless(Auth::user()->puedeEditarAutorizaciones(), 403, 'No tenés permiso para editar urgentes ya cargadas.');
+
+        $urgente = AutUrgente::findOrFail($id);
+        $user    = Auth::user();
+
+        // Igual que el legacy (edit_aut_urgF.php): no es un edit puro, es un "re-finalizar" —
+        // se recalculan fechas y se reemplaza el auditor por quien edita, no se preserva el original.
+        $datos = collect($request->only([
+            'FECHA_ORDEN', 'TITULO', 'ESPECIFICACION', 'TIPO_GESTION', 'DIAGNOSTICO',
+            'ORIGEN', 'PRESTADOR', 'OBSERVACIONES', 'ESPECIFICACION_PREST', 'PROFESIONAL',
+        ]))->map(fn ($v) => $v ?? '')->all();
+
+        $urgente->update(array_merge($datos, [
+            'ESTADO'            => 'FINALIZADO',
+            'DESTINO'           => 'DEPARTAMENTO_MEDICO',
+            'FECHA_CARGA'       => now()->format('d/m/Y H:i'),
+            'FECHA_AUTORIZADO'  => now()->format('Y-m-d'),
+            'FECHA_VENCIMIENTO' => now()->addMonth()->format('Y-m-d'),
+            'USER_ID'           => (string) $user->id,
+            'USERNAME'          => $user->username,
+            'INICIALES'         => $user->INICIALES,
+            'AUDITOR'           => $user->APEYNOM,
+        ]));
+
+        $this->records->log('URGENTES', $urgente->ID_DOCUMENTO, $urgente->NRO_DOC, $urgente->ESTADO);
+
+        return redirect()->route('auditoria.urgentes.show', $id)->with('success', 'Urgente actualizada.');
     }
 }

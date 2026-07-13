@@ -72,7 +72,7 @@ type Query {
 }
 
 type Mutation {
-    "Actualizar el estado de una autorización (pendiente → autorizada | rechazada)"
+    "Actualizar el estado de una autorización (pendiente → FINALIZADO | RECHAZADO | INVALIDADA)"
     updateEstadoAutorizacion(
         ID_DOCUMENTO: ID!
         ESTADO: String!

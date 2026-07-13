@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Liquidaciones;
 
 use App\Http\Controllers\Controller;
 use App\Models\Autorizacion;
+use App\Services\RecordService;
 use Illuminate\Http\Request;
 
 class AutorizacionController extends Controller
 {
+    public function __construct(private RecordService $records) {}
+
     // Columnas en el mismo orden que la definición `columns` del DataTable en la vista
     // (2 = Paciente y 7 = Acciones no son ordenables, no tienen columna propia)
     private const DT_COLUMNS = [
@@ -84,5 +87,17 @@ class AutorizacionController extends Controller
     {
         $autorizacion = Autorizacion::with('afiliado')->findOrFail($id);
         return view('liquidaciones.autorizaciones.show', compact('autorizacion'));
+    }
+
+    public function invalidar(Request $request, $id)
+    {
+        $autorizacion = Autorizacion::findOrFail($id);
+        $autorizacion->update([
+            'ESTADO'         => 'INVALIDADA',
+            'MOTIVO_RECHAZO' => $request->motivo,
+            'USER_RECHAZO'   => auth()->user()->username,
+        ]);
+        $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
+        return back()->with('success', 'Autorización invalidada.');
     }
 }

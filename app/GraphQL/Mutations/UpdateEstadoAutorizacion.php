@@ -10,7 +10,7 @@ class UpdateEstadoAutorizacion
 {
     public function __invoke(mixed $root, array $args, GraphQLContext $context, ResolveInfo $resolveInfo): array
     {
-        $estadosValidos = ['FINALIZADO', 'rechazada', 'pendiente'];
+        $estadosValidos = ['FINALIZADO', 'RECHAZADO', 'INVALIDADA', 'pendiente'];
 
         if (! in_array($args['ESTADO'], $estadosValidos)) {
             return [
@@ -32,7 +32,7 @@ class UpdateEstadoAutorizacion
 
         $autorizacion->ESTADO = $args['ESTADO'];
 
-        if ($args['ESTADO'] === 'rechazada' && isset($args['MOTIVO_RECHAZO'])) {
+        if (in_array($args['ESTADO'], ['RECHAZADO', 'INVALIDADA']) && isset($args['MOTIVO_RECHAZO'])) {
             $autorizacion->MOTIVO_RECHAZO = $args['MOTIVO_RECHAZO'];
         }
 

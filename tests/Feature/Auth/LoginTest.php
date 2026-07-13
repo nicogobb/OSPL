@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class LoginTest extends TestCase
@@ -37,6 +38,21 @@ class LoginTest extends TestCase
             'username' => $user->username,
             'password' => 'TestPass123',
         ])->assertRedirect('/autorizaciones/home');
+    }
+
+    public function test_login_con_recordarme_no_revienta_y_setea_cookie(): void
+    {
+        $user = $this->createUser(['role' => 'autorizaciones']);
+
+        $response = $this->post('/login', [
+            'username' => $user->username,
+            'password' => 'TestPass123',
+            'remember' => '1',
+        ]);
+
+        $response->assertRedirect('/autorizaciones/home');
+        $response->assertCookie(Auth::getRecallerName());
+        $this->assertNotNull($user->fresh()->remember_token);
     }
 
     public function test_login_con_credenciales_incorrectas_vuelve_al_login(): void

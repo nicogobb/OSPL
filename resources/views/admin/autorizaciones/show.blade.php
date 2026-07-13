@@ -11,7 +11,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
         <a href="{{ route('pdf.autorizacion', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
             <i class='fa-solid fa-print'></i> PDF
         </a>
-        @if(!in_array($autorizacion->ESTADO, ['invalidada','rechazada']))
+        @if(!in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
         <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('admin.autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
             <i class='fa-solid fa-circle-xmark'></i> Invalidar
         </button>

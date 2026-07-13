@@ -11,6 +11,9 @@
     @else
         <span class="badge badge-success" style="font-size:.85rem">ACTIVO</span>
     @endif
+    <a href="{{ route('recupero.afiliados.hc', $afiliado->NRO_DOC) }}" class="btn btn-secondary btn-sm ml-auto">
+        <i class='fa-solid fa-folder-open'></i> Historia clínica
+    </a>
 </div>
 
 @if($afiliado->isBaja())
@@ -77,7 +80,7 @@
                 @else
                 <table class="table table-sm table-hover mb-0" id="tablaAuts">
                     <thead>
-                        <tr><th>#</th><th>Título</th><th>Prestador</th><th>Estado</th><th>Fecha</th></tr>
+                        <tr><th>#</th><th>Título</th><th>Prestador</th><th>Estado</th><th>Fecha</th><th></th></tr>
                     </thead>
                     <tbody>
                         @foreach($autorizaciones as $a)
@@ -91,6 +94,13 @@
                                 </span>
                             </td>
                             <td>{{ $a->FECHA_CARGA }}</td>
+                            <td>
+                                @if(!in_array($a->ESTADO, ['INVALIDADA','RECHAZADO']))
+                                <button class="btn btn-xs btn-danger" onclick="confirmarRechazo('{{ route('recupero.autorizaciones.invalidar', $a->ID_DOCUMENTO) }}')">
+                                    <i class='fa-solid fa-circle-xmark'></i>
+                                </button>
+                                @endif
+                            </td>
                         </tr>
                         @endforeach
                     </tbody>
@@ -100,6 +110,8 @@
         </div>
     </div>
 </div>
+
+@include('partials.motivo-rechazo-modal')
 @endsection
 @push('scripts')
 <script>initDT('#tablaInt', {paging: false, info: false}); initDT('#tablaAuts');</script>

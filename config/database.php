@@ -94,6 +94,24 @@ return [
             'engine'    => null,
         ],
 
+        // Staging local para sincronizar el padrón histórico (ver comando `padron:sincronizar`):
+        // el usuario restaura acá un dump mysqldump del sistema externo cuando quiere actualizar
+        // los datos; Laravel nunca se conecta al host remoto directamente, solo lee de esta DB
+        // local y vuelca normalizado a `padron_historico` en la DB del tenant.
+        'padron_raw' => [
+            'driver'    => 'mysql',
+            'host'      => env('DB_HOST', '127.0.0.1'),
+            'port'      => env('DB_PORT', '3306'),
+            'database'  => env('DB_PADRON_RAW_DATABASE', 'padron_raw'),
+            'username'  => env('DB_USERNAME', 'root'),
+            'password'  => env('DB_PASSWORD', ''),
+            'charset'   => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix'    => '',
+            'strict'    => true,
+            'engine'    => null,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),

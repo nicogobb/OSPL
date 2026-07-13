@@ -40,7 +40,7 @@
                 <div class="form-group">
                     <label>Estado</label>
                     <select name="ESTADO" class="form-control">
-                        @foreach(['pendiente','FINALIZADO','rechazada','invalidada'] as $e)
+                        @foreach(['pendiente','FINALIZADO','RECHAZADO','INVALIDADA'] as $e)
                         <option value="{{ $e }}" {{ old('ESTADO', $autorizacion->ESTADO) == $e ? 'selected' : '' }}>{{ strtoupper($e) }}</option>
                         @endforeach
                     </select>

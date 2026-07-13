@@ -14,8 +14,11 @@ use App\Http\Controllers\Liquidaciones\AutorizacionController as LiqAutorizacion
 use App\Http\Controllers\Liquidaciones\TrasladoController as LiqTrasladoController;
 use App\Http\Controllers\Liquidaciones\InternacionController as LiqInternacionController;
 use App\Http\Controllers\Liquidaciones\MedicacionController as LiqMedicacionController;
+use App\Http\Controllers\Liquidaciones\AfiliadoController as LiqAfiliadoController;
+use App\Http\Controllers\Liquidaciones\PadronController as LiqPadronController;
 use App\Http\Controllers\Recupero\InternacionController as RecInternacionController;
 use App\Http\Controllers\Recupero\AfiliadoController as RecAfiliadoController;
+use App\Http\Controllers\Recupero\AutorizacionController as RecAutorizacionController;
 use App\Http\Controllers\Comun;
 use App\Http\Controllers\SuperAdmin;
 
@@ -52,6 +55,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/afiliados/{id}/baja', [Admin\AfiliadoController::class, 'darDeBaja'])->name('afiliados.baja');
     Route::post('/afiliados/{id}/reactivar', [Admin\AfiliadoController::class, 'reactivar'])->name('afiliados.reactivar');
     Route::delete('/afiliados/{id}', [Admin\AfiliadoController::class, 'destroy'])->name('afiliados.destroy');
+    Route::get('/afiliados/{id}/hc', [Admin\AfiliadoController::class, 'hc'])->name('afiliados.hc');
+    Route::post('/afiliados/{id}/hc', [Admin\AfiliadoController::class, 'hcStore'])->name('afiliados.hc.store');
     Route::get('/autorizaciones', [Admin\AutorizacionController::class, 'index'])->name('autorizaciones');
     Route::get('/autorizaciones/data', [Admin\AutorizacionController::class, 'data'])->name('autorizaciones.data');
     Route::get('/autorizaciones/{id}', [Admin\AutorizacionController::class, 'show'])->name('autorizaciones.show');
@@ -70,6 +75,19 @@ Route::middleware(['auth', 'role:autorizaciones', 'module:autorizaciones'])->pre
     Route::get('/traslados/nuevo', [Autorizaciones\TrasladoController::class, 'create'])->name('traslados.nueva');
     Route::post('/traslados', [Autorizaciones\TrasladoController::class, 'store'])->name('traslados.store');
     Route::get('/traslados/{id}', [Autorizaciones\TrasladoController::class, 'show'])->name('traslados.show');
+    Route::get('/internaciones', [Autorizaciones\InternacionController::class, 'create'])->name('internaciones');
+    Route::post('/internaciones', [Autorizaciones\InternacionController::class, 'store'])->name('internaciones.store');
+    Route::get('/medicacion', [Autorizaciones\MedicacionController::class, 'index'])->name('medicacion');
+    Route::get('/medicacion/nueva', [Autorizaciones\MedicacionController::class, 'create'])->name('medicacion.nueva');
+    Route::post('/medicacion', [Autorizaciones\MedicacionController::class, 'store'])->name('medicacion.store');
+    Route::post('/medicacion/{id}/finalizar', [Autorizaciones\MedicacionController::class, 'finalizar'])->name('medicacion.finalizar');
+    Route::get('/turnos', [Autorizaciones\TurnoController::class, 'index'])->name('turnos');
+    Route::get('/turnos/nuevo', [Autorizaciones\TurnoController::class, 'create'])->name('turnos.nuevo');
+    Route::post('/turnos', [Autorizaciones\TurnoController::class, 'store'])->name('turnos.store');
+    Route::post('/turnos/{id}/finalizar', [Autorizaciones\TurnoController::class, 'finalizar'])->name('turnos.finalizar');
+    Route::get('/patologias', [Autorizaciones\PatologiaController::class, 'index'])->name('patologias');
+    Route::get('/patologias/nueva', [Autorizaciones\PatologiaController::class, 'create'])->name('patologias.nueva');
+    Route::post('/patologias', [Autorizaciones\PatologiaController::class, 'store'])->name('patologias.store');
     Route::get('/{id}', [Autorizaciones\AutorizacionController::class, 'show'])->name('show');
     Route::get('/{id}/editar', [Autorizaciones\AutorizacionController::class, 'edit'])->name('edit');
     Route::put('/{id}', [Autorizaciones\AutorizacionController::class, 'update'])->name('update');
@@ -83,7 +101,15 @@ Route::middleware(['auth', 'role:auditoria', 'module:auditoria'])->prefix('audit
     Route::get('/urgentes/nueva', [Auditoria\AutUrgenteController::class, 'create'])->name('urgentes.nueva');
     Route::post('/urgentes', [Auditoria\AutUrgenteController::class, 'store'])->name('urgentes.store');
     Route::get('/urgentes/{id}', [Auditoria\AutUrgenteController::class, 'show'])->name('urgentes.show');
+    Route::get('/urgentes/{id}/editar', [Auditoria\AutUrgenteController::class, 'edit'])->name('urgentes.edit');
+    Route::put('/urgentes/{id}', [Auditoria\AutUrgenteController::class, 'update'])->name('urgentes.update');
     Route::post('/urgentes/{id}/invalidar', [Auditoria\AutUrgenteController::class, 'invalidar'])->name('urgentes.invalidar');
+    Route::get('/afiliados', [Auditoria\AfiliadoController::class, 'index'])->name('afiliados');
+    Route::get('/afiliados/{nro_doc}', [Auditoria\AfiliadoController::class, 'show'])->name('afiliados.show');
+    Route::get('/afiliados/{nro_doc}/editar', [Auditoria\AfiliadoController::class, 'edit'])->name('afiliados.edit');
+    Route::put('/afiliados/{nro_doc}', [Auditoria\AfiliadoController::class, 'update'])->name('afiliados.update');
+    Route::get('/afiliados/{nro_doc}/hc', [Auditoria\AfiliadoController::class, 'hc'])->name('afiliados.hc');
+    Route::post('/afiliados/{nro_doc}/hc', [Auditoria\AfiliadoController::class, 'hcStore'])->name('afiliados.hc.store');
 });
 
 // Salud Mental
@@ -95,6 +121,7 @@ Route::middleware(['auth', 'role:saludmental', 'module:saludmental'])->prefix('s
     Route::get('/autorizaciones/{id}', [SaludMental\AutorizacionController::class, 'show'])->name('autorizaciones.show');
     Route::get('/autorizaciones/{id}/editar', [SaludMental\AutorizacionController::class, 'edit'])->name('autorizaciones.edit');
     Route::put('/autorizaciones/{id}', [SaludMental\AutorizacionController::class, 'update'])->name('autorizaciones.update');
+    Route::post('/autorizaciones/{id}/invalidar', [SaludMental\AutorizacionController::class, 'invalidar'])->name('autorizaciones.invalidar');
     Route::get('/evolucion/{nro_doc}', [SaludMental\EvolucionController::class, 'index'])->name('evolucion');
     Route::post('/evolucion', [SaludMental\EvolucionController::class, 'store'])->name('evolucion.store');
     Route::get('/hc/{nro_doc}', [SaludMental\HcController::class, 'index'])->name('hc');
@@ -106,10 +133,15 @@ Route::middleware(['auth', 'role:liquidaciones', 'module:liquidaciones'])->prefi
     Route::get('/autorizaciones', [LiqAutorizacionController::class, 'index'])->name('autorizaciones');
     Route::get('/autorizaciones/data', [LiqAutorizacionController::class, 'data'])->name('autorizaciones.data');
     Route::get('/autorizaciones/{id}', [LiqAutorizacionController::class, 'show'])->name('autorizaciones.show');
+    Route::post('/autorizaciones/{id}/invalidar', [LiqAutorizacionController::class, 'invalidar'])->name('autorizaciones.invalidar');
     Route::get('/traslados', [LiqTrasladoController::class, 'index'])->name('traslados');
     Route::get('/internaciones', [LiqInternacionController::class, 'index'])->name('internaciones');
     Route::get('/internaciones/data', [LiqInternacionController::class, 'data'])->name('internaciones.data');
     Route::get('/medicacion', [LiqMedicacionController::class, 'index'])->name('medicacion');
+    Route::get('/afiliados', [LiqAfiliadoController::class, 'index'])->name('afiliados');
+    Route::get('/afiliados/{nro_doc}', [LiqAfiliadoController::class, 'show'])->name('afiliados.show');
+    Route::get('/afiliados/{nro_doc}/hc', [LiqAfiliadoController::class, 'hc'])->name('afiliados.hc');
+    Route::get('/padron', [LiqPadronController::class, 'buscar'])->name('padron');
 });
 
 // Recupero
@@ -120,6 +152,8 @@ Route::middleware(['auth', 'role:recupero', 'module:recupero'])->prefix('recuper
     Route::get('/internaciones/{id}', [RecInternacionController::class, 'show'])->name('internaciones.show');
     Route::get('/afiliados', [RecAfiliadoController::class, 'index'])->name('afiliados');
     Route::get('/afiliados/{nro_doc}', [RecAfiliadoController::class, 'show'])->name('afiliados.show');
+    Route::get('/afiliados/{nro_doc}/hc', [RecAfiliadoController::class, 'hc'])->name('afiliados.hc');
+    Route::post('/autorizaciones/{id}/invalidar', [RecAutorizacionController::class, 'invalidar'])->name('autorizaciones.invalidar');
 });
 
 // Comun (portal afiliado)
