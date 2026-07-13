@@ -366,12 +366,6 @@
             Digitalizá autorizaciones, traslados, auditoría, liquidaciones y afiliados en un solo sistema
             accesible desde cualquier lugar, sin instalaciones.
         </p>
-        <div class="hero-actions">
-            <a href="mailto:contacto@saludar.com.ar" class="btn-primary-white">
-                <i class="fa-solid fa-calendar-check" style="margin-right:8px"></i>Solicitar demo gratuita
-            </a>
-            <a href="#modulos" class="btn-outline-white">Ver módulos</a>
-        </div>
     </div>
 </section>
 
