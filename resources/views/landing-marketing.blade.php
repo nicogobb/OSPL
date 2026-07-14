@@ -515,6 +515,13 @@
                     <p>¿Te falta un módulo, un reporte o una integración puntual? Se desarrolla — el sistema está pensado para adaptarse a cómo trabaja tu obra social, no al revés.</p>
                 </div>
             </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <div>
+                    <h6>Cada obra social nueva suma valor a la red</h6>
+                    <p>A medida que más obras sociales se suman a SaludAR, el objetivo es que derivar pacientes, coordinar prestadores y comunicarse entre ellas sea cada vez más simple — sin perder el aislamiento de datos de cada cliente.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
