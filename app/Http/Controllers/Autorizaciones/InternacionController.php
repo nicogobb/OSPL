@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Afiliado;
 use App\Models\Internacion;
 use App\Services\ArchivoService;
-use App\Services\MailRouterService;
 use App\Services\RecordService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,12 +45,6 @@ class InternacionController extends Controller
 
         $this->archivos->guardar($request->file('archivos'), $internacion->ID, 'internacion');
         $this->records->log('INTERNACIONES', $internacion->ID, $internacion->NRO_DOC, 'FINALIZADO');
-
-        // A diferencia del legacy (switch hardcodeado de ~9 emails por prestación), el destinatario
-        // sale del routing configurable por tenant — mismo criterio de generalización SaaS que
-        // el resto de la app (ver MailRouterService y Tenant::defaultDestino()).
-        // TODO: habilitar cuando esté configurado MAIL_PASSWORD en .env
-        // $destinatario = MailRouterService::resolverDestinatario(app('tenancy')->current()?->defaultDestino() ?? 'DEPARTAMENTO_MEDICO');
 
         return redirect()->route('autorizaciones.home')->with('success', 'Internación cargada correctamente.');
     }
