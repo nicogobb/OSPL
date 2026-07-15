@@ -518,8 +518,8 @@
             <div class="feature-card">
                 <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
                 <div>
-                    <h6>Cada obra social nueva suma valor a la red</h6>
-                    <p>A medida que más obras sociales se suman a SaludAR, el objetivo es que derivar pacientes, coordinar prestadores y comunicarse entre ellas sea cada vez más simple — sin perder el aislamiento de datos de cada cliente.</p>
+                    <h6>Pensado para obras sociales con convenios</h6>
+                    <p>Si tu obra social tiene convenios con otras, y ambas forman parte de la red SaludAR, el objetivo es que conectarse y coordinar la atención entre ellas sea cada vez más simple — cuantas más obras sociales se suman, más fácil se vuelve.</p>
                 </div>
             </div>
         </div>
