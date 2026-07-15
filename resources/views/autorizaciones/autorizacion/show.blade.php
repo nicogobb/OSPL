@@ -14,10 +14,12 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
         <a href="{{ route('pdf.autorizacion', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
             <i class='fa-solid fa-print'></i> PDF
         </a>
-        @if(auth()->user()->puedeEditarAutorizaciones() || !in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO','FINALIZADO']))
+        @if(auth()->user()->puedeEditarAutorizaciones())
         <a href="{{ route('autorizaciones.edit', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-warning mr-2">
             <i class='fa-solid fa-pen'></i> Editar
         </a>
+        @endif
+        @if(!in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
         <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
             <i class='fa-solid fa-circle-xmark'></i> Rechazar
         </button>
