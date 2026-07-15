@@ -46,6 +46,31 @@
             }
             #sidebarBackdrop.show { opacity: 1; visibility: visible; }
             main { padding: 16px; }
+
+            /* Footer de paginación de DataTables: .pagination de Bootstrap4 es flex sin wrap,
+               así que en mobile los botones de página se salían del ancho en vez de acomodarse
+               (quedaba "roto"/gigante) — ver nota de min-width:0 en <main> arriba, mismo tipo
+               de causa (nada contenía el desborde), acá el fix es dejar que envuelva. */
+            .dataTables_wrapper .dataTables_paginate .pagination {
+                flex-wrap: wrap;
+                justify-content: center;
+                row-gap: 4px;
+            }
+            .dataTables_wrapper .dataTables_paginate .page-link {
+                padding: .375rem .6rem;
+                font-size: .8rem;
+            }
+            .dataTables_wrapper .dataTables_length,
+            .dataTables_wrapper .dataTables_filter,
+            .dataTables_wrapper .dataTables_info {
+                text-align: center;
+                font-size: .8rem;
+            }
+            .dataTables_wrapper .dataTables_filter input {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 4px;
+            }
         }
         @media (max-width: 480px) {
             .topbar-username { display: none; }
@@ -122,7 +147,7 @@
     @endauth
 
     {{-- ─── CONTENT ─── --}}
-    <main style="flex:1; padding:24px;">
+    <main style="flex:1; min-width:0; padding:24px;">
 
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
