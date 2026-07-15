@@ -129,7 +129,15 @@ class AutorizacionController extends Controller
     {
         abort_unless(Auth::user()->puedeEditarAutorizaciones(), 403, 'No tenés permiso para editar autorizaciones ya cargadas.');
 
-        Autorizacion::findOrFail($id)->update($request->except('_token', '_method'));
+        // ConvertEmptyStringsToNull convierte cualquier campo vacío del form a null antes de
+        // llegar acá — varias columnas de esta tabla legacy son NOT NULL sin default (ej.
+        // OBSERVACIONES, DIAGNOSTICO, FECHA_ORDEN), así que hay que normalizar de vuelta a ''
+        // antes del update() o MySQL tira Integrity constraint violation.
+        $data = collect($request->except('_token', '_method'))
+            ->map(fn ($v) => $v ?? '')
+            ->all();
+
+        Autorizacion::findOrFail($id)->update($data);
         return redirect()->route('autorizaciones.show', $id)->with('success', 'Autorización actualizada.');
     }
 

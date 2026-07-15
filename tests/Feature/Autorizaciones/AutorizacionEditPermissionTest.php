@@ -81,4 +81,24 @@ class AutorizacionEditPermissionTest extends TestCase
 
         $this->assertSame('RX', $aut->fresh()->TITULO);
     }
+
+    // Regresión: OBSERVACIONES (y otras columnas NOT NULL sin default heredadas del dump legacy)
+    // llegaban como null por ConvertEmptyStringsToNull cuando el campo del form se dejaba vacío,
+    // y el update() tiraba 500 (Integrity constraint violation) antes de normalizar null -> ''.
+    public function test_dejar_observaciones_vacio_no_rompe_el_update(): void
+    {
+        $aut = $this->autorizacionDePrueba();
+
+        $this->actingAs($this->makeUser(['role' => 'autorizaciones', 'PUEDE_EDITAR_AUTORIZACIONES' => true]))
+             ->put("/autorizaciones/{$aut->ID_DOCUMENTO}", [
+                 'TITULO'             => 'RX',
+                 'OBSERVACIONES'      => '',
+                 'DIAGNOSTICO'        => '',
+                 'FECHA_ORDEN'        => $aut->FECHA_ORDEN,
+                 'FECHA_VENCIMIENTO'  => $aut->FECHA_VENCIMIENTO,
+             ])
+             ->assertRedirect(route('autorizaciones.show', $aut->ID_DOCUMENTO));
+
+        $this->assertSame('', $aut->fresh()->OBSERVACIONES);
+    }
 }
