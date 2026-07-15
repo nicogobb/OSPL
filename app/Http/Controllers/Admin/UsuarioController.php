@@ -12,6 +12,21 @@ class UsuarioController extends Controller
 {
     const ROLES = ['admin','autorizaciones','auditoria','saludmental','liquidaciones','recupero','comun'];
 
+    // Roles asignables: 'admin' siempre, el resto solo si el módulo está habilitado para el tenant.
+    // $rolActual se incluye igual aunque su módulo esté deshabilitado, para no dejar el <select>
+    // de edit() sin la opción del rol que el usuario ya tiene asignado.
+    private function rolesDisponibles(?string $rolActual = null): array
+    {
+        $tenant = app('tenancy')->current();
+
+        return array_values(array_filter(self::ROLES, function ($rol) use ($tenant, $rolActual) {
+            if ($rol === 'admin' || $rol === $rolActual) {
+                return true;
+            }
+            return $tenant?->config("modules.{$rol}", true) ?? true;
+        }));
+    }
+
     public function index()
     {
         $usuarios = User::orderBy('role')->orderBy('APEYNOM')->get();
@@ -20,7 +35,7 @@ class UsuarioController extends Controller
 
     public function create()
     {
-        return view('admin.usuarios.create', ['roles' => self::ROLES]);
+        return view('admin.usuarios.create', ['roles' => $this->rolesDisponibles()]);
     }
 
     public function store(Request $request)
@@ -28,7 +43,7 @@ class UsuarioController extends Controller
         $request->validate([
             'username' => ['required','string','max:100', Rule::unique('users','username')],
             'APEYNOM'  => ['required','string','max:100'],
-            'role'     => ['required', Rule::in(self::ROLES)],
+            'role'     => ['required', Rule::in($this->rolesDisponibles())],
             'email'    => ['nullable','email','max:100'],
             'INICIALES'=> ['nullable','string','max:5'],
             'password' => ['required','string','min:6','confirmed'],
@@ -52,7 +67,7 @@ class UsuarioController extends Controller
     public function edit($id)
     {
         $usuario = User::findOrFail($id);
-        return view('admin.usuarios.edit', ['usuario' => $usuario, 'roles' => self::ROLES]);
+        return view('admin.usuarios.edit', ['usuario' => $usuario, 'roles' => $this->rolesDisponibles($usuario->role)]);
     }
 
     public function update(Request $request, $id)
@@ -62,7 +77,7 @@ class UsuarioController extends Controller
         $request->validate([
             'username'  => ['required','string','max:100', Rule::unique('users','username')->ignore($id)],
             'APEYNOM'   => ['required','string','max:100'],
-            'role'      => ['required', Rule::in(self::ROLES)],
+            'role'      => ['required', Rule::in($this->rolesDisponibles($usuario->role))],
             'email'     => ['nullable','email','max:100'],
             'INICIALES' => ['nullable','string','max:5'],
         ]);
