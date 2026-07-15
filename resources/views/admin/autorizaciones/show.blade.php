@@ -59,7 +59,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
                 <p>{{ $autorizacion->ESPECIFICACION ?: '—' }}</p>
                 <p class="text-muted small mb-1">Observaciones</p>
                 <p>{{ $autorizacion->OBSERVACIONES ?: '—' }}</p>
-                @if($autorizacion->MOTIVO_RECHAZO)
+                @if($autorizacion->MOTIVO_RECHAZO && in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
                 <div class="alert alert-danger mt-2 py-2">
                     <strong>Motivo rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}
                 </div>

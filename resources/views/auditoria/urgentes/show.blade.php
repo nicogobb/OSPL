@@ -89,7 +89,7 @@ Urgente #{{ $urgente->ID_DOCUMENTO }}
 </div>
 @endif
 
-@if($urgente->MOTIVO_RECHAZO)
+@if($urgente->MOTIVO_RECHAZO && $urgente->ESTADO === 'INVALIDADA')
 <div class="alert alert-danger">
     <strong>Rechazo:</strong> {{ $urgente->MOTIVO_RECHAZO }}
 </div>

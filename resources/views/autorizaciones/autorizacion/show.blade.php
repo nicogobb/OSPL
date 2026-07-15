@@ -109,7 +109,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 </div>
 @endif
 
-@if($autorizacion->MOTIVO_RECHAZO)
+@if($autorizacion->MOTIVO_RECHAZO && in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
 <div class="alert alert-danger">
     <strong><i class='fa-solid fa-circle-xmark'></i> Rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}
     <span class="text-muted ml-2">por {{ $autorizacion->USER_RECHAZO }}</span>

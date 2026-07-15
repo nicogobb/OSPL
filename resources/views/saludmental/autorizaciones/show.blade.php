@@ -55,7 +55,7 @@
         </div>
         @endforeach
 
-        @if($autorizacion->MOTIVO_RECHAZO)
+        @if($autorizacion->MOTIVO_RECHAZO && in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
         <div class="col-12 mt-2">
             <div class="alert alert-danger mb-0">
                 <strong>Motivo de rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}

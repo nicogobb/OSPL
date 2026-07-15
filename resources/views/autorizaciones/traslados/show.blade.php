@@ -94,7 +94,7 @@ Traslado #{{ $traslado->ID }}
 </div>
 @endif
 
-@if($traslado->MOTIVO_RECHAZO)
+@if($traslado->MOTIVO_RECHAZO && !in_array($traslado->ESTADO, ['FINALIZADO','AUTORIZADO']))
 <div class="alert alert-danger">
     <strong><i class='fa-solid fa-circle-xmark'></i> Rechazo:</strong> {{ $traslado->MOTIVO_RECHAZO }}
 </div>
