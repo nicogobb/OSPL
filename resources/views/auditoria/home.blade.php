@@ -5,15 +5,13 @@
 @section('content')
 <h2 class="page-title"><i class='fa-solid fa-bell'></i> Panel de Auditoría</h2>
 
-<div class="row mb-3">
-    <div class="col">
-        <a href="{{ route('auditoria.urgentes.nueva') }}" class="btn btn-primary mr-2">
-            <i class='fa-solid fa-plus'></i> Nueva Autorización Urgente
-        </a>
-        <a href="{{ route('auditoria.urgentes') }}" class="btn btn-outline-secondary">
-            <i class='fa-solid fa-list-ul'></i> Ver Urgentes
-        </a>
-    </div>
+<div class="d-flex flex-wrap mb-3" style="gap:8px;">
+    <a href="{{ route('auditoria.urgentes.nueva') }}" class="btn btn-primary">
+        <i class='fa-solid fa-plus'></i> Nueva Autorización Urgente
+    </a>
+    <a href="{{ route('auditoria.urgentes') }}" class="btn btn-outline-secondary">
+        <i class='fa-solid fa-list-ul'></i> Ver Urgentes
+    </a>
 </div>
 
 <div class="card shadow-sm">

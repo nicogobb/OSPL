@@ -5,18 +5,16 @@
 @section('content')
 <h2 class="page-title"><i class='fa-solid fa-file'></i> Autorizaciones Médicas</h2>
 
-<div class="row mb-3">
-    <div class="col">
-        <a href="{{ route('autorizaciones.nueva') }}" class="btn btn-primary mr-2">
-            <i class='fa-solid fa-plus'></i> Nueva Autorización
-        </a>
-        <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-outline-secondary mr-2">
-            <i class='fa-solid fa-magnifying-glass'></i> Buscar Afiliado
-        </a>
-        <a href="{{ route('autorizaciones.traslados') }}" class="btn btn-outline-secondary">
-            <i class='fa-solid fa-arrows-rotate'></i> Traslados
-        </a>
-    </div>
+<div class="d-flex flex-wrap mb-3" style="gap:8px;">
+    <a href="{{ route('autorizaciones.nueva') }}" class="btn btn-primary">
+        <i class='fa-solid fa-plus'></i> Nueva Autorización
+    </a>
+    <a href="{{ route('autorizaciones.afiliados') }}" class="btn btn-outline-secondary">
+        <i class='fa-solid fa-magnifying-glass'></i> Buscar Afiliado
+    </a>
+    <a href="{{ route('autorizaciones.traslados') }}" class="btn btn-outline-secondary">
+        <i class='fa-solid fa-arrows-rotate'></i> Traslados
+    </a>
 </div>
 
 <div class="card shadow-sm">
@@ -60,6 +58,6 @@
 
 @push('scripts')
 <script>
-    $('#tablaPendientes').DataTable({ searching: false, paging: false, info: false });
+    initDT('#tablaPendientes', { searching: false, paging: false, info: false });
 </script>
 @endpush

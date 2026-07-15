@@ -52,7 +52,7 @@ function buscarAfiliado() {
         });
         html += '</tbody></table></div></div>';
         $('#searchResults').html(html);
-        $('#tablaResultados').DataTable({ searching: false, paging: false, info: false });
+        initDT('#tablaResultados', { searching: false, paging: false, info: false });
     });
 }
 $('#btnSearch').on('click', buscarAfiliado);
