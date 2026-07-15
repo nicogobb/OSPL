@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Comun;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AutorizacionRechazada;
 use App\Models\Afiliado;
 use App\Models\Autorizacion;
 use App\Models\HistoriaClinica;
+use App\Services\MailRouterService;
 use App\Services\RecordService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class AfiliadoController extends Controller
@@ -117,6 +121,13 @@ class AfiliadoController extends Controller
         ]);
 
         $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
+
+        try {
+            Mail::to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
+                ->send(new AutorizacionRechazada($autorizacion));
+        } catch (\Exception $e) {
+            Log::error('Email rechazo #' . $id . ': ' . $e->getMessage());
+        }
 
         return redirect()->route('comun.afiliados.autorizaciones', $autorizacion->NRO_DOC)
             ->with('success', 'Autorización invalidada correctamente.');

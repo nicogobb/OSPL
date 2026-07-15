@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\SaludMental;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AutorizacionRechazada;
 use App\Models\Afiliado;
 use App\Models\Autorizacion;
 use App\Models\Prestador;
+use App\Services\MailRouterService;
 use App\Services\RecordService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class AutorizacionController extends Controller
 {
@@ -84,6 +88,14 @@ class AutorizacionController extends Controller
             'USER_RECHAZO'   => auth()->user()->username,
         ]);
         $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
+
+        try {
+            Mail::to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
+                ->send(new AutorizacionRechazada($autorizacion));
+        } catch (\Exception $e) {
+            Log::error('Email rechazo #' . $id . ': ' . $e->getMessage());
+        }
+
         return back()->with('success', 'Autorización invalidada.');
     }
 }
