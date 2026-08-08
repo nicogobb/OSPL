@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class TenantController extends Controller
 {
+    // Nombres de DB que un tenant nunca puede tomar (colisionarian con DBs de sistema)
+    private const DATABASES_RESERVADAS = [
+        'zenda', 'padron_raw', 'mysql', 'information_schema', 'performance_schema', 'sys',
+    ];
+
     public function index()
     {
         $tenants = Tenant::on('landlord')->orderBy('name')->get();
@@ -22,24 +27,53 @@ class TenantController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'     => 'required|string|max:255',
-            'slug'     => 'required|string|alpha_dash|max:63|unique:landlord.tenants,slug',
-            'database' => 'required|string|max:63',
+            'name' => 'required|string|max:255',
+            'slug' => 'required|string|alpha_dash|max:63|unique:landlord.tenants,slug',
         ], [
             'slug.unique'    => 'Ya existe un tenant con ese slug.',
             'slug.alpha_dash'=> 'El slug solo puede contener letras, números, guiones y guiones bajos.',
         ]);
 
+        $slug = strtolower($request->slug);
+
+        // La DB se deriva del slug, no se pide a mano — evita typos que pisen otra DB
+        // (otro tenant, o el landlord mismo) por coincidencia de nombre.
+        $database = $this->databaseParaSlug($slug);
+
         $tenant = Tenant::on('landlord')->create([
             'name'      => $request->name,
-            'slug'      => strtolower($request->slug),
-            'database'  => $request->database,
+            'slug'      => $slug,
+            'database'  => $database,
             'config'    => $this->defaultConfig($request),
             'is_active' => true,
         ]);
 
         return redirect()->route('superadmin.tenants.show', $tenant->id)
-            ->with('success', "Tenant \"{$tenant->name}\" creado. Ejecutá: php artisan tenant:provision {$tenant->slug}");
+            ->with('success', "Tenant \"{$tenant->name}\" creado (DB: {$database}). Ejecutá: php artisan tenant:provision {$tenant->slug}");
+    }
+
+    // Deriva un nombre de DB MySQL válido y no-reservado a partir del slug, agregando un
+    // sufijo numérico si ya existe (colisión real, no debería pasar con slugs únicos pero
+    // por las dudas ante slugs que solo difieren en guion/guion bajo).
+    private function databaseParaSlug(string $slug): string
+    {
+        $base = strtoupper(str_replace('-', '_', $slug));
+
+        if (in_array(strtolower($base), self::DATABASES_RESERVADAS, true)) {
+            $base .= '_TENANT';
+        }
+
+        $database = $base;
+        $intento  = 1;
+        while (
+            in_array(strtolower($database), self::DATABASES_RESERVADAS, true)
+            || Tenant::on('landlord')->where('database', $database)->exists()
+        ) {
+            $intento++;
+            $database = "{$base}_{$intento}";
+        }
+
+        return $database;
     }
 
     public function show(Tenant $tenant)
@@ -55,9 +89,12 @@ class TenantController extends Controller
     public function update(Request $request, Tenant $tenant)
     {
         $request->validate([
-            'name'     => 'required|string|max:255',
-            'database' => 'required|string|max:63',
+            'name' => 'required|string|max:255',
         ]);
+
+        // "database" NO se acepta desde este form a proposito: cambiarla en un tenant con
+        // datos reales lo desconecta de su DB real en el siguiente login. Si hace falta
+        // corregirla de verdad, es una operacion manual directa en la DB del landlord.
 
         $config = $tenant->config ?? [];
 
@@ -90,7 +127,6 @@ class TenantController extends Controller
 
         $tenant->update([
             'name'      => $request->name,
-            'database'  => $request->database,
             'is_active' => $request->boolean('is_active', true),
             'config'    => $config,
         ]);

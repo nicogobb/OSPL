@@ -28,11 +28,11 @@
             </div>
 
             <div class="form-group">
-                <label>Nombre de la base de datos MySQL <span class="text-danger">*</span></label>
-                <input type="text" name="database" class="form-control @error('database') is-invalid @enderror"
-                       value="{{ old('database') }}" placeholder="Ej: mi_obra_social">
-                @error('database')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                <small class="text-muted">Después de crear el tenant, ejecutá: <code>php artisan tenant:provision [slug]</code></small>
+                <small class="text-muted">
+                    <i class="fa-solid fa-circle-info"></i> El nombre de la base de datos se genera solo a partir del slug
+                    (no se pide a mano, para evitar que dos tenants terminen apuntando a la misma DB por error).
+                    Después de crear el tenant, ejecutá: <code>php artisan tenant:provision [slug]</code>
+                </small>
             </div>
 
             <hr>

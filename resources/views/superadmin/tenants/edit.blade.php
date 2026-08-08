@@ -36,7 +36,8 @@
 
             <div class="form-group">
                 <label>Base de datos MySQL</label>
-                <input type="text" name="database" class="form-control" value="{{ old('database', $tenant->database) }}" required>
+                <input type="text" class="form-control" value="{{ $tenant->database }}" disabled>
+                <small class="text-muted">No editable desde acá — cambiarla en un tenant con datos reales lo desconectaría de su DB. Si hace falta corregirla de verdad, es una operación manual directa en la base del landlord.</small>
             </div>
 
             <hr>
