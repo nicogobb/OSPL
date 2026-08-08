@@ -13,3 +13,7 @@ Artisan::command('inspire', function () {
 // alguien la limpie a mano. Requiere que el cron del servidor tenga
 // "* * * * * php artisan schedule:run" corriendo (ver CLAUDE.md, sección "Demo pública").
 Schedule::command('tenant:seed-demo test')->dailyAt('05:00');
+
+// Monitoreo basico: HTTP, disco, vencimiento SSL, errores nuevos en el log.
+// Avisa por mail (MONITOR_ALERT_EMAIL en .env) solo cuando hay algo para reportar.
+Schedule::command('monitor:check')->everyFifteenMinutes();

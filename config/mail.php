@@ -115,4 +115,7 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    // Destino de las alertas de `monitor:check` (app/Console/Commands/MonitorearSistema.php).
+    'monitor_to' => env('MONITOR_ALERT_EMAIL'),
+
 ];
