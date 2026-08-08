@@ -413,9 +413,9 @@
                 <p>Padrón actualizable desde Excel mensual, estados ACTIVO/BAJA y búsqueda instantánea por nombre o DNI.</p>
             </div>
             <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-circle-user"></i></div>
-                <h5>Portal del afiliado</h5>
-                <p>Acceso individual para que cada afiliado consulte su información y estado de cobertura.</p>
+                <div class="module-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <h5>Padrón histórico</h5>
+                <p>Verificá si un afiliado estuvo activo en cualquier período pasado, con historial completo desde el inicio del sistema.</p>
             </div>
             <div class="module-card">
                 <div class="module-icon"><i class="fa-solid fa-file-pdf"></i></div>
