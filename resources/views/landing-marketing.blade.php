@@ -264,96 +264,37 @@
         }
         .section-header p { color: var(--muted); font-size: 1.05rem; }
 
-        /* ─── BENTO: MÓDULOS ─── */
+        /* ─── MÓDULOS: grilla uniforme ─── */
         .bento {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: minmax(172px, auto);
-            align-items: stretch;
-            gap: 18px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
         }
         .bento-card {
             background: #fff;
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 16px;
             padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            position: relative;
-            overflow: hidden;
-            transition: transform .25s, box-shadow .25s, border-color .25s;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
         }
         .bento-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 40px rgba(20,35,46,.1);
+            box-shadow: 0 14px 32px rgba(20,35,46,.08);
             border-color: var(--accent);
-        }
-        .bento-card.featured {
-            grid-column: span 2;
-            grid-row: span 2;
-            background: linear-gradient(155deg, var(--primary) 0%, #1a4a68 55%, var(--secondary) 100%);
-            color: #fff;
-            justify-content: space-between;
-            /* el contenido puede tener 3+ renglones según el idioma/ancho; con overflow:hidden
-               acá, CSS Grid deja de considerar la altura real del contenido al calcular el
-               alto de la fila "auto" y termina recortando el texto. Por eso el fondo decorativo
-               se aísla en .bento-bg (que sí clipea) y esta tarjeta queda con overflow visible. */
-            overflow: visible;
-        }
-        .bento-bg {
-            position: absolute; inset: 0;
-            border-radius: inherit;
-            overflow: hidden;
-            z-index: 0;
-        }
-        .bento-bg::before {
-            content: '';
-            position: absolute; inset: 0;
-            background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(ellipse 100% 80% at 100% 0%, #000 0%, transparent 70%);
-            mask-image: radial-gradient(ellipse 100% 80% at 100% 0%, #000 0%, transparent 70%);
-        }
-        .bento-watermark {
-            position: absolute;
-            font-size: 11rem;
-            right: -14px;
-            bottom: -26px;
-            color: rgba(255,255,255,.06);
-            line-height: 1;
-            pointer-events: none;
         }
         .bento-icon {
             width: 44px; height: 44px;
             border-radius: 12px;
             background: var(--light);
             display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-            position: relative; z-index: 1;
+            margin-bottom: 18px;
         }
-        .bento-card.featured .bento-icon { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); }
         .bento-icon i { color: var(--secondary); font-size: 1.15rem; }
-        .bento-card.featured .bento-icon i { color: #fff; font-size: 1.5rem; }
-        .bento-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 16px 0 6px; position: relative; z-index: 1; }
-        .bento-card.featured h5 { color: #fff; font-size: 1.35rem; margin-top: 0; letter-spacing: -.3px; }
-        .bento-card p { font-size: .85rem; color: var(--muted); line-height: 1.55; position: relative; z-index: 1; }
-        .bento-card.featured p { color: rgba(255,255,255,.78); font-size: .95rem; max-width: 320px; position: relative; z-index: 1; }
-        .bento-card.featured .bento-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
-        .bento-tag {
-            font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-            background: rgba(255,255,255,.14); color: #fff; padding: 5px 12px; border-radius: 20px;
-            position: relative; z-index: 1;
-        }
+        .bento-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .bento-card p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
 
-        @media (max-width: 980px) {
-            .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(160px, auto); }
-            .bento-card.featured { grid-column: span 2; grid-row: span 1; min-height: 220px; }
-        }
-        @media (max-width: 560px) {
-            .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
-            .bento-card, .bento-card.featured { grid-column: span 1 !important; grid-row: auto !important; min-height: 0; }
-        }
+        @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } }
 
         /* ─── HOW IT WORKS ─── */
         .steps {
@@ -539,16 +480,10 @@
             <p>Módulos especializados, integrados entre sí, con control de acceso por rol.</p>
         </div>
         <div class="bento">
-            <div class="bento-card featured reveal">
-                <div class="bento-bg"><i class="fa-solid fa-file-medical bento-watermark"></i></div>
-                <div class="bento-top">
-                    <div class="bento-icon"><i class="fa-solid fa-file-medical"></i></div>
-                    <span class="bento-tag">Módulo principal</span>
-                </div>
-                <div>
-                    <h5>Autorizaciones médicas</h5>
-                    <p>Carga, seguimiento y resolución de órdenes con notificación automática por email al aprobar o rechazar.</p>
-                </div>
+            <div class="bento-card reveal">
+                <div class="bento-icon"><i class="fa-solid fa-file-medical"></i></div>
+                <h5>Autorizaciones médicas</h5>
+                <p>Carga, seguimiento y resolución de órdenes con notificación automática por email al aprobar o rechazar.</p>
             </div>
             <div class="bento-card reveal">
                 <div class="bento-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
