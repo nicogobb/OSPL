@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Afiliado;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -114,8 +115,10 @@ class AfiliadoSyncController extends Controller
             }
         }
 
+        $periodoDefault = now()->format('Ym');
+
         return view('admin.afiliados.sync_preview', compact(
-            'nuevos', 'actualizados', 'paraBaja', 'path', 'detectedHeaders'
+            'nuevos', 'actualizados', 'paraBaja', 'path', 'detectedHeaders', 'periodoDefault'
         ));
     }
 
@@ -171,10 +174,37 @@ class AfiliadoSyncController extends Controller
             $bajas++;
         }
 
+        $periodoFilas = $this->actualizarPadronHistorico($request->input('periodo'), $excelByDoc);
+
         Storage::disk('local')->delete($path);
 
-        $msg = "Sincronización completada — {$creados} nuevos, {$actualizados} actualizados, {$bajas} dados de baja.";
+        $msg = "Sincronización completada — {$creados} nuevos, {$actualizados} actualizados, {$bajas} dados de baja. "
+             . "Padrón histórico actualizado: {$periodoFilas} filas.";
         return redirect()->route('admin.afiliados')->with('success', $msg);
+    }
+
+    // Vuelca el mismo Excel de afiliados como snapshot del padron_historico para el periodo
+    // indicado (por defecto, el mes actual). Reemplaza la dependencia del dump mensual de
+    // Hostinger: cada sync de afiliados es a la vez el padron del mes.
+    private function actualizarPadronHistorico(?string $periodo, array $excelByDoc): int
+    {
+        $periodo = preg_match('/^\d{6}$/', (string) $periodo) ? $periodo : now()->format('Ym');
+
+        $filas = [];
+        foreach ($excelByDoc as $doc => $excelRow) {
+            $filas[] = [
+                'PERIODO'   => $periodo,
+                'NRO_DOC'   => $doc,
+                'NOMBRE'    => trim((string) ($excelRow['APELLIDO_NOMBRE'] ?? '')),
+                'PRESTADOR' => trim((string) ($excelRow['PRESTACION'] ?? '')),
+            ];
+        }
+
+        foreach (array_chunk($filas, 500) as $lote) {
+            DB::table('padron_historico')->upsert($lote, ['PERIODO', 'NRO_DOC'], ['NOMBRE', 'PRESTADOR']);
+        }
+
+        return count($filas);
     }
 
     // ---------- helpers ----------

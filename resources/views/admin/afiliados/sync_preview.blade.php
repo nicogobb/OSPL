@@ -42,6 +42,15 @@
     @csrf
     <input type="hidden" name="path" value="{{ $path }}">
 
+    <div class="form-group mb-4" style="max-width: 260px;">
+        <label for="periodo" class="mb-1">
+            <i class="fa-solid fa-calendar"></i> Período del padrón (AAAAMM)
+        </label>
+        <input type="text" id="periodo" name="periodo" class="form-control" pattern="\d{6}"
+               maxlength="6" value="{{ $periodoDefault }}">
+        <small class="text-muted">Este mismo Excel también queda guardado como snapshot histórico de este período — se usa para verificar si un afiliado estaba dado de alta en una fecha pasada.</small>
+    </div>
+
     {{-- ===== NUEVOS ===== --}}
     @if(count($nuevos))
     <div class="card shadow-sm mb-4">
