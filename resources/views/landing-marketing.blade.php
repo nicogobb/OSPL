@@ -235,6 +235,10 @@
             display: flex;
             align-items: center;
             padding: 90px 24px;
+            /* el nav es sticky y tapa los primeros ~65px: sin esto, el link del
+               header salta al tope de la sección (detrás del nav) y sobra ese
+               mismo alto abajo, mostrando un pedazo de la sección siguiente */
+            scroll-margin-top: 65px;
         }
         .section-vh .section-inner { width: 100%; }
         .section-inner { max-width: 1180px; margin: auto; }
