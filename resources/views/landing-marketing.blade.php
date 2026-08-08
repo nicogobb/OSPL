@@ -220,6 +220,14 @@
 
         /* ─── SECTION WRAPPER ─── */
         .section { padding: 120px 24px; }
+        .section-vh {
+            min-height: calc(100vh - 65px);
+            min-height: calc(100dvh - 65px);
+            display: flex;
+            align-items: center;
+            padding: 90px 24px;
+        }
+        .section-vh .section-inner { width: 100%; }
         .section-inner { max-width: 1180px; margin: auto; }
         .section-alt { background: var(--surface); }
         .section-eyebrow {
@@ -282,27 +290,35 @@
             -webkit-mask-image: radial-gradient(ellipse 100% 80% at 100% 0%, #000 0%, transparent 70%);
             mask-image: radial-gradient(ellipse 100% 80% at 100% 0%, #000 0%, transparent 70%);
         }
+        .bento-watermark {
+            position: absolute;
+            font-size: 11rem;
+            right: -14px;
+            bottom: -26px;
+            color: rgba(255,255,255,.06);
+            line-height: 1;
+            pointer-events: none;
+        }
         .bento-icon {
-            width: 46px; height: 46px;
-            border-radius: 13px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: var(--light);
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
             position: relative; z-index: 1;
         }
-        .bento-icon.ic-b { background: linear-gradient(135deg, var(--secondary), var(--tertiary)); }
-        .bento-icon.ic-c { background: linear-gradient(135deg, var(--accent), var(--tertiary)); }
         .bento-card.featured .bento-icon { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); }
-        .bento-icon i { color: #fff; font-size: 1.2rem; }
-        .bento-card.featured .bento-icon i { font-size: 1.5rem; }
+        .bento-icon i { color: var(--secondary); font-size: 1.15rem; }
+        .bento-card.featured .bento-icon i { color: #fff; font-size: 1.5rem; }
         .bento-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 16px 0 6px; position: relative; z-index: 1; }
         .bento-card.featured h5 { color: #fff; font-size: 1.35rem; margin-top: 0; letter-spacing: -.3px; }
         .bento-card p { font-size: .85rem; color: var(--muted); line-height: 1.55; position: relative; z-index: 1; }
-        .bento-card.featured p { color: rgba(255,255,255,.78); font-size: .95rem; max-width: 320px; }
+        .bento-card.featured p { color: rgba(255,255,255,.78); font-size: .95rem; max-width: 320px; position: relative; z-index: 1; }
         .bento-card.featured .bento-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
         .bento-tag {
             font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
             background: rgba(255,255,255,.14); color: #fff; padding: 5px 12px; border-radius: 20px;
+            position: relative; z-index: 1;
         }
 
         @media (max-width: 980px) {
@@ -499,6 +515,7 @@
         </div>
         <div class="bento">
             <div class="bento-card featured reveal">
+                <i class="fa-solid fa-file-medical bento-watermark"></i>
                 <div class="bento-top">
                     <div class="bento-icon"><i class="fa-solid fa-file-medical"></i></div>
                     <span class="bento-tag">Módulo principal</span>
@@ -509,12 +526,12 @@
                 </div>
             </div>
             <div class="bento-card reveal">
-                <div class="bento-icon ic-b"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <div class="bento-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                 <h5>Auditoría</h5>
                 <p>Autorizaciones urgentes con historial, adjuntos y PDF oficial.</p>
             </div>
             <div class="bento-card reveal reveal-delay-1">
-                <div class="bento-icon ic-c"><i class="fa-solid fa-brain"></i></div>
+                <div class="bento-icon"><i class="fa-solid fa-brain"></i></div>
                 <h5>Salud Mental</h5>
                 <p>Evoluciones clínicas y seguimiento longitudinal por afiliado.</p>
             </div>
@@ -524,12 +541,12 @@
                 <p>Origen, destino, tipo de ambulancia y estado en tiempo real.</p>
             </div>
             <div class="bento-card reveal reveal-delay-2">
-                <div class="bento-icon ic-b"><i class="fa-solid fa-calculator"></i></div>
+                <div class="bento-icon"><i class="fa-solid fa-calculator"></i></div>
                 <h5>Liquidaciones</h5>
                 <p>Consultas contables con filtros avanzados por prestador y fecha.</p>
             </div>
             <div class="bento-card reveal reveal-delay-2">
-                <div class="bento-icon ic-c"><i class="fa-solid fa-rotate-left"></i></div>
+                <div class="bento-icon"><i class="fa-solid fa-rotate-left"></i></div>
                 <h5>Recupero</h5>
                 <p>Internaciones y recupero de gastos, historial por afiliado.</p>
             </div>
@@ -539,12 +556,12 @@
                 <p>Padrón desde Excel mensual, estados ACTIVO/BAJA automáticos.</p>
             </div>
             <div class="bento-card reveal reveal-delay-3">
-                <div class="bento-icon ic-b"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="bento-icon"><i class="fa-solid fa-book-medical"></i></div>
                 <h5>Padrón histórico</h5>
                 <p>Verificá si un afiliado estuvo activo en cualquier período pasado.</p>
             </div>
             <div class="bento-card reveal reveal-delay-3">
-                <div class="bento-icon ic-c"><i class="fa-solid fa-file-pdf"></i></div>
+                <div class="bento-icon"><i class="fa-solid fa-file-pdf"></i></div>
                 <h5>Reportes y PDFs</h5>
                 <p>Documentos oficiales con membrete y branding propio, listos para imprimir.</p>
             </div>
@@ -553,7 +570,7 @@
 </section>
 
 {{-- CÓMO FUNCIONA --}}
-<section class="section section-alt" id="como-funciona">
+<section class="section section-alt section-vh" id="como-funciona">
     <div class="section-inner">
         <div class="section-header center reveal">
             <div class="section-eyebrow">Implementación</div>
@@ -586,7 +603,7 @@
 </section>
 
 {{-- VENTAJAS --}}
-<section class="section" id="ventajas">
+<section class="section section-vh" id="ventajas">
     <div class="section-inner">
         <div class="section-header center reveal">
             <div class="section-eyebrow">Ventajas</div>
@@ -629,7 +646,7 @@
 </section>
 
 {{-- DEMO PÚBLICA --}}
-<section class="cta-section" id="demo">
+<section class="cta-section section-vh" id="demo">
     <div class="hero-grid"></div>
     <div class="section-inner" style="position:relative">
         <div class="demo-wrap">
