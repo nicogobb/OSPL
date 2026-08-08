@@ -85,8 +85,17 @@
             flex-shrink: 0;
         }
         .nav-links { display: flex; gap: 30px; align-items: center; list-style: none; }
-        .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; position: relative; }
         .nav-links a:hover { color: var(--primary); }
+        .nav-links a:not(.btn-demo).active { color: var(--primary); }
+        .nav-links a:not(.btn-demo).active::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: -8px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
         .btn-demo {
             background: var(--primary);
             color: #fff !important;
@@ -518,7 +527,7 @@
 </section>
 
 {{-- MÓDULOS (bento) --}}
-<section class="section" id="modulos">
+<section class="section section-vh" id="modulos">
     <div class="section-inner">
         <div class="section-header center reveal">
             <div class="section-eyebrow">Módulos</div>
@@ -696,7 +705,7 @@
 </section>
 
 {{-- CTA FINAL --}}
-<section class="cta-section">
+<section class="cta-section section-vh">
     <div style="max-width:680px;margin:auto;position:relative">
         <h2 class="reveal">¿Tu obra social todavía gestiona en papel o en planillas?</h2>
         <p class="reveal reveal-delay-1">Modernizate con SaludAR. Probá la demo libre cuando quieras, o escribinos y te mostramos cómo funciona con los datos reales de tu obra social.</p>
@@ -730,6 +739,28 @@
             });
         }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
         els.forEach(function (el) { io.observe(el); });
+    })();
+
+    (function () {
+        var links = document.querySelectorAll('.nav-links a[href^="#"]');
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        var linkByHash = {};
+        var sections = [];
+        links.forEach(function (a) {
+            var hash = a.getAttribute('href');
+            linkByHash[hash] = a;
+            var section = document.querySelector(hash);
+            if (section) sections.push(section);
+        });
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var hash = '#' + entry.target.id;
+                links.forEach(function (a) { a.classList.remove('active'); });
+                if (linkByHash[hash]) linkByHash[hash].classList.add('active');
+            });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        sections.forEach(function (s) { spy.observe(s); });
     })();
 </script>
 
