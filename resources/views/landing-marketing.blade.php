@@ -265,16 +265,23 @@
         .section-header p { color: var(--muted); font-size: 1.05rem; }
 
         /* ─── MÓDULOS: grilla uniforme ─── */
+        /* Con 9 tarjetas esta sección es la de más contenido; se la compacta
+           un poco (menos padding interno, ícono más chico, menos aire entre
+           filas) para que las 3 filas entren en una sola pantalla. */
+        #modulos.section-vh { padding: 40px 24px; }
+        #modulos .section-header { margin-bottom: 28px; }
+        #modulos .section-eyebrow { margin-bottom: 8px; }
+        #modulos .section-header h2 { margin-bottom: 8px; }
         .bento {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 14px;
         }
         .bento-card {
             background: #fff;
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 28px;
+            padding: 18px 20px;
             transition: transform .2s, box-shadow .2s, border-color .2s;
         }
         .bento-card:hover {
@@ -283,15 +290,15 @@
             border-color: var(--accent);
         }
         .bento-icon {
-            width: 44px; height: 44px;
-            border-radius: 12px;
+            width: 36px; height: 36px;
+            border-radius: 10px;
             background: var(--light);
             display: flex; align-items: center; justify-content: center;
-            margin-bottom: 18px;
+            margin-bottom: 10px;
         }
-        .bento-icon i { color: var(--secondary); font-size: 1.15rem; }
-        .bento-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-        .bento-card p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+        .bento-icon i { color: var(--secondary); font-size: 1rem; }
+        .bento-card h5 { font-size: .95rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+        .bento-card p { font-size: .83rem; color: var(--muted); line-height: 1.5; }
 
         @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } }
@@ -682,7 +689,7 @@
 
     (function () {
         var links = document.querySelectorAll('.nav-links a[href^="#"]');
-        if (!links.length || !('IntersectionObserver' in window)) return;
+        if (!links.length) return;
         var linkByHash = {};
         var sections = [];
         links.forEach(function (a) {
@@ -691,15 +698,31 @@
             var section = document.querySelector(hash);
             if (section) sections.push(section);
         });
-        var spy = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                var hash = '#' + entry.target.id;
-                links.forEach(function (a) { a.classList.remove('active'); });
-                if (linkByHash[hash]) linkByHash[hash].classList.add('active');
+        var nav = document.querySelector('nav');
+        var ticking = false;
+
+        function updateActive() {
+            ticking = false;
+            var probeY = nav.getBoundingClientRect().bottom + 1;
+            var current = null;
+            sections.forEach(function (s) {
+                var r = s.getBoundingClientRect();
+                if (r.top <= probeY && r.bottom > probeY) current = s;
             });
-        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-        sections.forEach(function (s) { spy.observe(s); });
+            links.forEach(function (a) { a.classList.remove('active'); });
+            if (current) {
+                var link = linkByHash['#' + current.id];
+                if (link) link.classList.add('active');
+            }
+        }
+
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(updateActive);
+        }, { passive: true });
+
+        updateActive();
     })();
 </script>
 
