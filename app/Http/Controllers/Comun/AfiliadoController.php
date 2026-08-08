@@ -3,20 +3,16 @@
 namespace App\Http\Controllers\Comun;
 
 use App\Http\Controllers\Controller;
-use App\Mail\AutorizacionRechazada;
 use App\Models\Afiliado;
 use App\Models\Autorizacion;
 use App\Models\HistoriaClinica;
-use App\Services\MailRouterService;
-use App\Services\RecordService;
+use App\Services\AutorizacionInvalidationService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class AfiliadoController extends Controller
 {
-    public function __construct(private RecordService $records) {}
+    public function __construct(private AutorizacionInvalidationService $invalidacion) {}
 
     public function index(Request $request)
     {
@@ -113,25 +109,10 @@ class AfiliadoController extends Controller
             abort(403, 'Solo podés invalidar autorizaciones que cargaste vos.');
         }
 
-        if (in_array($autorizacion->ESTADO, ['INVALIDADA', 'RECHAZADO'], true)) {
-            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
-        }
-
         $request->validate(['motivo_invalidacion' => 'required|string|max:500']);
 
-        $autorizacion->update([
-            'ESTADO'         => 'INVALIDADA',
-            'MOTIVO_RECHAZO' => $request->motivo_invalidacion,
-            'USER_RECHAZO'   => auth()->user()->username,
-        ]);
-
-        $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
-
-        try {
-            Mail::to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
-                ->send(new AutorizacionRechazada($autorizacion));
-        } catch (\Exception $e) {
-            Log::error('Email rechazo #' . $id . ': ' . $e->getMessage());
+        if (!$this->invalidacion->invalidar($autorizacion, $request->motivo_invalidacion)) {
+            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
         }
 
         return redirect()->route('comun.afiliados.autorizaciones', $autorizacion->NRO_DOC)
