@@ -559,7 +559,7 @@
 <section class="cta-section">
     <div style="max-width:680px;margin:auto;">
         <h2>¿Tu obra social todavía gestiona en papel o en planillas?</h2>
-        <p>Modernizate con SaludAR. Pedí una demo sin compromiso y te mostramos cómo funciona con tus datos reales.</p>
+        <p>Modernizate con SaludAR. Probá la demo libre cuando quieras, o escribinos y te mostramos cómo funciona con los datos reales de tu obra social.</p>
         <a href="mailto:contacto@saludar.com.ar" class="btn-primary-white" style="display:inline-block;font-size:1rem;padding:14px 36px;">
             <i class="fa-solid fa-paper-plane" style="margin-right:8px"></i>Escribinos
         </a>
