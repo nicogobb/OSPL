@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Liquidaciones;
 
+use App\Http\Controllers\Concerns\HandlesDataTables;
 use App\Http\Controllers\Controller;
 use App\Models\Autorizacion;
 use App\Services\AutorizacionInvalidationService;
@@ -9,6 +10,8 @@ use Illuminate\Http\Request;
 
 class AutorizacionController extends Controller
 {
+    use HandlesDataTables;
+
     public function __construct(private AutorizacionInvalidationService $invalidacion) {}
 
     // Columnas en el mismo orden que la definición `columns` del DataTable en la vista
@@ -27,60 +30,39 @@ class AutorizacionController extends Controller
     // esta tabla comparte las mismas 44k+ filas con ESTADO FINALIZADO/AUTORIZADO.
     public function data(Request $request)
     {
-        $base = fn () => Autorizacion::whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO']);
-
-        $query = $base();
-
-        if ($prestador = trim((string) $request->input('prestador'))) {
-            $query->where('PRESTADOR', 'like', "%{$prestador}%");
-        }
-        if ($desde = $request->input('desde')) {
-            $query->where('FECHA_AUTORIZADO', '>=', $desde);
-        }
-        if ($hasta = $request->input('hasta')) {
-            $query->where('FECHA_AUTORIZADO', '<=', $hasta);
-        }
-
-        $recordsTotal = $base()->count();
-
-        if ($search = trim((string) $request->input('search.value'))) {
-            $query->where(function ($q) use ($search) {
+        return $this->dataTableResponse(
+            request: $request,
+            baseQuery: Autorizacion::whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO'])->with('afiliado'),
+            columnMap: self::DT_COLUMNS,
+            applyFilters: function ($q, Request $req) {
+                if ($prestador = trim((string) $req->input('prestador'))) {
+                    $q->where('PRESTADOR', 'like', "%{$prestador}%");
+                }
+                if ($desde = $req->input('desde')) {
+                    $q->where('FECHA_AUTORIZADO', '>=', $desde);
+                }
+                if ($hasta = $req->input('hasta')) {
+                    $q->where('FECHA_AUTORIZADO', '<=', $hasta);
+                }
+            },
+            applySearch: fn ($q, $search) => $q->where(function ($q) use ($search) {
                 $q->where('NRO_DOC', 'like', "%{$search}%")
                   ->orWhere('TITULO', 'like', "%{$search}%")
                   ->orWhere('PRESTADOR', 'like', "%{$search}%")
                   ->orWhere('AUDITOR', 'like', "%{$search}%");
-            });
-        }
-
-        $recordsFiltered = (clone $query)->count();
-
-        $orderCol   = (int) $request->input('order.0.column', 0);
-        $orderField = self::DT_COLUMNS[$orderCol] ?? 'ID_DOCUMENTO';
-        $orderDir   = $request->input('order.0.dir') === 'asc' ? 'asc' : 'desc';
-
-        $rows = $query->with('afiliado')
-            ->orderBy($orderField, $orderDir)
-            ->skip((int) $request->input('start', 0))
-            ->take(min((int) $request->input('length', 50), 100))
-            ->get();
-
-        $data = $rows->map(fn (Autorizacion $a) => [
-            'ID_DOCUMENTO'     => $a->ID_DOCUMENTO,
-            'NRO_DOC'          => e($a->NRO_DOC),
-            'APELLIDO_NOMBRE'  => e($a->afiliado->APELLIDO_NOMBRE ?? '—'),
-            'TITULO'           => e($a->TITULO),
-            'PRESTADOR'        => e($a->PRESTADOR),
-            'FECHA_AUTORIZADO' => e($a->FECHA_AUTORIZADO),
-            'AUDITOR'          => e($a->AUDITOR),
-            'show_url'         => route('liquidaciones.autorizaciones.show', $a->ID_DOCUMENTO),
-        ]);
-
-        return response()->json([
-            'draw'            => (int) $request->input('draw', 1),
-            'recordsTotal'    => $recordsTotal,
-            'recordsFiltered' => $recordsFiltered,
-            'data'            => $data,
-        ]);
+            }),
+            mapRow: fn (Autorizacion $a) => [
+                'ID_DOCUMENTO'     => $a->ID_DOCUMENTO,
+                'NRO_DOC'          => e($a->NRO_DOC),
+                'APELLIDO_NOMBRE'  => e($a->afiliado->APELLIDO_NOMBRE ?? '—'),
+                'TITULO'           => e($a->TITULO),
+                'PRESTADOR'        => e($a->PRESTADOR),
+                'FECHA_AUTORIZADO' => e($a->FECHA_AUTORIZADO),
+                'AUDITOR'          => e($a->AUDITOR),
+                'show_url'         => route('liquidaciones.autorizaciones.show', $a->ID_DOCUMENTO),
+            ],
+            defaultOrderField: 'ID_DOCUMENTO',
+        );
     }
 
     public function show($id)
