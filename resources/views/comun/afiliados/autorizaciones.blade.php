@@ -22,7 +22,6 @@
                     <th>Estado</th>
                     <th>F. Autorizado</th>
                     <th>PDF</th>
-                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -61,18 +60,10 @@
                             —
                         @endif
                     </td>
-                    <td>
-                        @if($a->ESTADO === 'FINALIZADO' && $a->USERNAME === auth()->user()->username)
-                        <a href="{{ route('comun.autorizaciones.invalidar', $a->ID_DOCUMENTO) }}"
-                           class="btn btn-sm btn-outline-danger">
-                            <i class="fa-solid fa-circle-xmark"></i> Invalidar
-                        </a>
-                        @endif
-                    </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="8" class="text-center text-muted py-3">Sin autorizaciones registradas.</td>
+                    <td colspan="7" class="text-center text-muted py-3">Sin autorizaciones registradas.</td>
                 </tr>
                 @endforelse
             </tbody>

@@ -6,13 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Afiliado;
 use App\Models\Autorizacion;
 use App\Models\HistoriaClinica;
-use App\Services\AutorizacionInvalidationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class AfiliadoController extends Controller
 {
-    public function __construct(private AutorizacionInvalidationService $invalidacion) {}
 
     public function index(Request $request)
     {
@@ -90,34 +88,6 @@ class AfiliadoController extends Controller
             ->with('success', 'Historia clínica cargada correctamente.');
     }
 
-    public function invalidarForm($id)
-    {
-        $autorizacion = Autorizacion::findOrFail($id);
-
-        if ($autorizacion->USERNAME !== auth()->user()->username) {
-            abort(403, 'Solo podés invalidar autorizaciones que cargaste vos.');
-        }
-
-        return view('comun.autorizaciones.invalidar', compact('autorizacion'));
-    }
-
-    public function invalidar(Request $request, $id)
-    {
-        $autorizacion = Autorizacion::findOrFail($id);
-
-        if ($autorizacion->USERNAME !== auth()->user()->username) {
-            abort(403, 'Solo podés invalidar autorizaciones que cargaste vos.');
-        }
-
-        $request->validate(['motivo_invalidacion' => 'required|string|max:500']);
-
-        if (!$this->invalidacion->invalidar($autorizacion, $request->motivo_invalidacion)) {
-            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
-        }
-
-        return redirect()->route('comun.afiliados.autorizaciones', $autorizacion->NRO_DOC)
-            ->with('success', 'Autorización invalidada correctamente.');
-    }
 
     public function verificar(Request $request)
     {

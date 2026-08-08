@@ -165,8 +165,6 @@ Route::middleware(['auth', 'role:comun', 'module:comun'])->prefix('comun')->name
     Route::get('/afiliados/{nro_doc}/autorizaciones', [Comun\AfiliadoController::class, 'autorizaciones'])->name('afiliados.autorizaciones');
     Route::get('/afiliados/{nro_doc}/hc', [Comun\AfiliadoController::class, 'hc'])->name('afiliados.hc');
     Route::post('/hc', [Comun\AfiliadoController::class, 'hcStore'])->name('hc.store');
-    Route::get('/autorizaciones/{id}/invalidar', [Comun\AfiliadoController::class, 'invalidarForm'])->name('autorizaciones.invalidar');
-    Route::post('/autorizaciones/{id}/invalidar', [Comun\AfiliadoController::class, 'invalidar'])->name('autorizaciones.invalidar.confirm');
     Route::match(['get','post'], '/verificar', [Comun\AfiliadoController::class, 'verificar'])->name('verificar');
 });
 

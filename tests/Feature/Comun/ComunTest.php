@@ -157,42 +157,6 @@ class ComunTest extends TestCase
              ->assertSee('no se encuentra');
     }
 
-    public function test_invalidar_autorizacion_propia(): void
-    {
-        $nroDoc = Afiliado::value('NRO_DOC');
-
-        if (!$nroDoc) {
-            $this->markTestSkipped('No hay afiliados en la BD.');
-        }
-
-        $aut = $this->makeAutorizacion(['NRO_DOC' => $nroDoc, 'USERNAME' => 'test']);
-
-        $this->auth()->post("/comun/autorizaciones/{$aut->ID_DOCUMENTO}/invalidar", [
-            'motivo_invalidacion' => 'Error en carga.',
-        ])->assertRedirect()
-          ->assertSessionHas('success');
-
-        $this->assertDatabaseHas('autorizaciones', [
-            'ID_DOCUMENTO' => $aut->ID_DOCUMENTO,
-            'ESTADO'       => 'INVALIDADA',
-        ]);
-    }
-
-    public function test_no_puede_invalidar_autorizacion_ajena(): void
-    {
-        $nroDoc = Afiliado::value('NRO_DOC');
-
-        if (!$nroDoc) {
-            $this->markTestSkipped('No hay afiliados en la BD.');
-        }
-
-        $aut = $this->makeAutorizacion(['NRO_DOC' => $nroDoc, 'USERNAME' => 'otro_usuario']);
-
-        $this->auth()->post("/comun/autorizaciones/{$aut->ID_DOCUMENTO}/invalidar", [
-            'motivo_invalidacion' => 'intento no autorizado',
-        ])->assertStatus(403);
-    }
-
     public function test_rol_incorrecto_no_accede(): void
     {
         $this->loginAs('admin')
