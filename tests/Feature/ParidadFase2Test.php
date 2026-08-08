@@ -125,7 +125,7 @@ class ParidadFase2Test extends TestCase
 
     public function test_saludmental_invalida_autorizacion(): void
     {
-        $aut = $this->autorizacionDePrueba();
+        $aut = $this->autorizacionDePrueba(['DESTINO' => 'SALUD_MENTAL']);
 
         $this->loginAs('saludmental')
              ->post("/saludmental/autorizaciones/{$aut->ID_DOCUMENTO}/invalidar", ['motivo' => 'Cargada por error'])

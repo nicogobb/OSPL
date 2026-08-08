@@ -113,11 +113,16 @@ class AfiliadoController extends Controller
             abort(403, 'Solo podés invalidar autorizaciones que cargaste vos.');
         }
 
+        if (in_array($autorizacion->ESTADO, ['INVALIDADA', 'RECHAZADO'], true)) {
+            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
+        }
+
         $request->validate(['motivo_invalidacion' => 'required|string|max:500']);
 
         $autorizacion->update([
             'ESTADO'         => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo_invalidacion,
+            'USER_RECHAZO'   => auth()->user()->username,
         ]);
 
         $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);

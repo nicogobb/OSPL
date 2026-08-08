@@ -196,6 +196,11 @@ class AutorizacionController extends Controller
     public function invalidar(Request $request, $id)
     {
         $autorizacion = Autorizacion::findOrFail($id);
+
+        if (in_array($autorizacion->ESTADO, ['INVALIDADA', 'RECHAZADO'], true)) {
+            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
+        }
+
         $autorizacion->update([
             'ESTADO'         => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo,

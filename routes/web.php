@@ -24,7 +24,7 @@ use App\Http\Controllers\SuperAdmin;
 
 // Login / logout
 Route::get('/', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post')->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Cambio de contraseña primer login
@@ -194,7 +194,7 @@ Route::middleware('auth')->group(function () {
 // Super-admin (panel del desarrollador — autenticación propia, sin tenant middleware)
 Route::prefix('superadmin')->name('superadmin.')->group(function () {
     Route::get('/login', [SuperAdmin\AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [SuperAdmin\AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [SuperAdmin\AuthController::class, 'login'])->name('login.post')->middleware('throttle:5,1');
     Route::post('/logout', [SuperAdmin\AuthController::class, 'logout'])->name('logout');
 
     Route::middleware('superadmin')->group(function () {

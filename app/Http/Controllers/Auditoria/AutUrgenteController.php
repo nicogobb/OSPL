@@ -90,6 +90,11 @@ class AutUrgenteController extends Controller
     public function invalidar(Request $request, $id)
     {
         $urgente = AutUrgente::findOrFail($id);
+
+        if (in_array($urgente->ESTADO, ['INVALIDADA', 'RECHAZADO'], true)) {
+            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
+        }
+
         $urgente->update([
             'ESTADO' => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo,

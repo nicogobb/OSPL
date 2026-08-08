@@ -27,16 +27,24 @@ class AutorizacionController extends Controller
         return view('saludmental.autorizaciones.index', compact('autorizaciones'));
     }
 
+    // Todas las acciones sobre una autorizacion puntual estan acotadas a DESTINO=SALUD_MENTAL -
+    // sin esto, un usuario de este modulo podia operar (autorizar/rechazar/invalidar) sobre
+    // cualquier autorizacion del tenant, no solo las de salud mental.
+    private function buscarAutorizacion($id): Autorizacion
+    {
+        return Autorizacion::where('DESTINO', 'SALUD_MENTAL')->findOrFail($id);
+    }
+
     public function show($id)
     {
-        $autorizacion = Autorizacion::findOrFail($id);
+        $autorizacion = $this->buscarAutorizacion($id);
         $afiliado = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
         return view('saludmental.autorizaciones.show', compact('autorizacion', 'afiliado'));
     }
 
     public function edit($id)
     {
-        $autorizacion = Autorizacion::findOrFail($id);
+        $autorizacion = $this->buscarAutorizacion($id);
         $afiliado = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
         $prestadores = Prestador::orderBy('NOMBRE')->get();
         return view('saludmental.autorizaciones.edit', compact('autorizacion', 'afiliado', 'prestadores'));
@@ -44,7 +52,7 @@ class AutorizacionController extends Controller
 
     public function update(Request $request, $id)
     {
-        $autorizacion = Autorizacion::findOrFail($id);
+        $autorizacion = $this->buscarAutorizacion($id);
         $accion = $request->input('accion');
 
         if ($accion === 'autorizar') {
@@ -81,7 +89,12 @@ class AutorizacionController extends Controller
 
     public function invalidar(Request $request, $id)
     {
-        $autorizacion = Autorizacion::findOrFail($id);
+        $autorizacion = $this->buscarAutorizacion($id);
+
+        if (in_array($autorizacion->ESTADO, ['INVALIDADA', 'RECHAZADO'], true)) {
+            return back()->with('error', 'Esta autorización ya fue invalidada/rechazada previamente.');
+        }
+
         $autorizacion->update([
             'ESTADO'         => 'INVALIDADA',
             'MOTIVO_RECHAZO' => $request->motivo,
