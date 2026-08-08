@@ -103,10 +103,15 @@
         .hero {
             position: relative;
             background: radial-gradient(120% 100% at 15% 0%, #1e3a4f 0%, var(--primary) 45%, #14232e 100%);
-            padding: 120px 24px 100px;
+            padding: 48px 24px 56px;
+            min-height: calc(100vh - 65px);
+            min-height: calc(100dvh - 65px);
+            display: flex;
+            align-items: center;
             text-align: center;
             overflow: hidden;
         }
+        .hero-inner { width: 100%; }
         .hero-grid {
             position: absolute; inset: 0;
             background-image:
@@ -285,6 +290,8 @@
             flex-shrink: 0;
             position: relative; z-index: 1;
         }
+        .bento-icon.ic-b { background: linear-gradient(135deg, var(--secondary), var(--tertiary)); }
+        .bento-icon.ic-c { background: linear-gradient(135deg, var(--accent), var(--tertiary)); }
         .bento-card.featured .bento-icon { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); }
         .bento-icon i { color: #fff; font-size: 1.2rem; }
         .bento-card.featured .bento-icon i { font-size: 1.5rem; }
@@ -502,12 +509,12 @@
                 </div>
             </div>
             <div class="bento-card reveal">
-                <div class="bento-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <div class="bento-icon ic-b"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                 <h5>Auditoría</h5>
                 <p>Autorizaciones urgentes con historial, adjuntos y PDF oficial.</p>
             </div>
             <div class="bento-card reveal reveal-delay-1">
-                <div class="bento-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="bento-icon ic-c"><i class="fa-solid fa-brain"></i></div>
                 <h5>Salud Mental</h5>
                 <p>Evoluciones clínicas y seguimiento longitudinal por afiliado.</p>
             </div>
@@ -517,12 +524,12 @@
                 <p>Origen, destino, tipo de ambulancia y estado en tiempo real.</p>
             </div>
             <div class="bento-card reveal reveal-delay-2">
-                <div class="bento-icon"><i class="fa-solid fa-calculator"></i></div>
+                <div class="bento-icon ic-b"><i class="fa-solid fa-calculator"></i></div>
                 <h5>Liquidaciones</h5>
                 <p>Consultas contables con filtros avanzados por prestador y fecha.</p>
             </div>
             <div class="bento-card reveal reveal-delay-2">
-                <div class="bento-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                <div class="bento-icon ic-c"><i class="fa-solid fa-rotate-left"></i></div>
                 <h5>Recupero</h5>
                 <p>Internaciones y recupero de gastos, historial por afiliado.</p>
             </div>
@@ -532,9 +539,14 @@
                 <p>Padrón desde Excel mensual, estados ACTIVO/BAJA automáticos.</p>
             </div>
             <div class="bento-card reveal reveal-delay-3">
-                <div class="bento-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="bento-icon ic-b"><i class="fa-solid fa-clock-rotate-left"></i></div>
                 <h5>Padrón histórico</h5>
                 <p>Verificá si un afiliado estuvo activo en cualquier período pasado.</p>
+            </div>
+            <div class="bento-card reveal reveal-delay-3">
+                <div class="bento-icon ic-c"><i class="fa-solid fa-file-pdf"></i></div>
+                <h5>Reportes y PDFs</h5>
+                <p>Documentos oficiales con membrete y branding propio, listos para imprimir.</p>
             </div>
         </div>
     </div>
