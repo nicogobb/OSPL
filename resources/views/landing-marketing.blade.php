@@ -19,9 +19,11 @@
             --light: #f0f6fa;
             --text: #1a2e3d;
             --muted: #64748b;
+            --nav-h: 65px;
+            --section-pad-y: 64px;
         }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -40,6 +42,8 @@
             border-bottom: 1px solid #e8eff5;
             padding: 14px 0;
         }
+        /* Compensa el nav sticky al hacer scroll-snap a cada seccion */
+        .hero, .section, .cta-section { scroll-margin-top: var(--nav-h); }
         .nav-inner {
             max-width: 1120px;
             margin: auto;
@@ -78,6 +82,7 @@
             border-radius: 8px;
             font-weight: 600;
             font-size: .88rem;
+            text-decoration: none;
             transition: background .2s, transform .1s;
         }
         .btn-demo:hover { background: var(--secondary) !important; transform: translateY(-1px); }
@@ -85,10 +90,16 @@
         /* ─── HERO ─── */
         .hero {
             background: linear-gradient(135deg, var(--primary) 0%, #1a4a68 50%, var(--secondary) 100%);
-            padding: 96px 24px 80px;
+            padding: 48px 24px;
             text-align: center;
             position: relative;
             overflow: hidden;
+            min-height: calc(100vh - var(--nav-h));
+            min-height: calc(100dvh - var(--nav-h));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
         }
         .hero::before {
             content: '';
@@ -176,10 +187,28 @@
         .stat-label { font-size: .8rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
 
         /* ─── SECTION WRAPPER ─── */
-        .section { padding: 88px 24px; }
-        .section-inner { max-width: 1120px; margin: auto; }
+        /* Cada seccion ocupa como minimo una pantalla completa y centra su contenido
+           verticalmente — si el contenido interno no entra en el alto disponible, son los
+           grids internos (modulos/ventajas) los que scrollean horizontal, no la seccion. */
+        .section {
+            min-height: calc(100vh - var(--nav-h));
+            min-height: calc(100dvh - var(--nav-h));
+            padding: var(--section-pad-y) 24px;
+            display: flex;
+            align-items: center;
+            scroll-snap-align: start;
+        }
+        .section-inner {
+            max-width: 1120px;
+            margin: auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - var(--nav-h) - (var(--section-pad-y) * 2));
+            max-height: calc(100dvh - var(--nav-h) - (var(--section-pad-y) * 2));
+        }
         .section-alt { background: var(--light); }
-        .section-header { text-align: center; margin-bottom: 56px; }
+        .section-header { text-align: center; margin-bottom: 28px; flex-shrink: 0; }
         .section-header h2 {
             font-size: clamp(1.6rem, 3vw, 2.2rem);
             font-weight: 800;
@@ -190,16 +219,33 @@
         .section-header p { color: var(--muted); font-size: 1rem; max-width: 520px; margin: auto; }
 
         /* ─── MÓDULOS GRID ─── */
+        /* 3 filas fijas, tantas columnas como hagan falta — si no entran en el ancho
+           disponible, la fila scrollea horizontal en vez de estirar la seccion. */
         .modules-grid {
+            flex: 1;
+            min-height: 0;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-flow: column;
+            grid-template-rows: repeat(3, minmax(165px, 1fr));
+            grid-auto-columns: minmax(260px, 320px);
             gap: 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
         }
+        .modules-grid::-webkit-scrollbar { height: 8px; }
+        .modules-grid::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
+        .modules-grid::-webkit-scrollbar-track { background: transparent; }
         .module-card {
             background: #fff;
             border: 1px solid #e2ecf3;
             border-radius: 14px;
-            padding: 28px;
+            padding: clamp(16px, 3vh, 28px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
             transition: transform .2s, box-shadow .2s, border-color .2s;
         }
         .module-card:hover {
@@ -208,31 +254,53 @@
             border-color: var(--accent);
         }
         .module-icon {
-            width: 48px; height: 48px;
+            width: 42px; height: 42px;
+            flex-shrink: 0;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
-            margin-bottom: 16px;
+            margin-bottom: clamp(8px, 2vh, 16px);
         }
-        .module-icon i { color: #fff; font-size: 1.25rem; }
-        .module-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-        .module-card p { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+        .module-icon i { color: #fff; font-size: 1.1rem; }
+        .module-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; flex-shrink: 0; }
+        .module-card p {
+            font-size: .875rem; color: var(--muted); line-height: 1.5;
+            flex-shrink: 0;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
 
-        /* ─── VENTAJAS 2 COL ─── */
+        /* ─── VENTAJAS ─── */
+        /* Misma idea que modulos-grid: filas fijas (2 columnas de base = 4 filas), scroll
+           horizontal si el contenido no entra en el alto disponible. */
         .features-grid {
+            flex: 1;
+            min-height: 0;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            grid-auto-flow: column;
+            grid-template-rows: repeat(4, minmax(110px, 1fr));
+            grid-auto-columns: minmax(300px, 360px);
+            gap: 16px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
         }
-        @media (max-width: 700px) { .features-grid { grid-template-columns: 1fr; } }
+        .features-grid::-webkit-scrollbar { height: 8px; }
+        .features-grid::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
+        .features-grid::-webkit-scrollbar-track { background: transparent; }
         .feature-card {
             background: #fff;
             border: 1px solid #e2ecf3;
             border-radius: 14px;
-            padding: 28px;
+            padding: clamp(14px, 2.5vh, 28px);
             display: flex;
-            gap: 18px;
+            gap: 16px;
             align-items: flex-start;
+            overflow: hidden;
             transition: box-shadow .2s;
         }
         .feature-card:hover { box-shadow: 0 8px 24px rgba(27,65,86,.08); }
@@ -243,11 +311,27 @@
             display: flex; align-items: center; justify-content: center;
         }
         .feature-icon i { color: #fff; font-size: 1.1rem; }
+        .feature-card > div { min-width: 0; }
         .feature-card h6 { font-size: .95rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-        .feature-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+        .feature-card p {
+            font-size: .85rem; color: var(--muted); line-height: 1.5;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
 
         /* ─── HOW IT WORKS ─── */
-        .steps { display: flex; gap: 0; position: relative; }
+        .steps {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            position: relative;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
         .steps::before {
             content: '';
             position: absolute;
@@ -258,7 +342,7 @@
             background: linear-gradient(90deg, var(--primary), var(--accent));
             z-index: 0;
         }
-        .step { flex: 1; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+        .step { flex: 1 0 200px; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
         .step-num {
             width: 56px; height: 56px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -274,9 +358,39 @@
         .step p { font-size: .83rem; color: var(--muted); }
 
         @media (max-width: 768px) {
-            .steps { flex-direction: column; gap: 32px; }
+            .steps { flex-direction: column; gap: 32px; overflow: visible; }
             .steps::before { display: none; }
             .step-num { margin-bottom: 12px; }
+
+            /* En mobile no forzamos pantalla completa ni scroll horizontal — el contenido
+               fluye normal, que es lo que se espera al scrollear con el dedo. */
+            html { scroll-snap-type: none; }
+            .hero, .section, .cta-section { min-height: auto; scroll-margin-top: 0; }
+            .section { padding: 56px 20px; }
+            .section-inner { max-height: none; }
+            .modules-grid, .features-grid {
+                flex: none;
+                display: grid;
+                grid-auto-flow: row;
+                grid-template-rows: none;
+                grid-template-columns: 1fr;
+                grid-auto-columns: unset;
+                overflow-x: visible;
+            }
+            .module-card p, .feature-card p { -webkit-line-clamp: unset; }
+        }
+
+        /* Ventana ancha pero muy baja (ej. navegador anclado a media pantalla en un monitor
+           panoramico) — el piso minimo de cada fila (minmax) no da abasto y en vez de recortar
+           contenido, mismo fallback que mobile: scroll vertical normal. */
+        @media (max-height: 700px) and (min-width: 769px) {
+            html { scroll-snap-type: none; }
+            .hero, .section, .cta-section { min-height: auto; scroll-margin-top: 0; }
+            .section-inner { max-height: none; }
+            .modules-grid, .features-grid {
+                flex: none;
+                overflow-x: visible;
+            }
         }
 
         /* ─── CTA FINAL ─── */
@@ -284,6 +398,12 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             padding: 80px 24px;
             text-align: center;
+            min-height: calc(100vh - var(--nav-h));
+            min-height: calc(100dvh - var(--nav-h));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
         }
         .cta-section h2 {
             font-size: clamp(1.5rem, 3vw, 2.2rem);
@@ -512,14 +632,14 @@
                 <div class="feature-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
                 <div>
                     <h6>100% a medida</h6>
-                    <p>¿Te falta un módulo, un reporte o una integración puntual? Se desarrolla — el sistema está pensado para adaptarse a cómo trabaja tu obra social, no al revés.</p>
+                    <p>¿Te falta un módulo o un reporte puntual? Se desarrolla — el sistema se adapta a cómo trabaja tu obra social.</p>
                 </div>
             </div>
             <div class="feature-card">
                 <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
                 <div>
-                    <h6>Pensado para obras sociales con convenios</h6>
-                    <p>Si tu obra social tiene convenios con otras, y ambas forman parte de la red SaludAR, el objetivo es que conectarse y coordinar la atención entre ellas sea cada vez más simple — cuantas más obras sociales se suman, más fácil se vuelve.</p>
+                    <h6>Convenios entre obras sociales</h6>
+                    <p>Si tenés convenio con otra obra social que también use SaludAR, derivá autorizaciones entre ustedes con un clic.</p>
                 </div>
             </div>
         </div>
