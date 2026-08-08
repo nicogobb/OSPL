@@ -14,9 +14,8 @@ El primer cliente es **OSPL** (Obra Social del Personal Ladrillero): migración 
 | Base de datos | MySQL (DB central `zenda` + DB por tenant) |
 | Frontend | Blade · Bootstrap 4.6 · DataTables 1.13 · Font Awesome 6 |
 | PDF | DomPDF (`barryvdh/laravel-dompdf`) |
-| Email | SMTP Hostinger |
+| Email | SMTP Fastmail |
 | Excel | PhpSpreadsheet (`phpoffice/phpspreadsheet ^5.8`) |
-| API | GraphQL via Lighthouse |
 
 ---
 
@@ -69,11 +68,11 @@ TENANCY_FALLBACK=ospl
 TENANCY_BASE_DOMAIN=saludar.com.ar
 SUPERADMIN_PASSWORD=tu_password_aqui
 
-MAIL_HOST=smtp.hostinger.com
-MAIL_PORT=465
+MAIL_HOST=smtp.fastmail.com
+MAIL_PORT=587
 MAIL_USERNAME=contacto@saludar.com.ar
 MAIL_PASSWORD=
-MAIL_ENCRYPTION=ssl
+MAIL_ENCRYPTION=tls
 ```
 
 ```bash
@@ -188,15 +187,6 @@ Routing según campo `DESTINO` de la autorización:
 | `GRUPO_SUR` | autorizaciongrupodelsur@gmail.com |
 | `MED_ROSARIO` | cmautorizacion2@gmail.com |
 | Otros | bandeja-entrada interna |
-
----
-
-## API GraphQL
-
-Endpoint: `POST /graphql` · IDE: `GET /graphiql` (solo en `APP_ENV=local`)
-
-**Queries:** `autorizaciones`, `autorizacion`, `afiliados`, `afiliado`, `autorizacionesPendientes`
-**Mutations:** `updateEstadoAutorizacion`
 
 ---
 
