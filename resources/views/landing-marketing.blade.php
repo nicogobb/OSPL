@@ -416,7 +416,7 @@
         footer strong { color: rgba(255,255,255,.85); }
 
         @media (max-width: 600px) {
-            .nav-links li:not(:last-child) { display: none; }
+            .nav-links li:not(:has(.btn-demo)) { display: none; }
             .hero { padding: 96px 20px 72px; }
             .hero-stats { gap: 28px; }
             .section { padding: 80px 20px; }
@@ -440,11 +440,13 @@
             <span>Salud<span style="color:var(--tertiary)">AR</span></span>
         </a>
         <ul class="nav-links">
+            {{-- El orden sigue el orden real de las secciones en la página:
+                 Módulos → Cómo funciona → Ventajas → Demo → Contacto. --}}
             <li><a href="#modulos">Módulos</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#ventajas">Ventajas</a></li>
-            <li><a href="#contacto">Contacto</a></li>
             <li><a href="#demo" class="btn-demo">Probar demo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
         </ul>
     </div>
 </nav>
@@ -740,6 +742,9 @@
                 pinned = true;
                 setActive(a);
                 armSettleWatch();
+                // red de seguridad: si por lo que sea nunca se detecta que el
+                // scroll se quedó quieto, no se queda pineado para siempre.
+                setTimeout(function () { pinned = false; updateActive(); }, 2500);
             });
         });
 
