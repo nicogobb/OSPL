@@ -21,11 +21,12 @@ class PadronNormalizerTest extends TestCase
         ], $resultado);
     }
 
-    public function test_anio_nuevo_usa_apellido_nombre_y_nombre_mas_apellido(): void
+    public function test_periodo_intermedio_usa_apellido_y_nombre_separados_del_afiliado(): void
     {
+        // 2022-03 a 2026-02: la tabla es un snapshot de `afiliados`, APELLIDO/NOMBRE son del
+        // propio afiliado (no de un prestador) — no hay campo de prestador real, se usa PRESTACION.
         $fila = [
-            'NRO_DOC' => '87654321', 'APELLIDO_NOMBRE' => 'Gomez Ana',
-            'NOMBRE' => 'Dr.', 'APELLIDO' => 'Rodriguez', 'PRESTACION' => 'Consulta',
+            'NRO_DOC' => '87654321', 'APELLIDO' => 'Gomez', 'NOMBRE' => 'Ana', 'PRESTACION' => 'Consulta',
         ];
 
         $resultado = PadronNormalizer::normalizar('202301', 2023, $fila);
@@ -33,7 +34,7 @@ class PadronNormalizerTest extends TestCase
         $this->assertSame('202301', $resultado['PERIODO']);
         $this->assertSame('87654321', $resultado['NRO_DOC']);
         $this->assertSame('Gomez Ana', $resultado['NOMBRE']);
-        $this->assertSame('Dr. Rodriguez', $resultado['PRESTADOR']);
+        $this->assertSame('Consulta', $resultado['PRESTADOR']);
     }
 
     public function test_anio_nuevo_sin_nombre_ni_apellido_cae_a_prestacion(): void
