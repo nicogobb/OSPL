@@ -4,6 +4,7 @@ namespace App\Tenancy;
 
 use App\Models\Tenant;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class TenantManager
 {
@@ -23,6 +24,11 @@ class TenantManager
         }
 
         DB::setDefaultConnection('tenant');
+
+        // Aislar los archivos (adjuntos de autorizaciones, afiliados, etc.) por tenant.
+        // Sin esto, dos tenants con el mismo ID_DOCUMENTO pisarían los archivos del otro.
+        config(['filesystems.disks.tenant.root' => storage_path('app/tenants/'.$tenant->slug)]);
+        Storage::forgetDisk('tenant');
     }
 
     public function current(): ?Tenant
@@ -39,5 +45,8 @@ class TenantManager
     {
         $this->current = null;
         DB::setDefaultConnection(config('database.default', 'mysql'));
+
+        config(['filesystems.disks.tenant.root' => storage_path('app')]);
+        Storage::forgetDisk('tenant');
     }
 }
