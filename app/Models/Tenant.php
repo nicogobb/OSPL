@@ -49,4 +49,16 @@ class Tenant extends Model
         $externos = array_keys($this->config('mail.routing', []));
         return array_values(array_unique(array_merge([$this->defaultDestino()], $externos)));
     }
+
+    // Tenants con convenio ACTIVO con este tenant (en cualquiera de los dos sentidos del par).
+    // Usado para armar el <select> de "Derivar a convenio" en autorizaciones.
+    public function tenantsConveniados()
+    {
+        $ids = Convenio::where('activo', true)
+            ->where(fn ($q) => $q->where('tenant_a_id', $this->id)->orWhere('tenant_b_id', $this->id))
+            ->get()
+            ->map(fn (Convenio $c) => $c->tenant_a_id === $this->id ? $c->tenant_b_id : $c->tenant_a_id);
+
+        return self::whereIn('id', $ids)->where('is_active', true)->orderBy('name')->get();
+    }
 }

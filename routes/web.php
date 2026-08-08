@@ -92,6 +92,7 @@ Route::middleware(['auth', 'role:autorizaciones', 'module:autorizaciones'])->pre
     Route::get('/{id}/editar', [Autorizaciones\AutorizacionController::class, 'edit'])->name('edit');
     Route::put('/{id}', [Autorizaciones\AutorizacionController::class, 'update'])->name('update');
     Route::post('/{id}/invalidar', [Autorizaciones\AutorizacionController::class, 'invalidar'])->name('invalidar');
+    Route::post('/{id}/derivar', [Autorizaciones\AutorizacionController::class, 'derivar'])->name('derivar');
 });
 
 // Auditoria
@@ -205,5 +206,10 @@ Route::prefix('superadmin')->name('superadmin.')->group(function () {
         Route::get('/tenants/{tenant}/editar', [SuperAdmin\TenantController::class, 'edit'])->name('tenants.edit');
         Route::put('/tenants/{tenant}', [SuperAdmin\TenantController::class, 'update'])->name('tenants.update');
         Route::delete('/tenants/{tenant}', [SuperAdmin\TenantController::class, 'destroy'])->name('tenants.destroy');
+
+        Route::get('/convenios', [SuperAdmin\ConvenioController::class, 'index'])->name('convenios');
+        Route::post('/convenios', [SuperAdmin\ConvenioController::class, 'store'])->name('convenios.store');
+        Route::patch('/convenios/{convenio}/toggle', [SuperAdmin\ConvenioController::class, 'toggle'])->name('convenios.toggle');
+        Route::delete('/convenios/{convenio}', [SuperAdmin\ConvenioController::class, 'destroy'])->name('convenios.destroy');
     });
 });

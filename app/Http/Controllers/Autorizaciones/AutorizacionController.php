@@ -104,7 +104,59 @@ class AutorizacionController extends Controller
         $autorizacion = Autorizacion::findOrFail($id);
         $afiliado     = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
         $archivos     = $this->archivos->listar($id, 'autorizacion');
-        return view('autorizaciones.autorizacion.show', compact('autorizacion', 'afiliado', 'archivos'));
+
+        $tenant             = app('tenancy')->current();
+        $tenantsConveniados = $tenant ? $tenant->tenantsConveniados() : collect();
+        $derivaciones       = \App\Models\Derivacion::where('autorizacion_id', $id)->latest()->get();
+
+        return view('autorizaciones.autorizacion.show', compact(
+            'autorizacion', 'afiliado', 'archivos', 'tenantsConveniados', 'derivaciones'
+        ));
+    }
+
+    public function derivar(Request $request, $id)
+    {
+        $request->validate([
+            'tenant_destino_id' => 'required|integer',
+            'observaciones'     => 'nullable|string|max:1000',
+        ]);
+
+        $autorizacion = Autorizacion::findOrFail($id);
+        $afiliado     = Afiliado::where('NRO_DOC', $autorizacion->NRO_DOC)->first();
+        $tenantOrigen = app('tenancy')->current();
+
+        $tenantDestino = $tenantOrigen->tenantsConveniados()
+            ->firstWhere('id', (int) $request->tenant_destino_id);
+
+        if (!$tenantDestino) {
+            return back()->with('error', 'Ese tenant no tiene un convenio activo con vos, no se pudo derivar.');
+        }
+
+        $destinoEmail = $tenantDestino->config('mail.from_address');
+        if (!$destinoEmail) {
+            return back()->with('error', "\"{$tenantDestino->name}\" no tiene un email de contacto configurado — pedile al superadmin que lo complete antes de derivar.");
+        }
+
+        \App\Models\Derivacion::create([
+            'autorizacion_id'       => $autorizacion->ID_DOCUMENTO,
+            'tenant_destino_id'     => $tenantDestino->id,
+            'tenant_destino_nombre' => $tenantDestino->name,
+            'observaciones'         => $request->observaciones,
+            'derivado_por'          => Auth::user()->username ?? null,
+        ]);
+
+        try {
+            Mail::to($destinoEmail)->send(new \App\Mail\AutorizacionDerivada(
+                $autorizacion, $afiliado, $tenantOrigen, $request->observaciones
+            ));
+        } catch (\Throwable $e) {
+            Log::error("Derivación #{$autorizacion->ID_DOCUMENTO} a {$tenantDestino->slug}: fallo el mail — " . $e->getMessage());
+            return redirect()->route('autorizaciones.show', $id)
+                ->with('success', "Derivación guardada, pero el mail a \"{$tenantDestino->name}\" falló — avisales por otro medio.");
+        }
+
+        return redirect()->route('autorizaciones.show', $id)
+            ->with('success', "Autorización derivada a \"{$tenantDestino->name}\" y notificada por mail.");
     }
 
     public function edit($id)

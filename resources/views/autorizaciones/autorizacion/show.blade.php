@@ -171,5 +171,51 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
     </div>
 </div>
 
+@if($tenantsConveniados->count() || $derivaciones->count())
+<div class="card shadow-sm mt-3">
+    <div class="card-header"><i class='fa-solid fa-handshake'></i> Convenios</div>
+    <div class="card-body">
+        @if($derivaciones->count())
+        <table class="table table-sm mb-3">
+            <thead><tr><th>Derivada a</th><th>Cuándo</th><th>Por</th><th>Observaciones</th></tr></thead>
+            <tbody>
+            @foreach($derivaciones as $d)
+                <tr>
+                    <td>{{ $d->tenant_destino_nombre }}</td>
+                    <td class="text-muted">{{ $d->created_at->format('d/m/Y H:i') }}</td>
+                    <td>{{ $d->derivado_por ?: '—' }}</td>
+                    <td>{{ $d->observaciones ?: '—' }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+        @endif
+
+        @if($tenantsConveniados->count())
+        <form method="POST" action="{{ route('autorizaciones.derivar', $autorizacion->ID_DOCUMENTO) }}" class="form-inline">
+            @csrf
+            <label class="mr-2">Derivar a:</label>
+            <select name="tenant_destino_id" class="form-control mr-2" required>
+                <option value="">Elegir obra social conveniada...</option>
+                @foreach($tenantsConveniados as $t)
+                    <option value="{{ $t->id }}">{{ $t->name }}</option>
+                @endforeach
+            </select>
+            <input type="text" name="observaciones" class="form-control mr-2" placeholder="Observaciones (opcional)" style="min-width:220px">
+            <button type="submit" class="btn btn-za">
+                <i class='fa-solid fa-paper-plane'></i> Derivar
+            </button>
+        </form>
+        <small class="text-muted d-block mt-2">
+            Se le manda un mail al contacto de la obra social elegida con los datos de esta autorización — el caso queda
+            a cargo de ellos desde ese momento, esto no crea nada en su sistema, es solo una notificación.
+        </small>
+        @else
+        <p class="text-muted mb-0">No hay ninguna obra social con convenio activo — se gestionan desde el panel de superadmin.</p>
+        @endif
+    </div>
+</div>
+@endif
+
 @include('partials.motivo-rechazo-modal')
 @endsection
