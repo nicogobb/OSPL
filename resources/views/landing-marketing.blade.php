@@ -255,7 +255,8 @@
         .bento {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: 172px;
+            grid-auto-rows: minmax(172px, auto);
+            align-items: stretch;
             gap: 18px;
         }
         .bento-card {
@@ -281,8 +282,19 @@
             background: linear-gradient(155deg, var(--primary) 0%, #1a4a68 55%, var(--secondary) 100%);
             color: #fff;
             justify-content: space-between;
+            /* el contenido puede tener 3+ renglones según el idioma/ancho; con overflow:hidden
+               acá, CSS Grid deja de considerar la altura real del contenido al calcular el
+               alto de la fila "auto" y termina recortando el texto. Por eso el fondo decorativo
+               se aísla en .bento-bg (que sí clipea) y esta tarjeta queda con overflow visible. */
+            overflow: visible;
         }
-        .bento-card.featured::before {
+        .bento-bg {
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .bento-bg::before {
             content: '';
             position: absolute; inset: 0;
             background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
@@ -322,7 +334,7 @@
         }
 
         @media (max-width: 980px) {
-            .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+            .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(160px, auto); }
             .bento-card.featured { grid-column: span 2; grid-row: span 1; min-height: 220px; }
         }
         @media (max-width: 560px) {
@@ -515,7 +527,7 @@
         </div>
         <div class="bento">
             <div class="bento-card featured reveal">
-                <i class="fa-solid fa-file-medical bento-watermark"></i>
+                <div class="bento-bg"><i class="fa-solid fa-file-medical bento-watermark"></i></div>
                 <div class="bento-top">
                     <div class="bento-icon"><i class="fa-solid fa-file-medical"></i></div>
                     <span class="bento-tag">Módulo principal</span>
