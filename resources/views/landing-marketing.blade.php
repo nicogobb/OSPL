@@ -443,6 +443,7 @@
             <li><a href="#modulos">Módulos</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#ventajas">Ventajas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
             <li><a href="#demo" class="btn-demo">Probar demo</a></li>
         </ul>
     </div>
@@ -651,7 +652,7 @@
 </section>
 
 {{-- CTA FINAL --}}
-<section class="cta-section section-vh">
+<section class="cta-section section-vh" id="contacto">
     <div style="max-width:680px;margin:auto;position:relative">
         <h2 class="reveal">¿Tu obra social todavía gestiona en papel o en planillas?</h2>
         <p class="reveal reveal-delay-1">Modernizate con SaludAR. Probá la demo libre cuando quieras, o escribinos y te mostramos cómo funciona con los datos reales de tu obra social.</p>
@@ -700,23 +701,50 @@
         });
         var nav = document.querySelector('nav');
         var ticking = false;
+        var pinned = false;
+        var settleTimer = null;
+
+        function setActive(link) {
+            links.forEach(function (a) { a.classList.remove('active'); });
+            if (link) link.classList.add('active');
+        }
 
         function updateActive() {
             ticking = false;
+            if (pinned) return;
             var probeY = nav.getBoundingClientRect().bottom + 1;
             var current = null;
             sections.forEach(function (s) {
                 var r = s.getBoundingClientRect();
                 if (r.top <= probeY && r.bottom > probeY) current = s;
             });
-            links.forEach(function (a) { a.classList.remove('active'); });
-            if (current) {
-                var link = linkByHash['#' + current.id];
-                if (link) link.classList.add('active');
-            }
+            setActive(current ? linkByHash['#' + current.id] : null);
         }
 
+        // El scroll nativo por ancla (scroll-behavior: smooth) tarda en llegar y
+        // dispara muchos eventos "scroll" mientras dura la animación. Sin esto,
+        // mientras se anima queda resaltado el link de la sección por la que se
+        // va pasando, no el que el usuario clickeó. Se fija el link clickeado y
+        // recién se vuelve a calcular por scroll cuando el scroll deja de moverse
+        // (sea cual sea la distancia, no importa cuánto tarde la animación).
+        function armSettleWatch() {
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(function () {
+                pinned = false;
+                updateActive();
+            }, 150);
+        }
+
+        links.forEach(function (a) {
+            a.addEventListener('click', function () {
+                pinned = true;
+                setActive(a);
+                armSettleWatch();
+            });
+        });
+
         window.addEventListener('scroll', function () {
+            if (pinned) { armSettleWatch(); return; }
             if (ticking) return;
             ticking = true;
             requestAnimationFrame(updateActive);
