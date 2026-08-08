@@ -6,7 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <title>SaludAR — Sistema de gestión para obras sociales</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,19 +17,32 @@
             --tertiary: #4fb0a5;
             --accent: #22a7c8;
             --light: #f0f6fa;
-            --text: #1a2e3d;
+            --surface: #f8fafc;
+            --text: #14232e;
             --muted: #64748b;
-            --nav-h: 65px;
-            --section-pad-y: 64px;
+            --border: #e6edf3;
         }
 
-        html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Inter', sans-serif;
             color: var(--text);
             background: #fff;
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+        img, svg { display: block; max-width: 100%; }
+
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        .reveal-delay-1 { transition-delay: .08s; }
+        .reveal-delay-2 { transition-delay: .16s; }
+        .reveal-delay-3 { transition-delay: .24s; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
         }
 
         /* ─── NAV ─── */
@@ -37,15 +50,14 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255,255,255,.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid #e8eff5;
+            background: rgba(255,255,255,.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
             padding: 14px 0;
         }
-        /* Compensa el nav sticky al hacer scroll-snap a cada seccion */
-        .hero, .section, .cta-section { scroll-margin-top: var(--nav-h); }
         .nav-inner {
-            max-width: 1120px;
+            max-width: 1180px;
             margin: auto;
             padding: 0 24px;
             display: flex;
@@ -56,7 +68,7 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--primary);
             letter-spacing: -0.5px;
@@ -65,388 +77,354 @@
         .nav-logo-icon {
             width: 30px;
             height: 30px;
-            border-radius: 8px;
-            background: var(--primary);
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
-        .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+        .nav-links { display: flex; gap: 30px; align-items: center; list-style: none; }
         .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
         .nav-links a:hover { color: var(--primary); }
         .btn-demo {
             background: var(--primary);
             color: #fff !important;
-            padding: 9px 22px;
+            padding: 9px 20px;
             border-radius: 8px;
             font-weight: 600;
-            font-size: .88rem;
+            font-size: .87rem;
             text-decoration: none;
-            transition: background .2s, transform .1s;
+            transition: background .2s, transform .15s;
         }
         .btn-demo:hover { background: var(--secondary) !important; transform: translateY(-1px); }
 
         /* ─── HERO ─── */
         .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, #1a4a68 50%, var(--secondary) 100%);
-            padding: 48px 24px;
-            text-align: center;
             position: relative;
+            background: radial-gradient(120% 100% at 15% 0%, #1e3a4f 0%, var(--primary) 45%, #14232e 100%);
+            padding: 120px 24px 100px;
+            text-align: center;
             overflow: hidden;
-            min-height: calc(100vh - var(--nav-h));
-            min-height: calc(100dvh - var(--nav-h));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            scroll-snap-align: start;
         }
-        .hero::before {
-            content: '';
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 100%);
+        }
+        .hero-glow {
             position: absolute;
-            top: -50%;
-            left: -20%;
-            width: 60%;
-            height: 200%;
-            background: radial-gradient(ellipse, rgba(255,255,255,.05) 0%, transparent 70%);
+            width: 640px; height: 640px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34,167,200,.35) 0%, transparent 70%);
+            top: -220px; right: -120px;
+            filter: blur(20px);
             pointer-events: none;
         }
-        .hero-inner { max-width: 780px; margin: auto; position: relative; }
+        .hero-glow-2 {
+            position: absolute;
+            width: 460px; height: 460px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79,176,165,.28) 0%, transparent 70%);
+            bottom: -200px; left: -100px;
+            filter: blur(20px);
+            pointer-events: none;
+        }
+        .hero-inner { max-width: 800px; margin: auto; position: relative; z-index: 1; }
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(255,255,255,.12);
-            border: 1px solid rgba(255,255,255,.2);
+            gap: 7px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.16);
             color: rgba(255,255,255,.9);
-            padding: 6px 16px;
+            padding: 7px 16px;
             border-radius: 20px;
-            font-size: .8rem;
+            font-size: .78rem;
             font-weight: 500;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             letter-spacing: .3px;
         }
-        .hero-badge i { font-size: .75rem; }
+        .hero-badge i { font-size: .7rem; color: var(--tertiary); }
         .hero h1 {
-            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
             font-weight: 800;
             color: #fff;
-            line-height: 1.15;
-            letter-spacing: -1px;
-            margin-bottom: 20px;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
         }
-        .hero h1 span { color: var(--accent); }
+        .hero h1 .accent {
+            background: linear-gradient(100deg, var(--tertiary) 10%, var(--accent) 60%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
         .hero p {
-            font-size: 1.1rem;
-            color: rgba(255,255,255,.8);
-            max-width: 600px;
-            margin: 0 auto 36px;
+            font-size: 1.15rem;
+            color: rgba(255,255,255,.72);
+            max-width: 580px;
+            margin: 0 auto 40px;
         }
-        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 64px; }
         .btn-primary-white {
             background: #fff;
             color: var(--primary);
             font-weight: 700;
-            padding: 13px 28px;
-            border-radius: 10px;
+            padding: 14px 30px;
+            border-radius: 11px;
             text-decoration: none;
             font-size: .95rem;
-            transition: transform .15s, box-shadow .15s;
-            box-shadow: 0 4px 16px rgba(0,0,0,.15);
+            transition: transform .18s, box-shadow .18s;
+            box-shadow: 0 8px 24px rgba(0,0,0,.2);
         }
-        .btn-primary-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); color: var(--primary); text-decoration: none; }
+        .btn-primary-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.28); color: var(--primary); text-decoration: none; }
         .btn-outline-white {
-            background: transparent;
+            background: rgba(255,255,255,.06);
             color: #fff;
-            border: 1.5px solid rgba(255,255,255,.45);
+            border: 1.5px solid rgba(255,255,255,.25);
             font-weight: 600;
-            padding: 12px 28px;
-            border-radius: 10px;
+            padding: 13px 28px;
+            border-radius: 11px;
             text-decoration: none;
             font-size: .95rem;
             transition: background .2s, border-color .2s;
         }
-        .btn-outline-white:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.7); color: #fff; text-decoration: none; }
+        .btn-outline-white:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); color: #fff; text-decoration: none; }
 
-        /* stats strip */
-        .stats-strip {
-            background: #fff;
-            border-bottom: 1px solid #e8eff5;
-            padding: 28px 24px;
-        }
-        .stats-inner {
-            max-width: 1120px;
+        /* stats strip dentro del hero */
+        .hero-stats {
+            max-width: 780px;
             margin: auto;
             display: flex;
             justify-content: center;
-            gap: 64px;
+            gap: 48px;
             flex-wrap: wrap;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            position: relative;
+            z-index: 1;
         }
         .stat { text-align: center; }
-        .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1; }
-        .stat-label { font-size: .8rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+        .stat-num { font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1; }
+        .stat-label { font-size: .78rem; color: rgba(255,255,255,.55); margin-top: 6px; font-weight: 500; }
 
         /* ─── SECTION WRAPPER ─── */
-        /* Cada seccion ocupa como minimo una pantalla completa y centra su contenido
-           verticalmente — si el contenido interno no entra en el alto disponible, son los
-           grids internos (modulos/ventajas) los que scrollean horizontal, no la seccion. */
-        .section {
-            min-height: calc(100vh - var(--nav-h));
-            min-height: calc(100dvh - var(--nav-h));
-            padding: var(--section-pad-y) 24px;
-            display: flex;
-            align-items: center;
-            scroll-snap-align: start;
+        .section { padding: 120px 24px; }
+        .section-inner { max-width: 1180px; margin: auto; }
+        .section-alt { background: var(--surface); }
+        .section-eyebrow {
+            display: inline-block;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
         }
-        .section-inner {
-            max-width: 1120px;
-            margin: auto;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            max-height: calc(100vh - var(--nav-h) - (var(--section-pad-y) * 2));
-            max-height: calc(100dvh - var(--nav-h) - (var(--section-pad-y) * 2));
-        }
-        .section-alt { background: var(--light); }
-        .section-header { text-align: center; margin-bottom: 28px; flex-shrink: 0; }
+        .section-header { max-width: 620px; margin-bottom: 64px; }
+        .section-header.center { margin-left: auto; margin-right: auto; text-align: center; }
         .section-header h2 {
-            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-size: clamp(1.8rem, 3.4vw, 2.6rem);
             font-weight: 800;
             color: var(--primary);
-            letter-spacing: -0.5px;
-            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+            line-height: 1.15;
+            margin-bottom: 14px;
         }
-        .section-header p { color: var(--muted); font-size: 1rem; max-width: 520px; margin: auto; }
+        .section-header p { color: var(--muted); font-size: 1.05rem; }
 
-        /* ─── MÓDULOS GRID ─── */
-        /* 3 filas fijas, tantas columnas como hagan falta — si no entran en el ancho
-           disponible, la fila scrollea horizontal en vez de estirar la seccion. */
-        .modules-grid {
-            flex: 1;
-            min-height: 0;
+        /* ─── BENTO: MÓDULOS ─── */
+        .bento {
             display: grid;
-            grid-auto-flow: column;
-            grid-template-rows: repeat(3, minmax(165px, 1fr));
-            grid-auto-columns: minmax(260px, 320px);
-            gap: 20px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding-bottom: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) transparent;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 172px;
+            gap: 18px;
         }
-        .modules-grid::-webkit-scrollbar { height: 8px; }
-        .modules-grid::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
-        .modules-grid::-webkit-scrollbar-track { background: transparent; }
-        .module-card {
+        .bento-card {
             background: #fff;
-            border: 1px solid #e2ecf3;
-            border-radius: 14px;
-            padding: clamp(16px, 3vh, 28px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
             display: flex;
             flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
             overflow: hidden;
-            transition: transform .2s, box-shadow .2s, border-color .2s;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
         }
-        .module-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(27,65,86,.1);
+        .bento-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(20,35,46,.1);
             border-color: var(--accent);
         }
-        .module-icon {
-            width: 42px; height: 42px;
-            flex-shrink: 0;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: clamp(8px, 2vh, 16px);
+        .bento-card.featured {
+            grid-column: span 2;
+            grid-row: span 2;
+            background: linear-gradient(155deg, var(--primary) 0%, #1a4a68 55%, var(--secondary) 100%);
+            color: #fff;
+            justify-content: space-between;
         }
-        .module-icon i { color: #fff; font-size: 1.1rem; }
-        .module-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; flex-shrink: 0; }
-        .module-card p {
-            font-size: .875rem; color: var(--muted); line-height: 1.5;
+        .bento-card.featured::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(ellipse 100% 80% at 100% 0%, #000 0%, transparent 70%);
+            mask-image: radial-gradient(ellipse 100% 80% at 100% 0%, #000 0%, transparent 70%);
+        }
+        .bento-icon {
+            width: 46px; height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
-            overflow: hidden;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
+            position: relative; z-index: 1;
+        }
+        .bento-card.featured .bento-icon { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); }
+        .bento-icon i { color: #fff; font-size: 1.2rem; }
+        .bento-card.featured .bento-icon i { font-size: 1.5rem; }
+        .bento-card h5 { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 16px 0 6px; position: relative; z-index: 1; }
+        .bento-card.featured h5 { color: #fff; font-size: 1.35rem; margin-top: 0; letter-spacing: -.3px; }
+        .bento-card p { font-size: .85rem; color: var(--muted); line-height: 1.55; position: relative; z-index: 1; }
+        .bento-card.featured p { color: rgba(255,255,255,.78); font-size: .95rem; max-width: 320px; }
+        .bento-card.featured .bento-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+        .bento-tag {
+            font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+            background: rgba(255,255,255,.14); color: #fff; padding: 5px 12px; border-radius: 20px;
         }
 
-        /* ─── VENTAJAS ─── */
-        /* Misma idea que modulos-grid: filas fijas (2 columnas de base = 4 filas), scroll
-           horizontal si el contenido no entra en el alto disponible. */
-        .features-grid {
-            flex: 1;
-            min-height: 0;
-            display: grid;
-            grid-auto-flow: column;
-            grid-template-rows: repeat(4, minmax(110px, 1fr));
-            grid-auto-columns: minmax(300px, 360px);
-            gap: 16px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding-bottom: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) transparent;
+        @media (max-width: 980px) {
+            .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+            .bento-card.featured { grid-column: span 2; grid-row: span 1; min-height: 220px; }
         }
-        .features-grid::-webkit-scrollbar { height: 8px; }
-        .features-grid::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
-        .features-grid::-webkit-scrollbar-track { background: transparent; }
-        .feature-card {
-            background: #fff;
-            border: 1px solid #e2ecf3;
-            border-radius: 14px;
-            padding: clamp(14px, 2.5vh, 28px);
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-            overflow: hidden;
-            transition: box-shadow .2s;
-        }
-        .feature-card:hover { box-shadow: 0 8px 24px rgba(27,65,86,.08); }
-        .feature-icon {
-            width: 42px; height: 42px; min-width: 42px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .feature-icon i { color: #fff; font-size: 1.1rem; }
-        .feature-card > div { min-width: 0; }
-        .feature-card h6 { font-size: .95rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-        .feature-card p {
-            font-size: .85rem; color: var(--muted); line-height: 1.5;
-            overflow: hidden;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
+        @media (max-width: 560px) {
+            .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .bento-card, .bento-card.featured { grid-column: span 1 !important; grid-row: auto !important; min-height: 0; }
         }
 
         /* ─── HOW IT WORKS ─── */
         .steps {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            gap: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .step {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 22px;
             position: relative;
-            overflow-x: auto;
-            overflow-y: hidden;
         }
-        .steps::before {
-            content: '';
-            position: absolute;
-            top: 28px;
-            left: calc(16.66% + 28px);
-            right: calc(16.66% + 28px);
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            z-index: 0;
-        }
-        .step { flex: 1 0 200px; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
         .step-num {
-            width: 56px; height: 56px;
+            width: 40px; height: 40px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: #fff;
-            border-radius: 50%;
+            border-radius: 11px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.05rem;
             font-weight: 800;
-            margin: 0 auto 20px;
-            box-shadow: 0 4px 16px rgba(27,65,86,.3);
+            margin-bottom: 18px;
         }
-        .step h6 { font-size: .95rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-        .step p { font-size: .83rem; color: var(--muted); }
+        .step h6 { font-size: .98rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .step p { font-size: .85rem; color: var(--muted); line-height: 1.55; }
 
-        @media (max-width: 768px) {
-            .steps { flex-direction: column; gap: 32px; overflow: visible; }
-            .steps::before { display: none; }
-            .step-num { margin-bottom: 12px; }
-
-            /* En mobile no forzamos pantalla completa ni scroll horizontal — el contenido
-               fluye normal, que es lo que se espera al scrollear con el dedo. */
-            html { scroll-snap-type: none; }
-            .hero, .section, .cta-section { min-height: auto; scroll-margin-top: 0; }
-            .section { padding: 56px 20px; }
-            .section-inner { max-height: none; }
-            .modules-grid, .features-grid {
-                flex: none;
-                display: grid;
-                grid-auto-flow: row;
-                grid-template-rows: none;
-                grid-template-columns: 1fr;
-                grid-auto-columns: unset;
-                overflow-x: visible;
-            }
-            .module-card p, .feature-card p { -webkit-line-clamp: unset; }
+        @media (max-width: 900px) {
+            .steps { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .steps { grid-template-columns: 1fr; }
         }
 
-        /* Ventana ancha pero muy baja (ej. navegador anclado a media pantalla en un monitor
-           panoramico) — el piso minimo de cada fila (minmax) no da abasto y en vez de recortar
-           contenido, mismo fallback que mobile: scroll vertical normal. */
-        @media (max-height: 700px) and (min-width: 769px) {
-            html { scroll-snap-type: none; }
-            .hero, .section, .cta-section { min-height: auto; scroll-margin-top: 0; }
-            .section-inner { max-height: none; }
-            .modules-grid, .features-grid {
-                flex: none;
-                overflow-x: visible;
-            }
+        /* ─── VENTAJAS ─── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
         }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+        .feature-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(20,35,46,.08); border-color: var(--accent); }
+        .feature-icon {
+            width: 42px; height: 42px;
+            background: var(--light);
+            border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 18px;
+        }
+        .feature-icon i { color: var(--secondary); font-size: 1.05rem; }
+        .feature-card h6 { font-size: .98rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .feature-card p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+        @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
+
+        /* ─── DEMO PÚBLICA ─── */
+        .demo-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        @media (max-width: 860px) { .demo-wrap { grid-template-columns: 1fr; gap: 40px; } }
+        .demo-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; color: #fff; letter-spacing: -.8px; line-height: 1.15; margin-bottom: 16px; }
+        .demo-copy p { color: rgba(255,255,255,.7); font-size: 1.05rem; margin-bottom: 28px; }
+        .demo-copy-list { display: flex; flex-direction: column; gap: 12px; }
+        .demo-copy-list div { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.85); font-size: .92rem; }
+        .demo-copy-list i { color: var(--tertiary); }
+        .demo-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.35);
+        }
+        .demo-card table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+        .demo-card th, .demo-card td { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--border); }
+        .demo-card th { color: var(--muted); font-weight: 600; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; }
+        .demo-card td code, .demo-password code { background: var(--light); padding: 3px 8px; border-radius: 6px; font-size: .84rem; color: var(--primary); }
+        .demo-password {
+            margin-top: 18px; padding: 13px 15px; background: var(--light); border-radius: 11px;
+            display: flex; align-items: center; justify-content: space-between; font-size: .87rem; color: var(--text);
+        }
+        .demo-note { font-size: .78rem; color: var(--muted); margin-top: 16px; text-align: center; }
 
         /* ─── CTA FINAL ─── */
         .cta-section {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            padding: 80px 24px;
+            background: radial-gradient(120% 140% at 50% 0%, #1e3a4f 0%, var(--primary) 45%, #14232e 100%);
+            padding: 110px 24px;
             text-align: center;
-            min-height: calc(100vh - var(--nav-h));
-            min-height: calc(100dvh - var(--nav-h));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
         }
         .cta-section h2 {
-            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-size: clamp(1.7rem, 3.4vw, 2.4rem);
             font-weight: 800;
             color: #fff;
-            margin-bottom: 14px;
-            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            letter-spacing: -0.7px;
         }
-        .cta-section p { color: rgba(255,255,255,.8); font-size: 1rem; margin-bottom: 32px; }
-
-        /* ─── DEMO PÚBLICA ─── */
-        .demo-card {
-            background: #fff;
-            border: 1px solid #e2ecf3;
-            border-radius: 16px;
-            padding: 32px;
-            max-width: 460px;
-            margin: 0 auto;
-            box-shadow: 0 12px 32px rgba(27,65,86,.08);
-        }
-        .demo-card table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-        .demo-card th, .demo-card td { text-align: left; padding: 7px 4px; border-bottom: 1px solid #eef2f5; }
-        .demo-card th { color: var(--muted); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
-        .demo-card td code, .demo-password code { background: var(--light); padding: 2px 7px; border-radius: 5px; font-size: .85rem; color: var(--primary); }
-        .demo-password {
-            margin-top: 16px; padding: 12px 14px; background: var(--light); border-radius: 10px;
-            display: flex; align-items: center; justify-content: space-between; font-size: .88rem; color: var(--text);
-        }
-        .demo-note { font-size: .78rem; color: var(--muted); margin-top: 14px; text-align: center; }
+        .cta-section p { color: rgba(255,255,255,.7); font-size: 1.05rem; margin-bottom: 36px; }
 
         /* ─── FOOTER ─── */
         footer {
             background: #0f1e28;
-            color: rgba(255,255,255,.5);
-            padding: 36px 24px;
-            text-align: center;
+            color: rgba(255,255,255,.45);
+            padding: 40px 24px;
             font-size: .83rem;
         }
+        .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
         footer strong { color: rgba(255,255,255,.85); }
 
         @media (max-width: 600px) {
-            .nav-links { display: none; }
-            .stats-inner { gap: 32px; }
+            .nav-links li:not(:last-child) { display: none; }
+            .hero { padding: 96px 20px 72px; }
+            .hero-stats { gap: 28px; }
+            .section { padding: 80px 20px; }
+            .footer-inner { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
@@ -476,71 +454,87 @@
 
 {{-- HERO --}}
 <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
     <div class="hero-inner">
         <div class="hero-badge">
             <i class="fa-solid fa-circle-check"></i>
             Plataforma SaaS · Multi-tenant · En la nube
         </div>
-        <h1>Gestión integral para<br><span>obras sociales</span></h1>
+        <h1>Gestión integral para<br><span class="accent">obras sociales</span></h1>
         <p>
             Digitalizá autorizaciones, traslados, auditoría, liquidaciones y afiliados en un solo sistema
             accesible desde cualquier lugar, sin instalaciones.
         </p>
+        <div class="hero-actions">
+            <a href="#demo" class="btn-primary-white">
+                Probar demo <i class="fa-solid fa-arrow-right" style="margin-left:6px"></i>
+            </a>
+            <a href="#modulos" class="btn-outline-white">Ver módulos</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num">7</div><div class="stat-label">Módulos integrados</div></div>
+            <div class="stat"><div class="stat-num">100%</div><div class="stat-label">En la nube</div></div>
+            <div class="stat"><div class="stat-num">1</div><div class="stat-label">DB aislada por cliente</div></div>
+            <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Disponibilidad</div></div>
+        </div>
     </div>
 </section>
 
-{{-- MÓDULOS --}}
+{{-- MÓDULOS (bento) --}}
 <section class="section" id="modulos">
     <div class="section-inner">
-        <div class="section-header">
+        <div class="section-header center reveal">
+            <div class="section-eyebrow">Módulos</div>
             <h2>Todo lo que tu obra social necesita</h2>
             <p>Módulos especializados, integrados entre sí, con control de acceso por rol.</p>
         </div>
-        <div class="modules-grid">
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-file-medical"></i></div>
-                <h5>Autorizaciones médicas</h5>
-                <p>Carga, seguimiento y resolución de órdenes con notificación automática por email al aprobar o rechazar.</p>
+        <div class="bento">
+            <div class="bento-card featured reveal">
+                <div class="bento-top">
+                    <div class="bento-icon"><i class="fa-solid fa-file-medical"></i></div>
+                    <span class="bento-tag">Módulo principal</span>
+                </div>
+                <div>
+                    <h5>Autorizaciones médicas</h5>
+                    <p>Carga, seguimiento y resolución de órdenes con notificación automática por email al aprobar o rechazar.</p>
+                </div>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <div class="bento-card reveal">
+                <div class="bento-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                 <h5>Auditoría</h5>
-                <p>Gestión de autorizaciones urgentes con historial completo, archivos adjuntos y generación de PDF oficial.</p>
+                <p>Autorizaciones urgentes con historial, adjuntos y PDF oficial.</p>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="bento-card reveal reveal-delay-1">
+                <div class="bento-icon"><i class="fa-solid fa-brain"></i></div>
                 <h5>Salud Mental</h5>
-                <p>Módulo especializado con evoluciones clínicas, historial por afiliado y seguimiento longitudinal.</p>
+                <p>Evoluciones clínicas y seguimiento longitudinal por afiliado.</p>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-truck-medical"></i></div>
+            <div class="bento-card reveal reveal-delay-1">
+                <div class="bento-icon"><i class="fa-solid fa-truck-medical"></i></div>
                 <h5>Traslados</h5>
-                <p>Solicitud y seguimiento de traslados con detalle de origen, destino, tipo de ambulancia y estado.</p>
+                <p>Origen, destino, tipo de ambulancia y estado en tiempo real.</p>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-calculator"></i></div>
+            <div class="bento-card reveal reveal-delay-2">
+                <div class="bento-icon"><i class="fa-solid fa-calculator"></i></div>
                 <h5>Liquidaciones</h5>
-                <p>Consultas contables de autorizaciones, traslados, internaciones y medicación con filtros avanzados.</p>
+                <p>Consultas contables con filtros avanzados por prestador y fecha.</p>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <div class="bento-card reveal reveal-delay-2">
+                <div class="bento-icon"><i class="fa-solid fa-rotate-left"></i></div>
                 <h5>Recupero</h5>
-                <p>Seguimiento de internaciones y recupero de gastos con historial completo por afiliado.</p>
+                <p>Internaciones y recupero de gastos, historial por afiliado.</p>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="bento-card reveal reveal-delay-3">
+                <div class="bento-icon"><i class="fa-solid fa-users"></i></div>
                 <h5>Gestión de afiliados</h5>
-                <p>Padrón actualizable desde Excel mensual, estados ACTIVO/BAJA y búsqueda instantánea por nombre o DNI.</p>
+                <p>Padrón desde Excel mensual, estados ACTIVO/BAJA automáticos.</p>
             </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="bento-card reveal reveal-delay-3">
+                <div class="bento-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
                 <h5>Padrón histórico</h5>
-                <p>Verificá si un afiliado estuvo activo en cualquier período pasado, con historial completo desde el inicio del sistema.</p>
-            </div>
-            <div class="module-card">
-                <div class="module-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                <h5>Reportes y PDFs</h5>
-                <p>Documentos oficiales con membrete y branding propio de cada obra social, listos para imprimir.</p>
+                <p>Verificá si un afiliado estuvo activo en cualquier período pasado.</p>
             </div>
         </div>
     </div>
@@ -549,27 +543,28 @@
 {{-- CÓMO FUNCIONA --}}
 <section class="section section-alt" id="como-funciona">
     <div class="section-inner">
-        <div class="section-header">
+        <div class="section-header center reveal">
+            <div class="section-eyebrow">Implementación</div>
             <h2>En marcha en días, no en meses</h2>
             <p>Sin instalaciones complejas ni migraciones riesgosas. El proceso es simple.</p>
         </div>
         <div class="steps">
-            <div class="step">
+            <div class="step reveal">
                 <div class="step-num">1</div>
                 <h6>Contacto inicial</h6>
                 <p>Analizamos las necesidades de tu obra social y configuramos los módulos que vas a usar.</p>
             </div>
-            <div class="step">
+            <div class="step reveal reveal-delay-1">
                 <div class="step-num">2</div>
                 <h6>Configuración y branding</h6>
                 <p>Personalizamos colores, nombre y accesos. Importamos el padrón desde tu planilla actual.</p>
             </div>
-            <div class="step">
+            <div class="step reveal reveal-delay-2">
                 <div class="step-num">3</div>
                 <h6>Capacitación</h6>
                 <p>Entrenamos a tu equipo. Cada rol tiene acceso solo a lo que necesita.</p>
             </div>
-            <div class="step">
+            <div class="step reveal reveal-delay-3">
                 <div class="step-num">4</div>
                 <h6>Producción</h6>
                 <p>Tu subdominio propio, datos aislados, soporte continuo y actualizaciones incluidas.</p>
@@ -581,106 +576,90 @@
 {{-- VENTAJAS --}}
 <section class="section" id="ventajas">
     <div class="section-inner">
-        <div class="section-header">
+        <div class="section-header center reveal">
+            <div class="section-eyebrow">Ventajas</div>
             <h2>¿Por qué SaludAR?</h2>
             <p>Diseñado para el contexto de las obras sociales argentinas, con la flexibilidad de adaptarse a cada organización.</p>
         </div>
         <div class="features-grid">
-            <div class="feature-card">
+            <div class="feature-card reveal">
                 <div class="feature-icon"><i class="fa-solid fa-cloud"></i></div>
-                <div>
-                    <h6>Sin instalaciones ni servidores propios</h6>
-                    <p>Todo corre en AWS. Accedés desde el browser, sin depender de IT interno para actualizaciones o backups.</p>
-                </div>
+                <h6>Sin instalaciones ni servidores propios</h6>
+                <p>Todo corre en AWS. Accedés desde el browser, sin depender de IT interno.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal reveal-delay-1">
                 <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
-                <div>
-                    <h6>Base de datos exclusiva por cliente</h6>
-                    <p>Cada obra social tiene su propia DB aislada. Tus datos nunca se mezclan con los de otros clientes.</p>
-                </div>
+                <h6>Base de datos exclusiva por cliente</h6>
+                <p>Cada obra social tiene su propia DB aislada. Tus datos nunca se mezclan.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal reveal-delay-2">
                 <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
-                <div>
-                    <h6>Branding propio</h6>
-                    <p>Colores corporativos, nombre de la obra social y subdominio exclusivo. Tus usuarios ven tu identidad.</p>
-                </div>
+                <h6>Branding propio</h6>
+                <p>Colores, nombre y subdominio exclusivo. Tus usuarios ven tu identidad.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal">
                 <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
-                <div>
-                    <h6>Control de acceso por rol</h6>
-                    <p>Cada operador ve solo lo que le corresponde. Admin, auditoría, autorizaciones, liquidaciones y más.</p>
-                </div>
+                <h6>Control de acceso por rol</h6>
+                <p>Cada operador ve solo lo que le corresponde: admin, auditoría, liquidaciones y más.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal reveal-delay-1">
                 <div class="feature-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-                <div>
-                    <h6>Notificaciones automáticas</h6>
-                    <p>Emails al aprobar o rechazar autorizaciones, con routing configurable por destino o delegación.</p>
-                </div>
+                <h6>Notificaciones automáticas</h6>
+                <p>Emails al aprobar o rechazar, con routing configurable por destino.</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-file-excel"></i></div>
-                <div>
-                    <h6>Sincronización mensual de padrón</h6>
-                    <p>Subís el Excel del mes y el sistema detecta altas, modificaciones y candidatos a baja automáticamente.</p>
-                </div>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
-                <div>
-                    <h6>100% a medida</h6>
-                    <p>¿Te falta un módulo o un reporte puntual? Se desarrolla — el sistema se adapta a cómo trabaja tu obra social.</p>
-                </div>
-            </div>
-            <div class="feature-card">
+            <div class="feature-card reveal reveal-delay-2">
                 <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
-                <div>
-                    <h6>Convenios entre obras sociales</h6>
-                    <p>Si tenés convenio con otra obra social que también use SaludAR, derivá autorizaciones entre ustedes con un clic.</p>
-                </div>
+                <h6>Convenios entre obras sociales</h6>
+                <p>Si tenés convenio con otra obra social en SaludAR, derivá autorizaciones con un clic.</p>
             </div>
         </div>
     </div>
 </section>
 
 {{-- DEMO PÚBLICA --}}
-<section class="section section-alt" id="demo">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Probá la demo, sin pedir permiso</h2>
-            <p>Un tenant público con datos 100% ficticios para que explores el sistema por tu cuenta, con cualquiera de los roles.</p>
-        </div>
-        <div class="demo-card">
-            <table>
-                <thead><tr><th>Rol</th><th>Usuario</th></tr></thead>
-                <tbody>
-                    <tr><td>Admin</td><td><code>admin</code></td></tr>
-                    <tr><td>Autorizaciones</td><td><code>autorizaciones</code></td></tr>
-                    <tr><td>Auditoría</td><td><code>auditoria</code></td></tr>
-                    <tr><td>Liquidaciones</td><td><code>liquidaciones</code></td></tr>
-                </tbody>
-            </table>
-            <div class="demo-password">
-                <span>Contraseña para todos</span>
-                <code>Demo2026!</code>
+<section class="cta-section" id="demo">
+    <div class="hero-grid"></div>
+    <div class="section-inner" style="position:relative">
+        <div class="demo-wrap">
+            <div class="demo-copy reveal">
+                <div class="section-eyebrow">Demo pública</div>
+                <h2>Probá la demo,<br>sin pedir permiso</h2>
+                <p>Un tenant público con datos 100% ficticios para que explores el sistema por tu cuenta, con cualquiera de los roles.</p>
+                <div class="demo-copy-list">
+                    <div><i class="fa-solid fa-check"></i> Acceso inmediato, sin registro</div>
+                    <div><i class="fa-solid fa-check"></i> Datos ficticios, se reinicia todos los días</div>
+                    <div><i class="fa-solid fa-check"></i> Probá los 4 roles principales</div>
+                </div>
             </div>
-            <a href="https://test.saludar.com.ar/" target="_blank" rel="noopener" class="btn-demo" style="display:block;text-align:center;margin-top:20px;padding:12px;">
-                Entrar a la demo <i class="fa-solid fa-arrow-right" style="margin-left:6px"></i>
-            </a>
-            <p class="demo-note">Datos ficticios, sin información real de ninguna obra social. Se reinicia todos los días.</p>
+            <div class="demo-card reveal reveal-delay-1">
+                <table>
+                    <thead><tr><th>Rol</th><th>Usuario</th></tr></thead>
+                    <tbody>
+                        <tr><td>Admin</td><td><code>admin</code></td></tr>
+                        <tr><td>Autorizaciones</td><td><code>autorizaciones</code></td></tr>
+                        <tr><td>Auditoría</td><td><code>auditoria</code></td></tr>
+                        <tr><td>Liquidaciones</td><td><code>liquidaciones</code></td></tr>
+                    </tbody>
+                </table>
+                <div class="demo-password">
+                    <span>Contraseña para todos</span>
+                    <code>Demo2026!</code>
+                </div>
+                <a href="https://test.saludar.com.ar/" target="_blank" rel="noopener" class="btn-demo" style="display:block;text-align:center;margin-top:20px;padding:13px;font-size:.95rem;">
+                    Entrar a la demo <i class="fa-solid fa-arrow-right" style="margin-left:6px"></i>
+                </a>
+                <p class="demo-note">Sin información real de ninguna obra social.</p>
+            </div>
         </div>
     </div>
 </section>
 
 {{-- CTA FINAL --}}
 <section class="cta-section">
-    <div style="max-width:680px;margin:auto;">
-        <h2>¿Tu obra social todavía gestiona en papel o en planillas?</h2>
-        <p>Modernizate con SaludAR. Probá la demo libre cuando quieras, o escribinos y te mostramos cómo funciona con los datos reales de tu obra social.</p>
-        <a href="mailto:contacto@saludar.com.ar" class="btn-primary-white" style="display:inline-block;font-size:1rem;padding:14px 36px;">
+    <div style="max-width:680px;margin:auto;position:relative">
+        <h2 class="reveal">¿Tu obra social todavía gestiona en papel o en planillas?</h2>
+        <p class="reveal reveal-delay-1">Modernizate con SaludAR. Probá la demo libre cuando quieras, o escribinos y te mostramos cómo funciona con los datos reales de tu obra social.</p>
+        <a href="mailto:contacto@saludar.com.ar" class="btn-primary-white reveal reveal-delay-2" style="display:inline-block;font-size:1rem;padding:15px 38px;">
             <i class="fa-solid fa-paper-plane" style="margin-right:8px"></i>Escribinos
         </a>
     </div>
@@ -688,9 +667,30 @@
 
 {{-- FOOTER --}}
 <footer>
-    <p><strong>Salud<span style="color:var(--tertiary)">AR</span></strong> — Plataforma SaaS para obras sociales</p>
-    <p style="margin-top:6px">contacto@saludar.com.ar</p>
+    <div class="footer-inner">
+        <p><strong>Salud<span style="color:var(--tertiary)">AR</span></strong> — Plataforma SaaS para obras sociales</p>
+        <p>contacto@saludar.com.ar</p>
+    </div>
 </footer>
+
+<script>
+    (function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window) || !els.length) {
+            els.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (el) { io.observe(el); });
+    })();
+</script>
 
 </body>
 </html>
