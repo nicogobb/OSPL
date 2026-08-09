@@ -60,6 +60,7 @@
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
         }
+        .brand-mark svg { width: 32px; height: 32px; }
         .brand span { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: -.3px; }
         .pill {
             display: inline-flex; align-items: center; gap: 8px;
