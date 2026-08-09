@@ -8,7 +8,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap4.min.css">
@@ -18,12 +19,23 @@
 
     <style>
         :root {
+            /* Marca del tenant — sigue siendo configurable por obra social, sin cambios acá */
             --color-primary: {{ $tenant?->config('branding.color_primary', '#274156') }};
             --color-secondary: {{ $tenant?->config('branding.color_secondary', '#1c6e8c') }};
             --color-tertiary: #4fb0a5; /* verde-agua fijo de la marca SaludAR, no configurable por tenant */
+
+            /* Paleta neutra del rediseño (mismos tokens que la landing) — estos sí son fijos */
+            --bg-page: oklch(0.985 0.005 245);
+            --bg-card: oklch(1 0 0);
+            --bg-sidebar: oklch(0.985 0.005 245);
+            --bg-muted: oklch(0.955 0.01 245);
+            --text-main: oklch(0.145 0.045 265);
+            --text-muted: oklch(0.45 0.04 250);
+            --border-soft: oklch(0.9 0.012 250);
         }
-        * { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
-        body { background: #f1f5f9; }
+        * { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; }
+        h1, h2, h3, h4, h5, h6, .page-title, .font-heading { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+        body { background: var(--bg-page); color: var(--text-main); }
 
         /* Sidebar como overlay en mobile — pisa los estilos inline de #sidebar/#main-content.
            El !important en transition es necesario: el <aside> ya trae inline
@@ -83,17 +95,18 @@
 
 @auth
 {{-- ═══════════════════════════ SIDEBAR ═══════════════════════════ --}}
-<aside id="sidebar" style="position:fixed; top:0; left:0; bottom:0; width:256px; display:flex; flex-direction:column; z-index:50; transition:width .3s ease; background:var(--color-primary); overflow:hidden;">
+<aside id="sidebar" style="position:fixed; top:0; left:0; bottom:0; width:256px; display:flex; flex-direction:column; z-index:50; transition:width .3s ease; background:var(--bg-sidebar); border-right:1px solid var(--border-soft); overflow:hidden;">
 
     {{-- Brand --}}
-    <div class="d-flex align-items-center" style="gap:12px; padding:16px 20px; border-bottom:1px solid rgba(255,255,255,.1); flex-shrink:0;">
-        <svg viewBox="0 0 32 32" width="32" height="32" style="flex-shrink:0;" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="rgba(255,255,255,.15)"/>
-            <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--color-tertiary)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="16" cy="24.5" r="2.2" fill="#ffffff"/>
-        </svg>
-        <span class="nav-text" style="color:#fff; font-weight:700; font-size:.95rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden;">
+    <div class="d-flex align-items-center" style="gap:12px; padding:16px 20px; border-bottom:1px solid var(--border-soft); flex-shrink:0;">
+        <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:var(--color-primary); flex-shrink:0;">
+            <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+                <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--color-tertiary)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="16" cy="24.5" r="2.3" fill="#ffffff"/>
+            </svg>
+        </span>
+        <span class="nav-text" style="color:var(--text-main); font-weight:700; font-size:.98rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; font-family:'Space Grotesk',sans-serif;">
             {{ $tenant?->shortName() ?? 'Sistema' }}
         </span>
     </div>
@@ -104,9 +117,9 @@
     </nav>
 
     {{-- Footer del sidebar --}}
-    <div style="padding:12px; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0;">
-        <div class="nav-item" style="color:rgba(255,255,255,.35); cursor:default; font-size:.75rem;">
-            <i class="fa-solid fa-circle-dot" style="font-size:.5rem;"></i>
+    <div style="padding:12px; border-top:1px solid var(--border-soft); flex-shrink:0;">
+        <div class="nav-item" style="color:var(--text-muted); cursor:default; font-size:.75rem;">
+            <i class="fa-solid fa-circle-dot" style="font-size:.5rem; color:var(--color-tertiary);"></i>
             <span class="nav-text">{{ 'SaludAR' }}</span>
         </div>
     </div>
@@ -119,22 +132,22 @@
 
     @auth
     {{-- ─── TOPBAR ─── --}}
-    <header style="position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; padding:0 20px; height:56px; background:#fff; border-bottom:1px solid #e2e8f0; flex-shrink:0;">
+    <header style="position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; padding:0 20px; height:60px; background:color-mix(in oklab, var(--bg-card) 85%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border-soft); flex-shrink:0;">
 
         <button id="sidebarToggle" class="topbar-btn">
             <i class="fa-solid fa-bars"></i>
         </button>
 
         <div class="d-flex align-items-center" style="gap:12px;">
-            <div class="d-flex align-items-center" style="gap:8px; color:#334155;">
+            <div class="d-flex align-items-center" style="gap:8px; color:var(--text-main);">
                 <div class="d-flex align-items-center justify-content-center" style="width:32px; height:32px; border-radius:50%; background:var(--color-primary); color:#fff; font-size:.75rem; font-weight:700; flex-shrink:0;">
                     {{ strtoupper(substr(auth()->user()->APEYNOM, 0, 1)) }}
                 </div>
-                <span class="topbar-username" style="font-size:.875rem; font-weight:500; color:#1e293b;">
+                <span class="topbar-username" style="font-size:.875rem; font-weight:500; color:var(--text-main);">
                     {{ auth()->user()->APEYNOM }}
                 </span>
             </div>
-            <div style="width:1px; height:20px; background:#e2e8f0;"></div>
+            <div style="width:1px; height:20px; background:var(--border-soft);"></div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="topbar-logout-btn">

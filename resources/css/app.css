@@ -11,23 +11,23 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    border-radius: 8px;
-    color: #64748b;
+    border-radius: 10px;
+    color: var(--text-muted, #64748b);
     border: none;
     background: none;
     cursor: pointer;
     transition: background .15s;
 }
-.topbar-btn:hover { background: #f1f5f9; }
+.topbar-btn:hover { background: var(--bg-muted, #f1f5f9); }
 
 .topbar-logout-btn {
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: .875rem;
-    padding: 6px 12px;
-    border-radius: 8px;
-    color: #64748b;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: var(--text-muted, #64748b);
     border: none;
     background: none;
     font-weight: 500;
@@ -42,8 +42,8 @@
     align-items: center;
     gap: 10px;
     padding: 9px 12px;
-    border-radius: 8px;
-    color: rgba(255,255,255,.75);
+    border-radius: 10px;
+    color: var(--text-muted, #64748b);
     font-size: .875rem;
     font-weight: 500;
     text-decoration: none;
@@ -57,14 +57,16 @@
     flex: 1 1 auto;
 }
 .nav-item:hover {
-    background: rgba(255,255,255,.1);
-    color: #fff;
+    background: var(--bg-muted, #f1f5f9);
+    color: var(--text-main, #1e293b);
     text-decoration: none;
 }
 .nav-item.active {
-    background: var(--color-secondary);
-    color: #fff;
+    background: color-mix(in oklab, var(--color-secondary) 12%, white);
+    color: var(--color-primary);
+    font-weight: 600;
 }
+.nav-item.active i { color: var(--color-secondary); }
 .nav-item i {
     width: 18px;
     text-align: center;
@@ -72,88 +74,119 @@
     flex-shrink: 0;
 }
 .nav-section {
-    padding: 14px 12px 4px;
+    padding: 16px 12px 4px;
     font-size: .68rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: rgba(255,255,255,.35);
+    color: color-mix(in oklab, var(--text-muted, #64748b) 70%, transparent);
 }
 
 /* ─── Page title ──────────────────────────────────────────────────────────── */
 .page-title {
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-weight: 700;
-    color: var(--color-primary);
-    margin-bottom: 1.25rem;
-    padding-bottom: .6rem;
-    border-bottom: 2px solid var(--color-secondary);
+    color: var(--text-main, #14232e);
+    margin-bottom: 1.4rem;
+    padding-bottom: 0;
+    border-bottom: none;
+    letter-spacing: -.3px;
 }
+.page-title i { color: var(--color-secondary); margin-right: 4px; }
 
 /* ─── Stat cards ──────────────────────────────────────────────────────────── */
 .stat-card {
-    background: #fff !important;
-    border-radius: 14px !important;
-    border: 1px solid #e8eff5 !important;
-    box-shadow: 0 1px 6px rgba(0,0,0,.05) !important;
+    background: var(--bg-card, #fff) !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--border-soft, #e8eff5) !important;
+    box-shadow: 0 1px 3px rgba(20, 35, 46, .04) !important;
+    transition: transform .15s, box-shadow .15s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(20, 35, 46, .07) !important;
 }
 .stat-card .card-body {
-    padding: 20px 24px !important;
+    padding: 22px 24px !important;
 }
 .stat-card .stat-icon {
-    width: 52px;
-    height: 52px;
+    width: 46px;
+    height: 46px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     flex-shrink: 0;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: #fff;
+    background: color-mix(in oklab, var(--color-secondary) 12%, white);
+    color: var(--color-secondary);
 }
 .stat-number {
     font-size: 1.9rem;
-    font-weight: 800;
-    color: var(--color-primary);
+    font-weight: 700;
+    color: var(--text-main, #14232e);
     line-height: 1;
+    font-family: 'Space Grotesk', sans-serif;
 }
 .stat-label {
     font-size: .8rem;
-    color: #64748b;
-    margin-top: 3px;
+    color: var(--text-muted, #64748b);
+    margin-top: 4px;
 }
 
 /* ─── Buttons ─────────────────────────────────────────────────────────────── */
+.btn { border-radius: 999px !important; font-weight: 500 !important; }
+.btn-sm { border-radius: 8px !important; }
 .btn-primary {
     background-color: var(--color-secondary) !important;
     border-color: var(--color-secondary) !important;
     color: #fff !important;
-    border-radius: 8px !important;
 }
 .btn-primary:hover {
     background-color: var(--color-primary) !important;
     border-color: var(--color-primary) !important;
 }
+.btn-outline-secondary {
+    border-color: var(--border-soft, #e2e8f0) !important;
+    color: var(--text-main, #334155) !important;
+}
+.btn-outline-secondary:hover {
+    background-color: var(--bg-muted, #f1f5f9) !important;
+    color: var(--text-main, #334155) !important;
+    border-color: var(--border-soft, #e2e8f0) !important;
+}
 
 /* ─── Tables ──────────────────────────────────────────────────────────────── */
-.table thead th {
-    background-color: var(--color-primary) !important;
-    color: #fff !important;
-    border: none !important;
-    font-weight: 600;
-    font-size: .8rem;
-    text-transform: uppercase;
-    letter-spacing: .04em;
+/* El patrón "card-body p-0 > table" se usa en ~48 vistas para que la tabla quedara
+   pegada al borde de la tarjeta — tenía sentido con el header sólido de color del
+   diseño viejo, pero con el header claro/sutil de ahora se ve apretado contra el
+   borde. En vez de tocar cada vista, se le devuelve aire acá. */
+.card > .card-body.p-0 {
+    padding: 8px 20px 18px !important;
 }
-.table-striped tbody tr:nth-of-type(odd) { background-color: #f8fafc; }
+.card > .card-body.p-0 .dataTables_wrapper > .row:first-child {
+    padding-top: 8px;
+}
+.table thead th {
+    background-color: var(--bg-muted, #f8fafc) !important;
+    color: var(--text-muted, #64748b) !important;
+    border: none !important;
+    border-bottom: 2px solid var(--border-soft, #e8eff5) !important;
+    font-weight: 600;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding-top: .85rem !important;
+    padding-bottom: .85rem !important;
+}
+.table-striped tbody tr:nth-of-type(odd) { background-color: color-mix(in oklab, var(--bg-muted, #f8fafc) 55%, transparent); }
 .table td, .table th { vertical-align: middle !important; }
 
 /* DataTables */
 .dataTables_wrapper .dataTables_filter input {
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 6px 14px;
+    border: 1px solid var(--border-soft, #e2e8f0);
+    border-radius: 999px;
+    padding: 6px 16px;
     font-size: .875rem;
     outline: none;
     transition: border-color .2s;
@@ -162,14 +195,14 @@
     border-color: var(--color-secondary);
 }
 .dataTables_wrapper .dataTables_length select {
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-soft, #e2e8f0);
     border-radius: 8px;
     padding: 4px 8px;
     font-size: .875rem;
 }
-.dataTables_wrapper .dataTables_info { font-size: .8rem; color: #64748b; }
+.dataTables_wrapper .dataTables_info { font-size: .8rem; color: var(--text-muted, #64748b); }
 .dataTables_paginate .paginate_button {
-    border-radius: 6px !important;
+    border-radius: 999px !important;
     font-size: .82rem !important;
 }
 .dataTables_paginate .paginate_button.current,
@@ -181,9 +214,10 @@
 
 /* Paginación de Laravel (->links()), fuera de DataTables — ej. liquidaciones, recupero */
 .pagination .page-link {
-    border-radius: 6px !important;
+    border-radius: 999px !important;
     margin: 0 2px;
     color: var(--color-secondary);
+    border-color: var(--border-soft, #e2e8f0);
 }
 .pagination .page-item.active .page-link {
     background: var(--color-secondary) !important;
@@ -195,52 +229,59 @@
 .badge {
     font-size: .72rem !important;
     font-weight: 600 !important;
-    padding: 4px 10px !important;
-    border-radius: 20px !important;
+    padding: 4px 11px !important;
+    border-radius: 999px !important;
     letter-spacing: .03em;
+    border: 1px solid transparent;
 }
-.badge-pendiente  { background: #fef3c7; color: #92400e; }
-.badge-autorizada { background: #d1fae5; color: #065f46; }
-.badge-rechazada  { background: #fee2e2; color: #991b1b; }
-.badge-invalidada { background: #f1f5f9; color: #475569; }
-.badge-activo     { background: #d1fae5; color: #065f46; }
-.badge-baja       { background: #fee2e2; color: #991b1b; }
+.badge-pendiente  { background: color-mix(in oklab, var(--color-primary) 10%, white); color: var(--color-primary); border-color: color-mix(in oklab, var(--color-primary) 20%, white); }
+.badge-autorizada { background: color-mix(in oklab, var(--color-tertiary) 16%, white); color: color-mix(in oklab, var(--color-tertiary) 65%, black); border-color: color-mix(in oklab, var(--color-tertiary) 30%, white); }
+.badge-rechazada  { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.badge-invalidada { background: var(--bg-muted, #f1f5f9); color: var(--text-muted, #475569); border-color: var(--border-soft, #e2e8f0); }
+.badge-activo     { background: color-mix(in oklab, var(--color-tertiary) 16%, white); color: color-mix(in oklab, var(--color-tertiary) 65%, black); border-color: color-mix(in oklab, var(--color-tertiary) 30%, white); }
+.badge-baja       { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
 
 /* ─── Alerts (flash) ──────────────────────────────────────────────────────── */
 .alert {
-    border-radius: 10px !important;
+    border-radius: 14px !important;
     border: none !important;
     font-size: .9rem;
     padding: 14px 18px !important;
 }
-.alert-success { background: #d1fae5; color: #065f46; }
+.alert-success { background: color-mix(in oklab, var(--color-tertiary) 16%, white); color: color-mix(in oklab, var(--color-tertiary) 55%, black); }
 .alert-danger  { background: #fee2e2; color: #991b1b; }
 .alert-warning { background: #fef3c7; color: #92400e; }
 
 /* ─── Cards (Bootstrap compat) ────────────────────────────────────────────── */
 .card {
-    border: 1px solid #e8eff5 !important;
-    border-radius: 14px !important;
-    box-shadow: 0 1px 6px rgba(0,0,0,.05) !important;
+    border: 1px solid var(--border-soft, #e8eff5) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 1px 3px rgba(20, 35, 46, .04) !important;
 }
 .card-header {
-    border-bottom: 1px solid #e8eff5 !important;
-    background: #f8fafc !important;
-    border-radius: 14px 14px 0 0 !important;
+    border-bottom: 1px solid var(--border-soft, #e8eff5) !important;
+    background: var(--bg-muted, #f8fafc) !important;
+    border-radius: 18px 18px 0 0 !important;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--text-main, #14232e);
     font-size: .9rem;
+}
+.list-group-item {
+    border-color: var(--border-soft, #e8eff5) !important;
+}
+.list-group-item-action:hover {
+    background: var(--bg-muted, #f8fafc) !important;
 }
 
 /* ─── Forms ───────────────────────────────────────────────────────────────── */
 .form-control {
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 8px !important;
+    border: 1px solid var(--border-soft, #e2e8f0) !important;
+    border-radius: 10px !important;
     font-size: .9rem !important;
     padding: 9px 14px !important;
     transition: border-color .2s, box-shadow .2s !important;
 }
 .form-control:focus {
     border-color: var(--color-secondary) !important;
-    box-shadow: 0 0 0 3px rgba(28,110,140,.12) !important;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-secondary) 15%, transparent) !important;
 }
