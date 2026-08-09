@@ -54,7 +54,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::put('/afiliados/{id}', [Admin\AfiliadoController::class, 'update'])->name('afiliados.update');
     Route::post('/afiliados/{id}/baja', [Admin\AfiliadoController::class, 'darDeBaja'])->name('afiliados.baja');
     Route::post('/afiliados/{id}/reactivar', [Admin\AfiliadoController::class, 'reactivar'])->name('afiliados.reactivar');
-    Route::delete('/afiliados/{id}', [Admin\AfiliadoController::class, 'destroy'])->name('afiliados.destroy');
     Route::get('/afiliados/{id}/hc', [Admin\AfiliadoController::class, 'hc'])->name('afiliados.hc');
     Route::post('/afiliados/{id}/hc', [Admin\AfiliadoController::class, 'hcStore'])->name('afiliados.hc.store');
     Route::get('/autorizaciones', [Admin\AutorizacionController::class, 'index'])->name('autorizaciones');

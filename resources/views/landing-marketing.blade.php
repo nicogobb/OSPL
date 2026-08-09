@@ -89,7 +89,7 @@
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
         }
-        .nav-logo-icon i { color: var(--primary-foreground); font-size: .95rem; }
+        .nav-logo-icon svg { width: 30px; height: 30px; }
         .nav-logo span { font-size: 1.3rem; font-weight: 700; color: var(--foreground); letter-spacing: -.4px; }
         .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
         .nav-links a { color: var(--muted-foreground); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; position: relative; }
@@ -304,7 +304,13 @@
 <nav>
     <div class="nav-inner">
         <a href="#" class="nav-logo">
-            <span class="nav-logo-icon"><i class="fa-solid fa-diagram-project"></i></span>
+            <span class="nav-logo-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="var(--primary-foreground)" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="16" cy="24.5" r="2.3" fill="var(--primary-foreground)"/>
+                </svg>
+            </span>
             <span>Salud<span style="color:var(--accent)">AR</span></span>
         </a>
         <ul class="nav-links" style="display:flex; list-style:none;">
@@ -340,7 +346,7 @@
                     </a>
                     <a href="#modulos" class="btn-pill-outline btn-lg">Ver módulos</a>
                 </div>
-                <p class="hero-trust">Usado hoy por OSPL (Obra Social del Personal Ladrillero).</p>
+                <p class="hero-trust">Diseñado junto a obras sociales argentinas para operar como sistema principal.</p>
             </div>
             <div class="hero-visual">
                 <div class="hero-visual-frame">
@@ -592,7 +598,13 @@
         <div class="footer-top">
             <div>
                 <div class="footer-brand">
-                    <span class="nav-logo-icon"><i class="fa-solid fa-diagram-project"></i></span>
+                    <span class="nav-logo-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="var(--primary-foreground)" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="16" cy="24.5" r="2.3" fill="var(--primary-foreground)"/>
+                </svg>
+            </span>
                     <span>Salud<span style="color:var(--accent)">AR</span></span>
                 </div>
                 <p class="footer-tagline">Plataforma SaaS de gestión para obras sociales argentinas.</p>

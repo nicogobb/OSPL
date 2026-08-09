@@ -54,12 +54,6 @@ class AfiliadoController extends Controller
         return back()->with('success', "Afiliado {$afiliado->APELLIDO_NOMBRE} reactivado.");
     }
 
-    public function destroy($id)
-    {
-        Afiliado::findOrFail($id)->delete();
-        return redirect()->route('admin.afiliados')->with('success', 'Afiliado eliminado del sistema.');
-    }
-
     public function hc($id)
     {
         $afiliado = Afiliado::findOrFail($id);
