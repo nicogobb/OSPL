@@ -3,112 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaludAR — Próximamente</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>SaludAR — Próximamente</title>
+    <meta name="description" content="SaludAR, la plataforma de gestión para obras sociales argentinas, está en camino.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+        :root {
+            --background: oklch(0.985 0.005 245);
+            --foreground: oklch(0.145 0.045 265);
+            --card: oklch(1 0 0);
+            --primary: oklch(0.35 0.13 245);
+            --primary-foreground: oklch(0.99 0.005 245);
+            --muted-foreground: oklch(0.45 0.04 250);
+            --accent: oklch(0.55 0.12 195);
+            --border: oklch(0.88 0.015 250);
+            --surface: oklch(0.98 0.005 245);
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #f8fafc;
-            color: #1e293b;
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            color: var(--foreground);
             padding: 24px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
+        img, svg { display: block; }
 
-        .container {
-            text-align: center;
-            max-width: 480px;
+        .blob-1, .blob-2 { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0; }
+        .blob-1 { width: 480px; height: 480px; top: -180px; right: -160px; background: color-mix(in oklab, var(--primary) 10%, transparent); }
+        .blob-2 { width: 420px; height: 420px; bottom: -200px; left: -140px; background: color-mix(in oklab, var(--accent) 10%, transparent); }
+
+        .container { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 520px; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1px solid var(--border); background: var(--card);
+            border-radius: 999px; padding: 7px 14px;
+            font-size: .78rem; font-weight: 500; color: var(--muted-foreground);
+            box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 5%, transparent);
+            margin-bottom: 28px;
         }
+        .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 64px;
-            height: 64px;
+        .logo-mark {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 60px; height: 60px;
             border-radius: 16px;
-            background: #274156;
-            margin-bottom: 32px;
+            background: var(--primary);
+            margin-bottom: 24px;
         }
 
-        .brand {
-            font-size: 1.75rem;
+        .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: -.4px; margin-bottom: 4px; }
+        .brand .accent { color: var(--accent); }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.9rem, 4.4vw, 2.6rem);
             font-weight: 700;
-            color: #274156;
-            margin-bottom: 8px;
-            letter-spacing: -.02em;
+            line-height: 1.15;
+            letter-spacing: -.8px;
+            margin: 20px 0 18px;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        .tagline {
+        .lede {
             font-size: 1.05rem;
-            color: #64748b;
-            font-weight: 400;
-            line-height: 1.6;
-            margin-bottom: 48px;
-        }
-
-        .divider {
-            width: 48px;
-            height: 3px;
-            background: #1c6e8c;
-            border-radius: 2px;
-            margin: 0 auto 48px;
-        }
-
-        .message {
-            font-size: .95rem;
-            color: #475569;
             line-height: 1.7;
-            margin-bottom: 40px;
+            color: var(--muted-foreground);
+            margin-bottom: 36px;
         }
 
         .contact {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: .875rem;
-            color: #1c6e8c;
+            display: inline-flex; align-items: center; gap: 8px;
+            border-radius: 999px;
+            font-size: .9rem; font-weight: 500;
+            padding: 12px 24px;
             text-decoration: none;
-            font-weight: 500;
-            padding: 10px 20px;
-            border: 1.5px solid #1c6e8c;
-            border-radius: 8px;
-            transition: background .15s, color .15s;
+            background: var(--primary);
+            color: var(--primary-foreground);
+            transition: background .2s;
         }
-        .contact:hover { background: #1c6e8c; color: #fff; }
+        .contact:hover { background: color-mix(in oklab, var(--primary) 90%, black); }
 
-        .footer {
-            margin-top: 64px;
-            font-size: .78rem;
-            color: #94a3b8;
-        }
+        .footer { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: .78rem; color: var(--muted-foreground); z-index: 1; }
     </style>
 </head>
 <body>
 
+<div class="blob-1"></div>
+<div class="blob-2"></div>
+
 <div class="container">
-    <div class="logo">
-        <svg viewBox="0 0 32 32" width="64" height="64" aria-hidden="true">
-            <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="#4fb0a5" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="16" cy="24.5" r="2.2" fill="#ffffff"/>
-        </svg>
+    <div class="badge">
+        <span class="dot"></span>
+        Plataforma SaaS para obras sociales argentinas
     </div>
 
-    <h1 class="brand">Salud<span style="color:#4fb0a5">AR</span></h1>
-    <p class="tagline">Gestión moderna para obras sociales</p>
+    <div class="logo-mark">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+            <path d="M6 20 A10 10 0 0 1 26 20" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M10 20 A6 6 0 0 1 22 20" fill="none" stroke="var(--primary-foreground)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="16" cy="24.5" r="2.3" fill="var(--primary-foreground)"/>
+        </svg>
+    </div>
+    <p class="brand">Salud<span class="accent">AR</span></p>
 
-    <div class="divider"></div>
+    <h1>Estamos construyendo <span class="text-gradient">algo nuevo</span></h1>
 
-    <p class="message">
-        Estamos trabajando para lanzar nuestra plataforma.<br>
-        Muy pronto vas a poder gestionar tu obra social<br>de forma simple, segura y desde cualquier lugar.
+    <p class="lede">
+        Gestión de autorizaciones, auditoría, salud mental, liquidaciones y afiliados,
+        toda en un solo lugar. Muy pronto disponible.
     </p>
 
     <a href="mailto:contacto@saludar.com.ar" class="contact">
