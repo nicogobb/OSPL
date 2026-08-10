@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LandingVisit;
+use App\Models\Prospecto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(Request $request)
     {
         if (!app('tenancy')->initialized()) {
+            $this->registrarVisita($request);
             return view('landing');
         }
         if (Auth::check()) {
@@ -66,5 +69,27 @@ class AuthController extends Controller
         $user->save();
 
         return redirect()->route($user->role . '.home')->with('success', 'Contraseña actualizada correctamente.');
+    }
+
+    // El link que mandamos en los mails de prospección apunta a "/?p={id}" — si ese id existe
+    // lo asociamos a la visita, así se puede ver en /superadmin/visitas si un envío generó tráfico real.
+    private function registrarVisita(Request $request): void
+    {
+        try {
+            $prospectoId = null;
+            if ($request->filled('p')) {
+                $prospectoId = Prospecto::on('landlord')->where('id', $request->query('p'))->value('id');
+            }
+
+            LandingVisit::create([
+                'prospecto_id' => $prospectoId,
+                'path'         => '/',
+                'ip'           => $request->ip(),
+                'referer'      => substr((string) $request->header('referer'), 0, 255),
+                'user_agent'   => substr((string) $request->userAgent(), 0, 255),
+            ]);
+        } catch (\Throwable $e) {
+            // Nunca romper la landing pública por un problema de tracking.
+        }
     }
 }

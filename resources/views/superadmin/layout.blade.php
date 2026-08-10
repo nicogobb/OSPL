@@ -65,6 +65,9 @@
         <a href="{{ route('superadmin.prospectos') }}" class="{{ request()->routeIs('superadmin.prospectos*') ? 'active' : '' }}">
             <i class='fa-solid fa-magnifying-glass-dollar'></i> Prospectos
         </a>
+        <a href="{{ route('superadmin.visitas') }}" class="{{ request()->routeIs('superadmin.visitas*') ? 'active' : '' }}">
+            <i class='fa-solid fa-chart-line'></i> Visitas
+        </a>
     </nav>
     <div class="za-footer">
         <form method="POST" action="{{ route('superadmin.logout') }}">@csrf

@@ -230,5 +230,7 @@ Route::prefix('superadmin')->name('superadmin.')->group(function () {
         Route::get('/prospectos', [SuperAdmin\ProspectoController::class, 'index'])->name('prospectos');
         Route::patch('/prospectos/{prospecto}', [SuperAdmin\ProspectoController::class, 'update'])->name('prospectos.update');
         Route::post('/prospectos/{prospecto}/contactar', [SuperAdmin\ProspectoController::class, 'contactar'])->name('prospectos.contactar');
+
+        Route::get('/visitas', [SuperAdmin\VisitaController::class, 'index'])->name('visitas');
     });
 });

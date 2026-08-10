@@ -105,7 +105,7 @@
 
 Somos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones, sin instalar nada ni depender de un equipo de IT propio.
 
-Podés conocernos acá: https://saludar.com.ar (hay una demo con datos de prueba para explorar).
+Podés conocernos acá: https://saludar.com.ar/?p={{ $p->id }} (hay una demo con datos de prueba para explorar).
 
 Si te interesa verlo con más detalle, podemos organizar una llamada.
 
