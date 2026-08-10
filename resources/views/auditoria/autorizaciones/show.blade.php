@@ -1,0 +1,151 @@
+@extends('layouts.app')
+@section('title')
+Autorización #{{ $autorizacion->ID_DOCUMENTO }}
+@endsection
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0">
+        <i class='fa-solid fa-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
+        <span class="badge badge-{{ in_array($autorizacion->ESTADO, ['FINALIZADO','AUTORIZADO']) ? 'success' : ($autorizacion->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary') }} ml-2" style="font-size:.5em;vertical-align:middle">
+            {{ strtoupper($autorizacion->ESTADO) }}
+        </span>
+    </h2>
+    <div>
+        <a href="{{ route('pdf.autorizacion', $autorizacion->ID_DOCUMENTO) }}" class="btn btn-secondary mr-2" target="_blank">
+            <i class='fa-solid fa-print'></i> PDF
+        </a>
+        @if($autorizacion->ESTADO === 'PENDIENTE')
+        <form method="POST" action="{{ route('auditoria.autorizaciones.aprobar', $autorizacion->ID_DOCUMENTO) }}" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-success mr-2">
+                <i class='fa-solid fa-check'></i> Aprobar
+            </button>
+        </form>
+        <button class="btn btn-danger mr-2" onclick="confirmarRechazo('{{ route('auditoria.autorizaciones.invalidar', $autorizacion->ID_DOCUMENTO) }}')">
+            <i class='fa-solid fa-circle-xmark'></i> Rechazar
+        </button>
+        @endif
+        <a href="{{ route('auditoria.autorizaciones') }}" class="btn btn-secondary">
+            <i class='fa-solid fa-arrow-left'></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class='fa-solid fa-user'></i> Afiliado</div>
+            <div class="card-body">
+                @if($afiliado)
+                @foreach([
+                    'Nombre' => $afiliado->APELLIDO_NOMBRE,
+                    'DNI' => $afiliado->NRO_DOC,
+                    'CUIL' => $afiliado->CUIL,
+                    'Prestación' => $afiliado->PRESTACION,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+                @else
+                <p class="text-muted">DNI: {{ $autorizacion->NRO_DOC }}</p>
+                @endif
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class='fa-solid fa-file-lines'></i> Autorización</div>
+            <div class="card-body">
+                @foreach([
+                    'Título' => $autorizacion->TITULO,
+                    'Tipo gestión' => $autorizacion->TIPO_GESTION,
+                    'Prestador' => $autorizacion->PRESTADOR,
+                    'Profesional' => $autorizacion->PROFESIONAL,
+                    'Diagnóstico' => $autorizacion->DIAGNOSTICO,
+                    'Fecha orden' => $autorizacion->FECHA_ORDEN,
+                    'Fecha vencimiento' => $autorizacion->FECHA_VENCIMIENTO,
+                    'Fecha carga' => $autorizacion->FECHA_CARGA,
+                    'Cargada por' => $autorizacion->USERNAME,
+                ] as $label => $value)
+                <div class="row mb-1">
+                    <div class="col-5 text-muted small">{{ $label }}</div>
+                    <div class="col-7">{{ $value ?: '—' }}</div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</div>
+
+@if($autorizacion->DESCRIPCION || $autorizacion->ESPECIFICACION || $autorizacion->OBSERVACIONES)
+<div class="card shadow-sm mb-3">
+    <div class="card-header"><i class='fa-solid fa-comment'></i> Detalle</div>
+    <div class="card-body row">
+        @if($autorizacion->DESCRIPCION)
+        <div class="col-md-4">
+            <p class="text-muted small mb-1">Descripción</p>
+            <p>{{ $autorizacion->DESCRIPCION }}</p>
+        </div>
+        @endif
+        @if($autorizacion->ESPECIFICACION)
+        <div class="col-md-4">
+            <p class="text-muted small mb-1">Especificación</p>
+            <p>{{ $autorizacion->ESPECIFICACION }}</p>
+        </div>
+        @endif
+        @if($autorizacion->OBSERVACIONES)
+        <div class="col-md-4">
+            <p class="text-muted small mb-1">Observaciones</p>
+            <p>{{ $autorizacion->OBSERVACIONES }}</p>
+        </div>
+        @endif
+    </div>
+</div>
+@endif
+
+@if($autorizacion->MOTIVO_RECHAZO && in_array($autorizacion->ESTADO, ['INVALIDADA','RECHAZADO']))
+<div class="alert alert-danger">
+    <strong><i class='fa-solid fa-circle-xmark'></i> Rechazo:</strong> {{ $autorizacion->MOTIVO_RECHAZO }}
+    <span class="text-muted ml-2">por {{ $autorizacion->USER_RECHAZO }}</span>
+</div>
+@endif
+
+<div class="card shadow-sm mb-3">
+    <div class="card-header"><i class='fa-solid fa-paperclip'></i> Archivos adjuntos</div>
+    <div class="card-body p-0">
+        @if(count($archivos) > 0)
+        <table class="table table-sm mb-0">
+            <thead><tr><th>Archivo</th><th>Tamaño</th><th></th></tr></thead>
+            <tbody>
+            @foreach($archivos as $arch)
+            <tr>
+                <td>
+                    @if(in_array($arch['ext'], ['jpg','jpeg','png']))
+                        <i class='fa-solid fa-image text-info'></i>
+                    @elseif($arch['ext'] === 'pdf')
+                        <i class='fa-solid fa-file-pdf text-danger'></i>
+                    @else
+                        <i class='fa-solid fa-file text-muted'></i>
+                    @endif
+                    {{ $arch['nombre'] }}
+                </td>
+                <td class="text-muted">{{ round($arch['size'] / 1024, 1) }} KB</td>
+                <td>
+                    <a href="{{ $arch['url'] }}" class="btn btn-xs btn-outline-secondary" target="_blank">
+                        <i class='fa-solid fa-download'></i>
+                    </a>
+                </td>
+            </tr>
+            @endforeach
+            </tbody>
+        </table>
+        @else
+        <p class="text-muted text-center py-3 mb-0">Sin archivos adjuntos.</p>
+        @endif
+    </div>
+</div>
+
+@include('partials.motivo-rechazo-modal')
+@endsection

@@ -496,7 +496,7 @@
             <div class="soft-card reveal">
                 <div class="icon-tile"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                 <h3>Auditoría</h3>
-                <p>Autorizaciones urgentes con historial, adjuntos y PDF oficial.</p>
+                <p>Revisión médica de autorizaciones comunes y urgentes, con aprobación o rechazo con motivo.</p>
             </div>
             <div class="soft-card reveal reveal-delay-1">
                 <div class="icon-tile"><i class="fa-solid fa-brain"></i></div>
@@ -506,7 +506,7 @@
             <div class="soft-card reveal reveal-delay-1">
                 <div class="icon-tile"><i class="fa-solid fa-truck-medical"></i></div>
                 <h3>Traslados</h3>
-                <p>Origen, destino, tipo de ambulancia y estado en tiempo real.</p>
+                <p>Origen, destino, tipo de ambulancia y seguimiento del estado de cada traslado.</p>
             </div>
             <div class="soft-card reveal reveal-delay-2">
                 <div class="icon-tile"><i class="fa-solid fa-file-invoice"></i></div>
@@ -516,7 +516,7 @@
             <div class="soft-card reveal reveal-delay-2">
                 <div class="icon-tile"><i class="fa-solid fa-rotate-left"></i></div>
                 <h3>Recupero</h3>
-                <p>Internaciones y recupero de gastos, historial por afiliado.</p>
+                <p>Listado centralizado de internaciones por afiliado, con filtros y búsqueda, como base de trabajo para el recupero frente a terceros.</p>
             </div>
             <div class="soft-card reveal reveal-delay-3">
                 <div class="icon-tile"><i class="fa-solid fa-users"></i></div>

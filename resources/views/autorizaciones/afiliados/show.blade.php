@@ -73,7 +73,7 @@
                             <td>{{ $a->PRESTADOR }}</td>
                             <td>{{ $a->FECHA_CARGA }}</td>
                             <td>
-                                <span class="badge badge-{{ $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }}">
+                                <span class="badge badge-{{ in_array($a->ESTADO, ['FINALIZADO','AUTORIZADO']) ? 'success' : ($a->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary') }}">
                                     {{ strtoupper($a->ESTADO) }}
                                 </span>
                             </td>

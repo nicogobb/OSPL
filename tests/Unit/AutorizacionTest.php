@@ -12,7 +12,7 @@ class AutorizacionTest extends TestCase
     {
         $query = Autorizacion::pendientes();
         $this->assertInstanceOf(Builder::class, $query);
-        $this->assertStringContainsString('pendiente', $query->toRawSql());
+        $this->assertStringContainsString('PENDIENTE', $query->toRawSql());
     }
 
     public function test_scope_autorizadas_filtra_por_estado(): void

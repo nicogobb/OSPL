@@ -13,7 +13,7 @@ class HomeController extends Controller
     {
         $stats = [
             'afiliados' => Afiliado::count(),
-            'autorizaciones_pendientes' => Autorizacion::where('ESTADO', 'pendiente')->count(),
+            'autorizaciones_pendientes' => Autorizacion::pendientes()->count(),
             'usuarios' => User::count(),
         ];
         return view('admin.home', compact('stats'));

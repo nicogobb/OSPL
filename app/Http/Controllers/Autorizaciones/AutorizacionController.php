@@ -54,8 +54,10 @@ class AutorizacionController extends Controller
 
         $user = Auth::user();
 
-        // Igual que el sistema legacy: la orden queda autoaprobada al cargarla
-        // (el usuario del rol "autorizaciones" es quien la autoriza en el momento).
+        // Ya NO se autoaprueba al cargarla (comportamiento legacy, discontinuado): queda
+        // PENDIENTE hasta que Auditoría la revise y decida (ver Auditoria\AutorizacionController).
+        // AUDITOR/FECHA_AUTORIZADO se completan recién en ese momento, no acá — quien carga la
+        // orden no es quien la autoriza.
         $aut = Autorizacion::create([
             'TITULO'              => $request->TITULO,
             'DESCRIPCION'         => $request->DESCRIPCION ?? '',
@@ -64,10 +66,10 @@ class AutorizacionController extends Controller
             'FECHA_ORDEN'         => $request->FECHA_ORDEN,
             'FECHA_VENCIMIENTO'   => $request->FECHA_VENCIMIENTO,
             'TIPO_GESTION'        => $request->TIPO_GESTION,
-            'FECHA_AUTORIZADO'    => now()->format('Y-m-d'),
-            'AUDITOR'             => $user->APEYNOM,
+            'FECHA_AUTORIZADO'    => '',
+            'AUDITOR'             => '',
             'INICIALES'           => $user->INICIALES,
-            'ESTADO'              => 'FINALIZADO',
+            'ESTADO'              => 'PENDIENTE',
             'USER_ID'             => (string) $user->id,
             'USERNAME'            => $user->username,
             'ORIGEN'              => $request->ORIGEN ?? '',

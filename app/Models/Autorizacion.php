@@ -26,13 +26,13 @@ class Autorizacion extends Model
 
     public function scopePendientes($query)
     {
-        return $query->where('ESTADO', 'pendiente');
+        return $query->where('ESTADO', 'PENDIENTE');
     }
 
     public function scopeAutorizadas($query)
     {
-        // FINALIZADO es el estado real de "autorizada" en esta app (ver CLAUDE.md — el legacy
-        // autoaprueba al cargar). AUTORIZADO es un alias minoritario que también aparece en la BD.
+        // FINALIZADO es el estado real de "autorizada" en esta app. AUTORIZADO es un alias
+        // minoritario que también aparece en la BD (datos legacy de antes del paso de auditoría).
         return $query->whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO']);
     }
 }

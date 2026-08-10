@@ -105,6 +105,13 @@ Route::middleware(['auth', 'role:auditoria', 'module:auditoria'])->prefix('audit
     Route::get('/urgentes/{id}/editar', [Auditoria\AutUrgenteController::class, 'edit'])->name('urgentes.edit');
     Route::put('/urgentes/{id}', [Auditoria\AutUrgenteController::class, 'update'])->name('urgentes.update');
     Route::post('/urgentes/{id}/invalidar', [Auditoria\AutUrgenteController::class, 'invalidar'])->name('urgentes.invalidar');
+
+    // Autorizaciones comunes (no urgentes) pendientes de revisión — separado de "urgentes" arriba.
+    Route::get('/autorizaciones', [Auditoria\AutorizacionController::class, 'index'])->name('autorizaciones');
+    Route::get('/autorizaciones/{id}', [Auditoria\AutorizacionController::class, 'show'])->name('autorizaciones.show');
+    Route::post('/autorizaciones/{id}/aprobar', [Auditoria\AutorizacionController::class, 'aprobar'])->name('autorizaciones.aprobar');
+    Route::post('/autorizaciones/{id}/invalidar', [Auditoria\AutorizacionController::class, 'invalidar'])->name('autorizaciones.invalidar');
+
     Route::get('/afiliados', [Auditoria\AfiliadoController::class, 'index'])->name('afiliados');
     Route::get('/afiliados/{nro_doc}', [Auditoria\AfiliadoController::class, 'show'])->name('afiliados.show');
     Route::get('/afiliados/{nro_doc}/editar', [Auditoria\AfiliadoController::class, 'edit'])->name('afiliados.edit');

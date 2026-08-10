@@ -46,7 +46,7 @@ class AutorizacionController extends Controller
                 'PRESTADOR'    => e($a->PRESTADOR),
                 'FECHA_CARGA'  => e($a->FECHA_CARGA),
                 'ESTADO'       => e(strtoupper($a->ESTADO)),
-                'estado_badge' => $a->ESTADO === 'FINALIZADO' ? 'success' : ($a->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary'),
+                'estado_badge' => in_array($a->ESTADO, ['FINALIZADO', 'AUTORIZADO']) ? 'success' : ($a->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary'),
                 'show_url'     => route('admin.autorizaciones.show', $a->ID_DOCUMENTO),
             ],
             defaultOrderField: 'ID_DOCUMENTO',

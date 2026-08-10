@@ -36,6 +36,7 @@
                             'FINALIZADO','AUTORIZADO' => 'badge-success',
                             'RECHAZADO'               => 'badge-danger',
                             'INVALIDADA'              => 'badge-secondary',
+                            'PENDIENTE'               => 'badge-warning text-dark',
                             default                   => 'badge-secondary',
                         }; @endphp
                         <span class="badge {{ $badge }}" title="{{ $a->MOTIVO_RECHAZO }}">

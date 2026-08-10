@@ -6,7 +6,7 @@ Autorización #{{ $autorizacion->ID_DOCUMENTO }}
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="page-title mb-0">
         <i class='fa-solid fa-file'></i> Autorización #{{ $autorizacion->ID_DOCUMENTO }}
-        <span class="badge badge-{{ $autorizacion->ESTADO === 'FINALIZADO' ? 'success' : ($autorizacion->ESTADO === 'pendiente' ? 'warning text-dark' : 'secondary') }} ml-2" style="font-size:.5em;vertical-align:middle">
+        <span class="badge badge-{{ in_array($autorizacion->ESTADO, ['FINALIZADO','AUTORIZADO']) ? 'success' : ($autorizacion->ESTADO === 'PENDIENTE' ? 'warning text-dark' : 'secondary') }} ml-2" style="font-size:.5em;vertical-align:middle">
             {{ strtoupper($autorizacion->ESTADO) }}
         </span>
     </h2>

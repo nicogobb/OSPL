@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $pendientes = Autorizacion::where('ESTADO', 'pendiente')->latest('ID_DOCUMENTO')->take(10)->get();
+        $pendientes = Autorizacion::pendientes()->latest('ID_DOCUMENTO')->take(10)->get();
         return view('autorizaciones.home', compact('pendientes'));
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Mail;
 
-use App\Models\Autorizacion;
 use Illuminate\Bus\Queueable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -13,7 +13,9 @@ class AutorizacionRechazada extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Autorizacion $autorizacion) {}
+    // Model en vez de Autorizacion: AutUrgente comparte exactamente los mismos campos
+    // (ID_DOCUMENTO, NRO_DOC, TITULO, USER_RECHAZO, MOTIVO_RECHAZO) y reutiliza este mismo mail.
+    public function __construct(public Model $autorizacion) {}
 
     public function envelope(): Envelope
     {

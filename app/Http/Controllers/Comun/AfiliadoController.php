@@ -41,7 +41,7 @@ class AfiliadoController extends Controller
     {
         $afiliado = Afiliado::where('NRO_DOC', $nro_doc)->firstOrFail();
         $autorizaciones = Autorizacion::where('NRO_DOC', $nro_doc)
-            ->whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO', 'RECHAZADO', 'INVALIDADA'])
+            ->whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO', 'RECHAZADO', 'INVALIDADA', 'PENDIENTE'])
             ->orderByDesc('ID_DOCUMENTO')
             ->get();
 

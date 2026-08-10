@@ -3,13 +3,17 @@
 namespace App\Http\Controllers\Auditoria;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AutorizacionRechazada;
 use App\Models\AutUrgente;
 use App\Models\Afiliado;
 use App\Models\Prestacion;
 use App\Services\ArchivoService;
+use App\Services\MailRouterService;
 use App\Services\RecordService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class AutUrgenteController extends Controller
 {
@@ -101,6 +105,18 @@ class AutUrgenteController extends Controller
             'USER_RECHAZO' => auth()->user()->username,
         ]);
         $this->records->log('URGENTES', $urgente->ID_DOCUMENTO, $urgente->NRO_DOC, $urgente->ESTADO);
+
+        // Mismo mail de rechazo que el resto de los módulos (AutorizacionInvalidationService) —
+        // acá se dispara a mano porque el servicio está tipado contra el flujo de Autorizacion
+        // y esta es la única invalidación de AutUrgente, no vale la pena generalizarlo por un
+        // solo llamador más.
+        try {
+            Mail::to(MailRouterService::resolverDestinatario($urgente->DESTINO))
+                ->send(new AutorizacionRechazada($urgente));
+        } catch (\Exception $e) {
+            Log::error('Email rechazo urgente #' . $urgente->ID_DOCUMENTO . ': ' . $e->getMessage());
+        }
+
         return back()->with('success', 'Autorización invalidada.');
     }
 
