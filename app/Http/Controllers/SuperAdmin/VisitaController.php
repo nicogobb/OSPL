@@ -12,9 +12,8 @@ class VisitaController extends Controller
         $visitas = LandingVisit::with('prospecto')->latest()->paginate(50);
 
         $conteos = [
-            'total'          => LandingVisit::count(),
-            'con_prospecto'  => LandingVisit::whereNotNull('prospecto_id')->count(),
-            'hoy'            => LandingVisit::whereDate('created_at', today())->count(),
+            'total' => LandingVisit::count(),
+            'hoy'   => LandingVisit::whereDate('created_at', today())->count(),
         ];
 
         return view('superadmin.visitas.index', compact('visitas', 'conteos'));

@@ -72,13 +72,18 @@ class AuthController extends Controller
     }
 
     // El link que mandamos en los mails de prospección apunta a "/?p={id}" — si ese id existe
-    // lo asociamos a la visita, así se puede ver en /superadmin/visitas si un envío generó tráfico real.
+    // Solo registra la visita cuando viene del link de un mail a prospecto (?p={id}) — no se
+    // trackea el tráfico general de la landing, únicamente si un envío generó una visita real.
     private function registrarVisita(Request $request): void
     {
+        if (!$request->filled('p')) {
+            return;
+        }
+
         try {
-            $prospectoId = null;
-            if ($request->filled('p')) {
-                $prospectoId = Prospecto::on('landlord')->where('id', $request->query('p'))->value('id');
+            $prospectoId = Prospecto::on('landlord')->where('id', $request->query('p'))->value('id');
+            if (!$prospectoId) {
+                return;
             }
 
             LandingVisit::create([

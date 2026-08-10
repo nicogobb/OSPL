@@ -1,17 +1,16 @@
 @extends('superadmin.layout')
-@section('title', 'Visitas a la landing')
+@section('title', 'Visitas desde mails a prospectos')
 
 @section('content')
 <div class="mb-3 d-flex flex-wrap justify-content-between align-items-center">
     <div>
         <span class="badge badge-secondary mr-1">{{ $conteos['total'] }} visitas totales</span>
-        <span class="badge badge-info mr-1">{{ $conteos['con_prospecto'] }} desde un mail a prospecto</span>
         <span class="badge badge-success">{{ $conteos['hoy'] }} hoy</span>
     </div>
 </div>
 <p class="small text-muted">
-    Se registra cada visita a la landing pública (dominio raíz, sin subdominio de tenant). Las que vienen
-    de un link enviado por mail a un prospecto llevan <code>?p={id}</code> y quedan asociadas más abajo.
+    Solo se registran las visitas que llegan por el link <code>?p={id}</code> que manda el mail de
+    contacto a un prospecto — no se trackea el tráfico general de la landing.
 </p>
 
 <div class="card shadow-sm">
