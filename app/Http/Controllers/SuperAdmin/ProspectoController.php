@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ProspectoContacto;
 use App\Models\Prospecto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class ProspectoController extends Controller
 {
@@ -59,5 +62,42 @@ class ProspectoController extends Controller
         $prospecto->save();
 
         return back()->with('success', 'Prospecto actualizado.');
+    }
+
+    // Manda el mail de contacto y marca "contactado" automáticamente — si el prospecto responde,
+    // el seguimiento de ahí en más (en_conversacion, convertido, etc.) sigue siendo manual desde
+    // el modal de "Actualizar", esto solo cubre el primer envío.
+    public function contactar(Request $request, Prospecto $prospecto)
+    {
+        $request->validate([
+            'asunto'  => 'required|string|max:255',
+            'mensaje' => 'required|string|max:5000',
+        ]);
+
+        if (!$prospecto->email) {
+            return back()->with('error', 'Este prospecto no tiene email cargado.');
+        }
+
+        try {
+            Mail::to($prospecto->email)->send(new ProspectoContacto($prospecto, $request->asunto, $request->mensaje));
+        } catch (\Exception $e) {
+            Log::error('Mail a prospecto #' . $prospecto->id . ': ' . $e->getMessage());
+            return back()->with('error', 'No se pudo enviar el mail — revisá el log.');
+        }
+
+        // No se pisa un estado más avanzado (en_conversacion, convertido) si ya estaba ahí —
+        // esto solo cubre el primer contacto, un mail de seguimiento no debería "retroceder" el estado.
+        if ($prospecto->estado === 'sin_contactar') {
+            $prospecto->estado = 'contactado';
+        }
+        if (!$prospecto->contactado_at) {
+            $prospecto->contactado_at = now();
+        }
+
+        $registro = now()->format('d/m/Y H:i') . ' — Mail enviado: "' . $request->asunto . '"';
+        $prospecto->notas = trim($prospecto->notas . "\n" . $registro);
+        $prospecto->save();
+
+        return back()->with('success', 'Mail enviado a ' . $prospecto->email . '.');
     }
 }

@@ -70,11 +70,59 @@
                         @endif
                     </td>
                     <td>
-                        <button type="button" class="btn btn-sm btn-za" data-toggle="modal" data-target="#modal-prospecto-{{ $p->id }}">
-                            Actualizar
-                        </button>
+                        <div class="d-flex" style="gap:6px;">
+                            @if($p->email)
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#modal-mail-{{ $p->id }}">
+                                <i class="fa-solid fa-envelope"></i> Mail
+                            </button>
+                            @endif
+                            <button type="button" class="btn btn-sm btn-za" data-toggle="modal" data-target="#modal-prospecto-{{ $p->id }}">
+                                Actualizar
+                            </button>
+                        </div>
                     </td>
                 </tr>
+
+                @if($p->email)
+                <div class="modal fade" id="modal-mail-{{ $p->id }}" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <form method="POST" action="{{ route('superadmin.prospectos.contactar', $p->id) }}">
+                                @csrf
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Enviar mail a {{ $p->nombre }} <small class="text-muted">({{ $p->email }})</small></h5>
+                                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group">
+                                        <label>Asunto</label>
+                                        <input type="text" name="asunto" class="form-control" required
+                                               value="SaludAR — gestión digital para obras sociales y mutuales">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mensaje</label>
+                                        <textarea name="mensaje" class="form-control" rows="8" required>Hola,
+
+Somos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones, sin instalar nada ni depender de un equipo de IT propio.
+
+Podés conocernos acá: https://saludar.com.ar (hay una demo con datos de prueba para explorar).
+
+Si te interesa verlo con más detalle, podemos organizar una llamada.
+
+Saludos,
+Equipo SaludAR</textarea>
+                                    </div>
+                                    <p class="small text-muted mb-0">Al enviar, este prospecto pasa a "Contactado" automáticamente (si todavía estaba "Sin contactar").</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-za"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                @endif
 
                 <div class="modal fade" id="modal-prospecto-{{ $p->id }}" tabindex="-1">
                     <div class="modal-dialog">
