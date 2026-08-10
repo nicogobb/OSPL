@@ -29,6 +29,7 @@
             --navy: oklch(0.16 0.06 255);
             --navy-foreground: oklch(0.99 0.005 245);
             --surface: oklch(0.98 0.005 245);
+            --danger: oklch(0.577 0.245 27.325);
         }
 
         html { scroll-behavior: smooth; }
@@ -220,6 +221,109 @@
         .soft-card h3 { margin-top: 18px; font-size: 1.02rem; font-weight: 600; color: var(--foreground); }
         .soft-card p { margin-top: 8px; font-size: .87rem; line-height: 1.6; color: var(--muted-foreground); }
 
+        /* ─── FLUJO DE TRABAJO ─── */
+        section[id] { scroll-margin-top: 90px; } /* nav sticky de 68px + aire, para que el h2 no quede tapado al navegar por ancla */
+
+        .flow-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 1.4rem;
+            padding: 28px 24px;
+            box-shadow: 0 16px 40px -20px color-mix(in oklab, var(--primary) 20%, transparent);
+        }
+        @media (min-width: 640px) { .flow-card { padding: 36px 32px 28px; } }
+
+        /* Tronco: Afiliado -> Autorización -> Auditoría. En el original (flujo.tsx) las tarjetas
+           tienen ancho fijo (w-64 = 256px) y la fila queda centrada, no estirada al 100% —
+           por eso acá NO se usa flex:1 en el tronco (sí en las ramas, que ahí sí es flex-1). */
+        .flow-trunk { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+        @media (min-width: 900px) { .flow-trunk { flex-direction: row; align-items: stretch; justify-content: center; gap: 12px; } }
+
+        .flow-node {
+            display: flex; gap: 12px; align-items: flex-start;
+            background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
+            padding: 16px; box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .flow-node:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--primary) 25%, transparent); }
+        .flow-node-trunk { width: 100%; }
+        @media (min-width: 900px) { .flow-node-trunk { width: 16rem; flex: none; } }
+        .flow-node-icon {
+            width: 36px; height: 36px; border-radius: .75rem; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: color-mix(in oklab, var(--primary) 10%, transparent); color: var(--primary);
+        }
+        .flow-node-icon i { font-size: .95rem; }
+        .flow-node.tone-dark { background: var(--navy); border-color: var(--navy); }
+        .flow-node.tone-dark .flow-node-icon { background: color-mix(in oklab, white 15%, transparent); color: var(--navy-foreground); }
+        .flow-node.tone-dark strong, .flow-node.tone-dark span { color: var(--navy-foreground); }
+        .flow-node.tone-primary { background: var(--primary); border-color: var(--primary); }
+        .flow-node.tone-primary .flow-node-icon { background: color-mix(in oklab, white 18%, transparent); color: var(--primary-foreground); }
+        .flow-node.tone-primary strong, .flow-node.tone-primary span { color: var(--primary-foreground); }
+        .flow-node.tone-success { background: color-mix(in oklab, var(--accent) 8%, var(--card)); border-color: color-mix(in oklab, var(--accent) 30%, transparent); }
+        .flow-node.tone-success .flow-node-icon { background: color-mix(in oklab, var(--accent) 15%, transparent); color: var(--accent); }
+        .flow-node.tone-danger { background: color-mix(in oklab, var(--danger) 6%, var(--card)); border-color: color-mix(in oklab, var(--danger) 30%, transparent); }
+        .flow-node.tone-danger .flow-node-icon { background: color-mix(in oklab, var(--danger) 12%, transparent); color: var(--danger); }
+        .flow-node-badge {
+            display: inline-block; font-size: .625rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 999px; background: oklch(0.92 0.03 210); color: oklch(0.25 0.08 245);
+            margin-bottom: 6px;
+        }
+        .flow-node strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: .875rem; font-weight: 600; color: var(--foreground); line-height: 1.25; }
+        .flow-node span { display: block; margin-top: 4px; font-size: .75rem; line-height: 1.5; color: inherit; opacity: .8; }
+
+        .flow-connector { display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+        @media (min-width: 900px) { .flow-trunk > .flow-connector { padding: 0 4px; } }
+        .flow-connector-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid var(--border); background: var(--muted); color: var(--muted-foreground);
+            border-radius: 999px; padding: 4px 10px; font-size: .6875rem; font-weight: 500; white-space: nowrap;
+        }
+        .flow-connector-pill i { font-size: .625rem; }
+        .flow-connector.tone-success .flow-connector-pill { border-color: color-mix(in oklab, var(--accent) 30%, transparent); background: color-mix(in oklab, var(--accent) 10%, transparent); color: var(--accent); }
+        .flow-connector.tone-danger .flow-connector-pill { border-color: color-mix(in oklab, var(--danger) 30%, transparent); background: color-mix(in oklab, var(--danger) 10%, transparent); color: var(--danger); }
+
+        /* Bifurcación: fila propia con los conectores "autorizada"/"rechazada", afuera y arriba
+           de las tarjetas de rama — no embebida dentro de ellas. */
+        .flow-fork { display: none; }
+        @media (min-width: 900px) {
+            .flow-fork { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 64rem; margin: 24px auto 0; }
+        }
+
+        .flow-branches { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 8px; }
+        @media (min-width: 900px) { .flow-branches { grid-template-columns: 1fr 1fr; } }
+        .flow-branch { border-radius: 1.5rem; padding: 12px; border: 1px solid; }
+        @media (min-width: 900px) { .flow-branch { padding: 20px; } }
+        .flow-branch.tone-success { background: color-mix(in oklab, var(--accent) 5%, transparent); border-color: color-mix(in oklab, var(--accent) 30%, transparent); }
+        .flow-branch.tone-danger { background: color-mix(in oklab, var(--danger) 5%, transparent); border-color: color-mix(in oklab, var(--danger) 30%, transparent); }
+        .flow-branch-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .875rem; margin-bottom: 12px; }
+        .flow-branch.tone-success .flow-branch-title { color: var(--accent); }
+        .flow-branch.tone-danger .flow-branch-title { color: var(--danger); }
+        .flow-branch .flow-connector { display: flex; }
+        .flow-branch > .flow-connector:first-child { padding-top: 0; }
+        @media (min-width: 900px) { .flow-branch > .flow-connector:first-child { display: none; } } /* en desktop ese conector vive en .flow-fork */
+        .flow-branch-stack { display: flex; flex-direction: column; gap: 4px; }
+        .flow-branch-row { display: flex; flex-direction: column; gap: 8px; }
+        @media (min-width: 480px) { .flow-branch-row { flex-direction: row; align-items: stretch; } }
+        .flow-branch-row .flow-node { flex: 1; }
+
+        .flow-caption {
+            margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--border);
+            font-size: .87rem; line-height: 1.6; color: var(--muted-foreground);
+        }
+        .flow-caption b { color: var(--foreground); }
+        .flow-legend { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; font-size: .82rem; color: var(--muted-foreground); }
+        .flow-legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .flow-legend i { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+        .flow-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; justify-content: center; }
+        .flow-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 16px; border-radius: 999px;
+            border: 1px solid var(--border); background: var(--surface);
+            font-size: .85rem; font-weight: 500; color: var(--foreground);
+        }
+        .flow-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
         /* ─── CÓMO FUNCIONA ─── */
         .steps-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
         @media (min-width: 640px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -315,6 +419,7 @@
         </a>
         <ul class="nav-links" style="display:flex; list-style:none;">
             <li><a href="#modulos">Módulos</a></li>
+            <li><a href="#flujo">Flujo</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#ventajas">Ventajas</a></li>
             <li><a href="#demo" class="btn-pill-solid">Probar demo</a></li>
@@ -404,9 +509,9 @@
                 <p>Origen, destino, tipo de ambulancia y estado en tiempo real.</p>
             </div>
             <div class="soft-card reveal reveal-delay-2">
-                <div class="icon-tile"><i class="fa-solid fa-calculator"></i></div>
+                <div class="icon-tile"><i class="fa-solid fa-file-invoice"></i></div>
                 <h3>Liquidaciones</h3>
-                <p>Consultas contables con filtros avanzados por prestador y fecha.</p>
+                <p>Seguimiento centralizado de lo autorizado a cada prestador, con filtros avanzados por fecha.</p>
             </div>
             <div class="soft-card reveal reveal-delay-2">
                 <div class="icon-tile"><i class="fa-solid fa-rotate-left"></i></div>
@@ -428,6 +533,128 @@
                 <h3>Reportes y PDFs</h3>
                 <p>Documentos oficiales con membrete y branding propio, listos para imprimir.</p>
             </div>
+        </div>
+    </div>
+</section>
+
+{{-- FLUJO DE TRABAJO --}}
+<section class="section" id="flujo">
+    <div class="section-inner">
+        <div class="section-header reveal">
+            <div class="section-eyebrow">Flujo de trabajo</div>
+            <h2>Una autorización, de punta a punta</h2>
+            <p>Desde que se carga la solicitud hasta que queda resuelta, todo el recorrido vive en un solo lugar.</p>
+        </div>
+
+        <div class="flow-card reveal">
+            {{-- Tronco: quién la carga -> queda pendiente -> la revisa (ancho fijo, centrado) --}}
+            <div class="flow-trunk">
+                <div class="flow-node flow-node-trunk tone-dark">
+                    <div class="flow-node-icon"><i class="fa-solid fa-upload"></i></div>
+                    <div>
+                        <strong>Afiliado / prestador</strong>
+                        <span>Carga la solicitud.</span>
+                    </div>
+                </div>
+                <div class="flow-connector"><span class="flow-connector-pill">solicitud <i class="fa-solid fa-arrow-right"></i></span></div>
+                <div class="flow-node flow-node-trunk">
+                    <div class="flow-node-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <span class="flow-node-badge">Pendiente</span>
+                        <strong>Autorización</strong>
+                        <span>Con adjuntos y trazabilidad.</span>
+                    </div>
+                </div>
+                <div class="flow-connector"><span class="flow-connector-pill">revisión <i class="fa-solid fa-arrow-right"></i></span></div>
+                <div class="flow-node flow-node-trunk tone-primary">
+                    <div class="flow-node-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                    <div>
+                        <strong>Auditoría médica</strong>
+                        <span>Decide y deja motivo.</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Bifurcación: fila propia arriba de las ramas (solo desktop; en mobile el mismo
+                 conector se repite adentro de cada .flow-branch) --}}
+            <div class="flow-fork">
+                <div class="flow-connector tone-success"><span class="flow-connector-pill">autorizada <i class="fa-solid fa-arrow-down"></i></span></div>
+                <div class="flow-connector tone-danger"><span class="flow-connector-pill">rechazada / invalidada <i class="fa-solid fa-arrow-down"></i></span></div>
+            </div>
+
+            {{-- Ramas --}}
+            <div class="flow-branches">
+                <div class="flow-branch tone-success">
+                    <div class="flow-connector tone-success"><span class="flow-connector-pill">autorizada <i class="fa-solid fa-arrow-down"></i></span></div>
+                    <div class="flow-branch-title">Camino autorizado</div>
+                    <div class="flow-branch-row">
+                        <div class="flow-node">
+                            <div class="flow-node-icon"><i class="fa-solid fa-receipt"></i></div>
+                            <div>
+                                <strong>Liquidaciones</strong>
+                                <span>Seguimiento del pago al prestador.</span>
+                            </div>
+                        </div>
+                        <div class="flow-connector"><span class="flow-connector-pill">si aplica <i class="fa-solid fa-arrow-right"></i></span></div>
+                        <div class="flow-node">
+                            <div class="flow-node-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                            <div>
+                                <strong>Recupero</strong>
+                                <span>Cobro a terceros responsables.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-connector tone-success"><span class="flow-connector-pill">cierre <i class="fa-solid fa-arrow-down"></i></span></div>
+                    <div class="flow-node tone-success">
+                        <div class="flow-node-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <strong>Finalizada</strong>
+                            <span>Historial completo y PDF descargable.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-branch tone-danger">
+                    <div class="flow-connector tone-danger"><span class="flow-connector-pill">rechazada / invalidada <i class="fa-solid fa-arrow-down"></i></span></div>
+                    <div class="flow-branch-title">Camino rechazado o invalidado</div>
+                    <div class="flow-branch-stack">
+                        <div class="flow-node tone-danger">
+                            <div class="flow-node-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <strong>Mail automático</strong>
+                                <span>Al destino correcto según el caso, con el motivo del rechazo.</span>
+                            </div>
+                        </div>
+                        <div class="flow-connector tone-danger"><span class="flow-connector-pill">se informa el motivo <i class="fa-solid fa-arrow-down"></i></span></div>
+                        <div class="flow-node tone-dark">
+                            <div class="flow-node-icon"><i class="fa-solid fa-upload"></i></div>
+                            <div>
+                                <strong>Afiliado / prestador</strong>
+                                <span>Corrige y vuelve a presentar la solicitud.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <figcaption class="flow-caption">
+                <b>Lo que muestra este diagrama:</b> el recorrido real de una autorización dentro de SaludAR — quién la carga,
+                quién la revisa, y las dos ramas posibles (autorizada o rechazada/invalidada), cada una con su acción automática.
+            </figcaption>
+            <div class="flow-legend">
+                <span><i style="background:var(--accent)"></i>Camino cuando se autoriza</span>
+                <span><i style="background:var(--danger)"></i>Camino cuando se rechaza o invalida</span>
+                <span><i style="background:var(--primary)"></i>Punto de decisión</span>
+            </div>
+        </div>
+
+        <div class="flow-chips reveal reveal-delay-1">
+            <span class="flow-chip"><i></i>Consultas y prácticas</span>
+            <span class="flow-chip"><i></i>Traslados</span>
+            <span class="flow-chip"><i></i>Internaciones</span>
+            <span class="flow-chip"><i></i>Medicación</span>
+            <span class="flow-chip"><i></i>Salud mental</span>
+            <span class="flow-chip"><i></i>Urgencias (vía rápida)</span>
         </div>
     </div>
 </section>

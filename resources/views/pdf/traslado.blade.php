@@ -2,200 +2,132 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 10px; color: #000; }
-
-table.header-wrap { width: 100%; margin-bottom: 10px; border-collapse: collapse; }
-table.header-wrap td { vertical-align: middle; }
-.header-logo { width: 20%; text-align: center; }
-.header-logo img { max-width: 70px; max-height: 70px; }
-.header-org { width: 80%; }
-
-table.header-info { width: 100%; border-collapse: collapse; }
-table.header-info td { padding: 4px 8px; text-align: center; font-size: 10px; border: 1px solid #ccc; }
-.header-org-name { background-color: #0a534c; color: #fff; font-weight: bold; font-size: 11px; }
-
-table.data { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
-table.data td { padding: 5px 6px; border: 1px solid #ccc; font-size: 10px; vertical-align: top; }
-table.data td.section-title {
-    background-color: #0a534c;
-    color: #fff;
-    font-weight: bold;
-    text-align: center;
-    font-size: 10px;
-    padding: 4px 6px;
-}
-table.data td.label { color: #333; width: 35%; }
-table.data td.num-orden {
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    border: 1px solid #ccc;
-    padding: 5px;
-}
-
-.conformidad td { height: 20px; }
-</style>
+@include('pdf.partials.estilos')
 </head>
 <body>
 
-{{-- ENCABEZADO --}}
-<table class="header-wrap">
-    <tr>
-        <td class="header-logo">
-            @php
-                $logoPath = storage_path('app/tenants/' . ($tenant?->slug ?? '_') . '/logo.png');
-                $logoSrc  = file_exists($logoPath)
-                    ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
-                    : null;
-            @endphp
-            @if($logoSrc)
-                <img src="{{ $logoSrc }}" alt="{{ $tenant?->shortName() ?? 'OS' }}">
-            @endif
-        </td>
-        <td class="header-org">
-            <table class="header-info">
-                <tr><td class="header-org-name">{{ $tenant?->name ?? 'Obra Social' }}</td></tr>
-                @if($tenant?->config('branding.phone'))
-                <tr><td>Teléfono: {{ $tenant->config('branding.phone') }}</td></tr>
-                @endif
+<div class="sheet">
+    @include('pdf.partials.header', [
+        'eyebrow' => 'Traslado programado',
+        'titulo' => 'Orden de traslado',
+        'numeroLabel' => 'Número de orden',
+        'numero' => $traslado->ID,
+    ])
+
+    <div class="body-pad">
+        {{-- DATOS DEL PACIENTE --}}
+        <div class="section">
+            <div class="section-title">Datos del paciente</div>
+            <table class="fields">
+                <tr>
+                    <td class="label">Apellido y nombre</td>
+                    <td class="value">{{ $traslado->APEYNOM ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">DNI</td>
+                    <td class="value">{{ $traslado->NRO_DOC }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Piso / Habitación / Cama</td>
+                    <td class="value">{{ $traslado->PISO ?: '—' }} / {{ $traslado->HABITACION ?: '—' }} / {{ $traslado->CAMA ?: '—' }}</td>
+                </tr>
             </table>
-        </td>
-    </tr>
-</table>
+        </div>
 
-{{-- NÚMERO DE ORDEN --}}
-<table class="data">
-    <tr><td class="num-orden">Orden de traslado: {{ $traslado->ID }}</td></tr>
-</table>
+        {{-- DATOS DEL TRASLADO --}}
+        <div class="section">
+            <div class="section-title">Datos del traslado</div>
+            <table class="fields">
+                <tr>
+                    <td class="label">Autorizado por</td>
+                    <td class="value">Auditoría {{ $tenant?->shortName() ?? 'OS' }}{{ $traslado->INICIALES ? ' - ' . $traslado->INICIALES : '' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Empresa solicitante</td>
+                    <td class="value">{{ $traslado->EMPRESA_SOLICITANTE ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Solicitante</td>
+                    <td class="value">{{ $traslado->SOLICITANTE ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Tipo de ambulancia</td>
+                    <td class="value">{{ $traslado->TIPO_AMBULANCIA ?: '—' }}{{ $traslado->ESPECIFICAR_AMB ? ' — ' . $traslado->ESPECIFICAR_AMB : '' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Con camilla / espera / retorno</td>
+                    <td class="value">{{ $traslado->CAMILLA ?: 'NO' }} / {{ $traslado->CON_ESPERA ?: 'NO' }} / {{ $traslado->CON_RETORNO ?: 'NO' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Motivo traslado</td>
+                    <td class="value">{{ $traslado->MOTIVO_TRASLADO ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Diagnóstico</td>
+                    <td class="value">{{ $traslado->DIAGNOSTICO ?: '—' }}</td>
+                </tr>
+            </table>
+        </div>
 
-{{-- DATOS DEL PACIENTE --}}
-<table class="data">
-    <tr><td colspan="2" class="section-title">Datos del paciente</td></tr>
-    <tr>
-        <td class="label">Apellido y Nombre</td>
-        <td>{{ $traslado->APEYNOM ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">DNI</td>
-        <td>{{ $traslado->NRO_DOC }}</td>
-    </tr>
-    <tr>
-        <td class="label">Piso / Habitación / Cama</td>
-        <td>{{ $traslado->PISO ?: '—' }} / {{ $traslado->HABITACION ?: '—' }} / {{ $traslado->CAMA ?: '—' }}</td>
-    </tr>
-</table>
+        {{-- ORIGEN / DESTINO --}}
+        <div class="section">
+            <div class="section-title">Origen / Destino</div>
+            <table class="fields">
+                <tr>
+                    <td class="label">Desde</td>
+                    <td class="value">{{ $traslado->DESDE ?: '—' }}, {{ $traslado->DESDE_LOCALIDAD ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Hasta</td>
+                    <td class="value">{{ $traslado->HASTA ?: '—' }}, {{ $traslado->HASTA_LOCALIDAD ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Médico solicitante</td>
+                    <td class="value">{{ $traslado->MEDICO_SOLICITANTE ?: '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Médico receptor</td>
+                    <td class="value">{{ $traslado->MEDICO_RECEPTOR ?: '—' }}</td>
+                </tr>
+            </table>
+        </div>
 
-{{-- DATOS DEL TRASLADO --}}
-<table class="data">
-    <tr><td colspan="2" class="section-title">Datos del traslado</td></tr>
-    <tr>
-        <td class="label" style="width:35%">Autorizado por</td>
-        <td>Auditoría {{ $tenant?->shortName() ?? 'OS' }}{{ $traslado->INICIALES ? ' - ' . $traslado->INICIALES : '' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Empresa solicitante</td>
-        <td>{{ $traslado->EMPRESA_SOLICITANTE ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Solicitante</td>
-        <td>{{ $traslado->SOLICITANTE ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Tipo de ambulancia</td>
-        <td>{{ $traslado->TIPO_AMBULANCIA ?: '—' }}{{ $traslado->ESPECIFICAR_AMB ? ' — ' . $traslado->ESPECIFICAR_AMB : '' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Con camilla / espera / retorno</td>
-        <td>{{ $traslado->CAMILLA ?: 'NO' }} / {{ $traslado->CON_ESPERA ?: 'NO' }} / {{ $traslado->CON_RETORNO ?: 'NO' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Motivo traslado</td>
-        <td>{{ $traslado->MOTIVO_TRASLADO ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Diagnóstico</td>
-        <td>{{ $traslado->DIAGNOSTICO ?: '—' }}</td>
-    </tr>
-</table>
+        {{-- OBSERVACIONES --}}
+        <div class="section">
+            <div class="section-title">Observaciones</div>
+            <div class="obs-box">{{ $traslado->OBSERVACIONES ?: '—' }}</div>
+        </div>
 
-{{-- ORIGEN / DESTINO --}}
-<table class="data">
-    <tr><td colspan="2" class="section-title">Origen / Destino</td></tr>
-    <tr>
-        <td class="label">Desde</td>
-        <td>{{ $traslado->DESDE ?: '—' }}, {{ $traslado->DESDE_LOCALIDAD ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Hasta</td>
-        <td>{{ $traslado->HASTA ?: '—' }}, {{ $traslado->HASTA_LOCALIDAD ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Médico solicitante</td>
-        <td>{{ $traslado->MEDICO_SOLICITANTE ?: '—' }}</td>
-    </tr>
-    <tr>
-        <td class="label">Médico receptor</td>
-        <td>{{ $traslado->MEDICO_RECEPTOR ?: '—' }}</td>
-    </tr>
-</table>
+        {{-- FECHAS --}}
+        <div class="section">
+            <div class="section-title">Vigencia</div>
+            <table class="vigencia">
+                <tr>
+                    <td>
+                        <div class="v-label">Fecha orden</div>
+                        <div class="v-value">{{ $traslado->FECHA_ORDEN ?: '—' }}</div>
+                    </td>
+                    <td>
+                        <div class="v-label">Fecha autorizado</div>
+                        <div class="v-value">{{ $traslado->FECHA_AUTORIZADO ?: '—' }}</div>
+                    </td>
+                    <td>
+                        <div class="v-label">Fecha / hora traslado</div>
+                        <div class="v-value">{{ $traslado->FECHA_TRASLADO ?: '—' }} {{ $traslado->HORA_DESTINO }}</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
 
-{{-- OBSERVACIONES --}}
-<table class="data">
-    <tr><td class="section-title">Observaciones</td></tr>
-    <tr><td style="min-height:16px">{{ $traslado->OBSERVACIONES ?: '—' }}</td></tr>
-</table>
+        @include('pdf.partials.conformidad')
+        @include('pdf.partials.adjuntos')
+    </div>
+</div>
 
-{{-- FECHAS --}}
-<table class="data">
-    <tr>
-        <td style="width:33%;text-align:center;font-weight:bold">Fecha orden</td>
-        <td style="width:33%;text-align:center;font-weight:bold">Fecha autorizado</td>
-        <td style="width:33%;text-align:center;font-weight:bold">Fecha / hora traslado</td>
-    </tr>
-    <tr>
-        <td style="text-align:center;background:#e0e0e0">{{ $traslado->FECHA_ORDEN ?: '—' }}</td>
-        <td style="text-align:center;background:#e0e0e0">{{ $traslado->FECHA_AUTORIZADO ?: '—' }}</td>
-        <td style="text-align:center;background:#e0e0e0">{{ $traslado->FECHA_TRASLADO ?: '—' }} {{ $traslado->HORA_DESTINO }}</td>
-    </tr>
-</table>
-
-{{-- CONFORMIDAD DEL PACIENTE --}}
-<table class="data conformidad" style="margin-top:8px">
-    <tr><td colspan="4" class="section-title">Conformidad del paciente</td></tr>
-    <tr>
-        <td style="width:25%;text-align:center;font-weight:bold">Apellido y nombre</td>
-        <td style="width:25%;text-align:center;font-weight:bold">DNI</td>
-        <td style="width:25%;text-align:center;font-weight:bold">Firma</td>
-        <td style="width:25%;text-align:center;font-weight:bold">Fecha recibido</td>
-    </tr>
-    <tr>
-        <td style="height:22px">&nbsp;</td>
-        <td>&nbsp;</td>
-        <td>&nbsp;</td>
-        <td>&nbsp;</td>
-    </tr>
-</table>
-
-{{-- ADJUNTOS --}}
-<table class="data" style="margin-top:8px">
-    <tr><td class="section-title">Adjuntos</td></tr>
-    <tr>
-        <td>
-            @if(count($imagenes) > 0)
-                @php
-                    $maxH = count($imagenes) <= 3 ? '160px' : (count($imagenes) <= 5 ? '90px' : '55px');
-                @endphp
-                @foreach($imagenes as $img)
-                    <img src="{{ $img }}" style="max-height:{{ $maxH }};max-width:{{ $maxH }};margin:3px;border:1px solid #ddd">
-                @endforeach
-            @else
-                <span style="color:#999">No había adjuntos.</span>
-            @endif
-        </td>
-    </tr>
-</table>
+@include('pdf.partials.footer', [
+    'numeroLabel' => 'Orden N°',
+    'numero' => $traslado->ID,
+])
 
 </body>
 </html>
