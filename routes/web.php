@@ -21,6 +21,7 @@ use App\Http\Controllers\Recupero\AfiliadoController as RecAfiliadoController;
 use App\Http\Controllers\Recupero\AutorizacionController as RecAutorizacionController;
 use App\Http\Controllers\Comun;
 use App\Http\Controllers\SuperAdmin;
+use App\Http\Controllers\WebhookController;
 
 // Login / logout
 Route::get('/', [AuthController::class, 'showLogin'])->name('login');
@@ -188,6 +189,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/pdf/traslado/{id}', [PdfController::class, 'traslado'])->name('pdf.traslado');
 });
 
+// Webhooks de facturación (MercadoPago / TusFacturas) — pegan contra el dominio raíz, sin
+// subdominio de tenant, y no mandan token CSRF (ver exención en bootstrap/app.php).
+Route::prefix('webhooks')->name('webhooks.')->group(function () {
+    Route::post('/mercadopago', [WebhookController::class, 'mercadopago'])->name('mercadopago');
+    Route::post('/tusfacturas', [WebhookController::class, 'tusfacturas'])->name('tusfacturas');
+});
+
 // Super-admin (panel del desarrollador — autenticación propia, sin tenant middleware)
 Route::prefix('superadmin')->name('superadmin.')->group(function () {
     Route::get('/login', [SuperAdmin\AuthController::class, 'showLogin'])->name('login');
@@ -208,5 +216,11 @@ Route::prefix('superadmin')->name('superadmin.')->group(function () {
         Route::post('/convenios', [SuperAdmin\ConvenioController::class, 'store'])->name('convenios.store');
         Route::patch('/convenios/{convenio}/toggle', [SuperAdmin\ConvenioController::class, 'toggle'])->name('convenios.toggle');
         Route::delete('/convenios/{convenio}', [SuperAdmin\ConvenioController::class, 'destroy'])->name('convenios.destroy');
+
+        Route::get('/suscripciones', [SuperAdmin\SubscriptionController::class, 'index'])->name('subscriptions');
+        Route::post('/suscripciones/{tenant}', [SuperAdmin\SubscriptionController::class, 'store'])->name('subscriptions.store');
+
+        Route::get('/prospectos', [SuperAdmin\ProspectoController::class, 'index'])->name('prospectos');
+        Route::patch('/prospectos/{prospecto}', [SuperAdmin\ProspectoController::class, 'update'])->name('prospectos.update');
     });
 });

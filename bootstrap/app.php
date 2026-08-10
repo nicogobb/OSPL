@@ -20,6 +20,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'superadmin' => \App\Http\Middleware\CheckSuperAdmin::class,
             'module'     => \App\Http\Middleware\CheckModule::class,
         ]);
+
+        // MercadoPago/TusFacturas no mandan token CSRF de Laravel — se validan por firma/token
+        // propio en WebhookController en su lugar.
+        $middleware->validateCsrfTokens(except: [
+            'webhooks/mercadopago',
+            'webhooks/tusfacturas',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -61,4 +61,16 @@ class Tenant extends Model
 
         return self::whereIn('id', $ids)->where('is_active', true)->orderBy('name')->get();
     }
+
+    public function subscription()
+    {
+        return $this->hasOne(Subscription::class);
+    }
+
+    // Al día = tiene suscripción activa y no vencida. Puramente informativo hoy (no bloquea
+    // nada); pensado como el punto único al que engancharía una futura restricción de acceso.
+    public function estaAlDia(): bool
+    {
+        return $this->subscription?->status === 'activa' && !$this->subscription->estaVencida();
+    }
 }

@@ -59,6 +59,12 @@
         <a href="{{ route('superadmin.convenios') }}" class="{{ request()->routeIs('superadmin.convenios*') ? 'active' : '' }}">
             <i class='fa-solid fa-handshake'></i> Convenios
         </a>
+        <a href="{{ route('superadmin.subscriptions') }}" class="{{ request()->routeIs('superadmin.subscriptions*') ? 'active' : '' }}">
+            <i class='fa-solid fa-credit-card'></i> Suscripciones
+        </a>
+        <a href="{{ route('superadmin.prospectos') }}" class="{{ request()->routeIs('superadmin.prospectos*') ? 'active' : '' }}">
+            <i class='fa-solid fa-magnifying-glass-dollar'></i> Prospectos
+        </a>
     </nav>
     <div class="za-footer">
         <form method="POST" action="{{ route('superadmin.logout') }}">@csrf

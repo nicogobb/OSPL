@@ -17,3 +17,8 @@ Schedule::command('tenant:seed-demo test')->dailyAt('05:00');
 // Monitoreo basico: HTTP, disco, vencimiento SSL, errores nuevos en el log.
 // Avisa por mail (MONITOR_ALERT_EMAIL en .env) solo cuando hay algo para reportar.
 Schedule::command('monitor:check')->everyFifteenMinutes();
+
+// Respaldo del webhook de MercadoPago: reconcilia el estado real de cada suscripción por si
+// algún webhook no llegó (o, como pasa con la autorización inicial, directamente no dispara
+// ninguno hasta el primer cobro del ciclo siguiente).
+Schedule::command('subscriptions:sync')->everyThirtyMinutes();
