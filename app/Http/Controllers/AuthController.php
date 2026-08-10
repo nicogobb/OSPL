@@ -86,6 +86,17 @@ class AuthController extends Controller
                 return;
             }
 
+            // Gmail (y otros clientes) escanean el link por seguridad antes de mostrarlo, lo que genera
+            // una visita "fantasma" segundos antes del click real de la persona — se ve como IP/user
+            // agent de Google seguido del real. Si ya hay una visita reciente de este prospecto, no
+            // sumamos otra: para el objetivo de "¿este envío generó una visita?" cuenta como una sola.
+            $yaRegistrada = LandingVisit::where('prospecto_id', $prospectoId)
+                ->where('created_at', '>=', now()->subMinutes(5))
+                ->exists();
+            if ($yaRegistrada) {
+                return;
+            }
+
             LandingVisit::create([
                 'prospecto_id' => $prospectoId,
                 'path'         => '/',

@@ -52,4 +52,29 @@ class LandingVisitTrackingTest extends TestCase
 
         $this->assertSame($antes, LandingVisit::count());
     }
+
+    public function test_dos_visitas_seguidas_del_mismo_prospecto_no_duplican(): void
+    {
+        $prospecto = Prospecto::on('landlord')->create([
+            'fuente_id' => 'TEST-' . uniqid(),
+            'fuente'    => 'RNAS-SSSalud',
+            'nombre'    => 'Prospecto de Prueba',
+            'prioridad' => 'A',
+            'estado'    => 'sin_contactar',
+        ]);
+
+        try {
+            $antes = LandingVisit::count();
+
+            // Simula el escaneo de seguridad de Gmail (hit inmediato) + el click real de la persona.
+            $this->get('/?p=' . $prospecto->id)->assertOk();
+            $this->get('/?p=' . $prospecto->id)->assertOk();
+
+            $this->assertSame($antes + 1, LandingVisit::count());
+
+            LandingVisit::where('prospecto_id', $prospecto->id)->delete();
+        } finally {
+            $prospecto->delete();
+        }
+    }
 }
