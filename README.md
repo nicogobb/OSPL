@@ -218,6 +218,14 @@ Cuando alguien accede al dominio raíz (sin subdominio de tenant), se muestra un
 
 ## Documentación interna
 
-- `CLAUDE.md` — guía técnica detallada para desarrollo (excluido del repo vía `.gitignore`)
-- `TESTING.md` — plan de testing manual comparado con el sistema legacy (excluido del repo)
-- `AWS_DEPLOY_PLAN.md` — guía paso a paso del deploy en AWS (excluido del repo)
+Toda excluida del repo vía `.gitignore` (queda local, no se versiona).
+
+- `CLAUDE.md` — guía técnica detallada para desarrollo.
+- `PLANNING.md` — índice de los planes en `planning/` (estado de cada uno).
+- `planning/` — planes de infraestructura/migraciones (deploy, SSL, backups, migración de
+  proveedor). Cada plan nuevo que se arma se agrega ahí y se indexa en `PLANNING.md`.
+- `docs/` — documentación operativa de referencia: `TESTING.md` (plan de testing manual
+  comparado con el sistema legacy), `CREDENTIALS.md`, `FASTMAIL_SETUP.md`,
+  `AUDIT_2026-08-08.md` (auditoría general).
+- `legal/` — borradores de términos de servicio, política de privacidad y contrato de
+  encargado de tratamiento.

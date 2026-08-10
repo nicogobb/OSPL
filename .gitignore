@@ -32,12 +32,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
-TESTING.md
-AWS_DEPLOY_PLAN.md
-AUDIT_2026-08-08.md
-BACKUP_OFFSITE_PLAN.md
 CLAUDE.md
-CREDENTIALS.md
-DOMAIN_SSL_PLAN.md
-FASTMAIL_SETUP.md
+/planning/
+PLANNING.md
 /legal/
+/docs/
+/database/dumps/
