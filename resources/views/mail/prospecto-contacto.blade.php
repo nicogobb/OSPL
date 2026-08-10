@@ -23,7 +23,7 @@
         </table>
     </div>
     <div class="body">
-        {!! nl2br(e($mensaje)) !!}
+        {!! $mensajeHtml !!}
     </div>
     <div class="footer">
         Este mail fue enviado por {{ config('mail.from.name') }} — {{ config('mail.from.address') }}
