@@ -2,10 +2,14 @@
 
 namespace Tests\Feature\Liquidaciones;
 
+use App\Models\Autorizacion;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
 class LiquidacionesTest extends TestCase
 {
+    use DatabaseTransactions;
+
     private function auth(): static
     {
         return $this->loginAs('liquidaciones');
@@ -68,7 +72,18 @@ class LiquidacionesTest extends TestCase
         // Bug real: el filtro comparaba contra el literal 'AUTORIZADA' (con A final), que
         // solo matcheaba 1 fila en toda la BD legacy — la inmensa mayoría de las autorizaciones
         // quedan en ESTADO='FINALIZADO'. El listado debe incluir ambos estados.
-        $total = \App\Models\Autorizacion::whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO'])->count();
+        //
+        // Antes este test dependía de que la BD local ya tuviera autorizaciones reales cargadas
+        // (fallaba en cualquier entorno con la tabla vacía, como una BD de test recién migrada).
+        // Crea sus propios datos — se revierten solos por DatabaseTransactions.
+        Autorizacion::create([
+            'NRO_DOC' => '11111111', 'TITULO' => 'LAB', 'ESTADO' => 'FINALIZADO',
+        ]);
+        Autorizacion::create([
+            'NRO_DOC' => '22222222', 'TITULO' => 'RX', 'ESTADO' => 'AUTORIZADO',
+        ]);
+
+        $total = Autorizacion::whereIn('ESTADO', ['FINALIZADO', 'AUTORIZADO'])->count();
         $this->assertGreaterThan(1, $total, 'Se esperaban múltiples autorizaciones FINALIZADO/AUTORIZADO en la BD de prueba.');
 
         $json = $this->auth()->get('/liquidaciones/autorizaciones/data?draw=1&start=0&length=10')
