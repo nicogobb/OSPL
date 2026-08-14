@@ -21,6 +21,7 @@ class User extends Authenticatable
         'FIRST',
         'email',
         'PUEDE_EDITAR_AUTORIZACIONES',
+        'last_login_at',
     ];
 
     protected $hidden = [
@@ -30,6 +31,7 @@ class User extends Authenticatable
 
     protected $casts = [
         'PUEDE_EDITAR_AUTORIZACIONES' => 'boolean',
+        'last_login_at' => 'datetime',
     ];
 
     public function hasRole(string $role): bool

@@ -24,6 +24,7 @@
                     <th>Iniciales</th>
                     <th>Email</th>
                     <th>Estado</th>
+                    <th>Último login</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -52,6 +53,13 @@
                             <span class="badge badge-warning text-dark">Primer login pendiente</span>
                         @else
                             <span class="badge badge-success">Activo</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if($u->last_login_at)
+                            {{ $u->last_login_at->format('d/m/Y H:i') }}
+                        @else
+                            <span class="text-muted">Nunca</span>
                         @endif
                     </td>
                     <td>

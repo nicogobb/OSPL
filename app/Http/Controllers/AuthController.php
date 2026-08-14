@@ -31,6 +31,8 @@ class AuthController extends Controller
         if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']], $request->boolean('remember'))) {
             $request->session()->regenerate();
             $user = Auth::user();
+            $user->last_login_at = now();
+            $user->save();
 
             if ($user->FIRST === 'SI') {
                 return redirect()->route('password.change');
