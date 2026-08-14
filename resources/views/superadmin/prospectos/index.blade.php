@@ -33,6 +33,7 @@
     <a href="{{ $filterUrl(['fuente' => null]) }}" class="btn btn-sm btn-outline-dark {{ !request('fuente') ? 'active' : '' }}">Todas las fuentes</a>
     <a href="{{ $filterUrl(['fuente' => 'RNAS-SSSalud']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNAS-SSSalud' ? 'active' : '' }}">Obras sociales (RNAS)</a>
     <a href="{{ $filterUrl(['fuente' => 'INAES-Mutuales']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Mutuales' ? 'active' : '' }}">Mutuales (INAES)</a>
+    <a href="{{ $filterUrl(['fuente' => 'INAES-Cooperativas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Cooperativas' ? 'active' : '' }}">Cooperativas (INAES)</a>
 </div>
 
 <div class="mb-3 btn-group flex-wrap">
@@ -45,9 +46,12 @@
     <a href="{{ $filterUrl(['estado' => 'convertido']) }}" class="btn btn-sm btn-outline-success {{ request('estado') === 'convertido' ? 'active' : '' }}">Convertidos</a>
 </div>
 <p class="small text-muted">
-    Las mutuales (INAES) no declaran sitio web en el registro — la columna "Contacto" infiere
-    la web a partir del dominio del email, así que puede fallar (dominio de un estudio contable
-    tercero, etc.). Las obras sociales (RNAS) sí declaran su web oficialmente.
+    Las mutuales y cooperativas (INAES) no declaran sitio web en el registro — la columna
+    "Contacto" infiere la web a partir del dominio del email, así que puede fallar (dominio de un
+    estudio contable tercero, etc.). Las obras sociales (RNAS) sí declaran su web oficialmente.
+    Entre las cooperativas hay algunas que son prestadoras directas de servicios médicos (no
+    administran un padrón de afiliados como una obra social/mutual) — revisar el nombre antes de
+    contactar si el fit no es obvio.
 </p>
 
 <div class="card shadow-sm">
@@ -79,7 +83,7 @@
                             <span class="font-weight-bold" title="{{ $p->nombre }}">{{ $p->nombre }}</span>
                         </div>
                         <div class="small text-muted text-truncate">
-                            {{ $p->fuente === 'RNAS-SSSalud' ? 'Obra social' : 'Mutual' }}
+                            {{ ['RNAS-SSSalud' => 'Obra social', 'INAES-Mutuales' => 'Mutual', 'INAES-Cooperativas' => 'Cooperativa'][$p->fuente] ?? $p->fuente }}
                             @if($p->localidad || $p->provincia)
                                 &middot; {{ $p->localidad }}{{ $p->localidad && $p->provincia ? ', ' : '' }}{{ $p->provincia }}
                             @endif
