@@ -119,6 +119,21 @@
                 </tr>
 
                 @if($p->email)
+                @php
+                    // Las cooperativas de salud (INAES) son un público más heterogéneo que RNAS/Mutuales:
+                    // parte administra un padrón de beneficiarios (mismo perfil de siempre) y parte son
+                    // prestadoras directas (cooperativas de trabajo médico/enfermería/farmacéutico) para las
+                    // que el pitch de "gestión de afiliados" no aplica igual. El asunto/mensaje cambia para
+                    // esa fuente, agregando una pregunta calificadora para que se auto-descarten solas las
+                    // que no administran un padrón propio, en vez de perder tiempo yendo y viniendo.
+                    $esCooperativa = $p->fuente === 'INAES-Cooperativas';
+                    $asuntoDefault = $esCooperativa
+                        ? 'SaludAR — gestión digital para cooperativas de salud'
+                        : 'SaludAR — gestión digital para obras sociales y mutuales';
+                    $mensajeDefault = $esCooperativa
+                        ? "Buenos días,\n\nSomos SaludAR. Ayudamos a mutuales, obras sociales y cooperativas de salud a digitalizar la gestión de su padrón de socios/beneficiarios, autorizaciones médicas y liquidaciones — sin instalar nada, sin depender de un equipo de IT propio.\n\nPodés ver cómo funciona en una demo online, con datos de prueba, sin necesidad de registrarte: https://saludar.com.ar/?p={$p->id}\n\nEsto aplica si tu cooperativa administra un padrón propio de beneficiarios con cobertura de salud (no solo presta el servicio médico en sí). Si te interesa conocerlo con más detalle, podemos coordinar una llamada breve.\n\nSaludos,\nEquipo SaludAR"
+                        : "Buenos días,\n\nSomos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones — sin instalar nada, sin depender de un equipo de IT propio.\n\nPodés ver cómo funciona en una demo online, con datos de prueba, sin necesidad de registrarte: https://saludar.com.ar/?p={$p->id}\n\nSi te interesa conocerlo con más detalle, podemos coordinar una llamada breve.\n\nSaludos,\nEquipo SaludAR";
+                @endphp
                 <div class="modal fade" id="modal-mail-{{ $p->id }}" tabindex="-1">
                     <div class="modal-dialog modal-lg">
                         <div class="modal-content">
@@ -132,20 +147,11 @@
                                     <div class="form-group">
                                         <label>Asunto</label>
                                         <input type="text" name="asunto" class="form-control" required
-                                               value="SaludAR — gestión digital para obras sociales y mutuales">
+                                               value="{{ $asuntoDefault }}">
                                     </div>
                                     <div class="form-group">
                                         <label>Mensaje</label>
-                                        <textarea name="mensaje" class="form-control" rows="8" required>Buenos días,
-
-Somos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones — sin instalar nada, sin depender de un equipo de IT propio.
-
-Podés ver cómo funciona en una demo online, con datos de prueba, sin necesidad de registrarte: https://saludar.com.ar/?p={{ $p->id }}
-
-Si te interesa conocerlo con más detalle, podemos coordinar una llamada breve.
-
-Saludos,
-Equipo SaludAR</textarea>
+                                        <textarea name="mensaje" class="form-control" rows="8" required>{{ $mensajeDefault }}</textarea>
                                     </div>
                                     <p class="small text-muted mb-0">Al enviar, este prospecto pasa a "Contactado" automáticamente (si todavía estaba "Sin contactar").</p>
                                 </div>
