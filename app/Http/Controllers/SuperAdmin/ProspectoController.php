@@ -30,11 +30,11 @@ class ProspectoController extends Controller
             $query->whereNotIn('estado', ['descartado', 'rebotado']);
         }
 
-        // Filtro para la búsqueda manual de contacto: entidades sin ningún dato para escribirles
-        // (ni email ni web declarados) — ver EnviarLoteProspectos y el hunt manual RNEMP.
+        // Filtro para la búsqueda manual de contacto: entidades sin email cargado (el cron solo
+        // manda a las que sí lo tienen). No se exige que falte también la web — si hay web, es más
+        // fácil de resolver a mano (sacar el email de ahí) que las que no tienen ni una pista.
         if ($request->boolean('sin_contacto')) {
-            $query->where(fn ($w) => $w->whereNull('email')->orWhere('email', ''))
-                  ->where(fn ($w) => $w->whereNull('web')->orWhere('web', ''));
+            $query->where(fn ($w) => $w->whereNull('email')->orWhere('email', ''));
         }
 
         $prospectos = $query->orderByRaw("FIELD(prioridad, 'A', 'B', 'C')")
@@ -50,7 +50,6 @@ class ProspectoController extends Controller
             'descartado'    => Prospecto::where('estado', 'descartado')->count(),
             'convertido'    => Prospecto::where('estado', 'convertido')->count(),
             'sin_contacto'  => Prospecto::where(fn ($w) => $w->whereNull('email')->orWhere('email', ''))
-                ->where(fn ($w) => $w->whereNull('web')->orWhere('web', ''))
                 ->whereNotIn('estado', ['descartado', 'rebotado'])
                 ->count(),
         ];

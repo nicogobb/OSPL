@@ -42,9 +42,9 @@
     <a href="{{ $filterUrl(['sin_contacto' => request()->boolean('sin_contacto') ? null : 1]) }}"
        class="btn btn-sm {{ request()->boolean('sin_contacto') ? 'btn-danger' : 'btn-outline-danger' }}">
         <i class="fa-solid fa-magnifying-glass fa-fw"></i>
-        Sin web ni email ({{ $conteos['sin_contacto'] }})
+        Sin email ({{ $conteos['sin_contacto'] }})
     </a>
-    <span class="small text-muted ml-1">— para buscarles contacto a mano</span>
+    <span class="small text-muted ml-1">— para buscarles el email a mano (tengan web declarada o no)</span>
 </div>
 
 <div class="mb-3 btn-group flex-wrap">
