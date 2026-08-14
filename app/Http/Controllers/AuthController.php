@@ -6,6 +6,7 @@ use App\Models\LandingVisit;
 use App\Models\Prospecto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -28,11 +29,15 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        $tenant = app('tenancy')->initialized() ? app('tenancy')->current()->slug : '(sin tenant)';
+
         if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']], $request->boolean('remember'))) {
             $request->session()->regenerate();
             $user = Auth::user();
             $user->last_login_at = now();
             $user->save();
+
+            Log::info("Login OK: tenant={$tenant} usuario={$user->username} ip={$request->ip()}");
 
             if ($user->FIRST === 'SI') {
                 return redirect()->route('password.change');
@@ -40,6 +45,8 @@ class AuthController extends Controller
 
             return redirect()->route($user->role . '.home');
         }
+
+        Log::info("Login fallido: tenant={$tenant} usuario={$credentials['username']} ip={$request->ip()}");
 
         return back()->withErrors([
             'username' => 'Usuario o contraseña incorrectos.',
