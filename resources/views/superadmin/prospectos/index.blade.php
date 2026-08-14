@@ -88,10 +88,9 @@
             </thead>
             <tbody>
                 @forelse($prospectos as $p)
-                <tr>
+                <tr class="prioridad-{{ strtolower($p->prioridad) }}" title="Prioridad {{ $p->prioridad }}">
                     <td class="align-middle">
                         <div class="text-truncate">
-                            <span class="badge badge-{{ ['A' => 'danger', 'B' => 'warning', 'C' => 'secondary'][$p->prioridad] ?? 'secondary' }} mr-1">{{ $p->prioridad }}</span>
                             <span class="font-weight-bold" title="{{ $p->nombre }}">{{ $p->nombre }}</span>
                         </div>
                         <div class="small text-muted text-truncate">
@@ -231,6 +230,14 @@
     .prospectos-table { table-layout: fixed; }
     .prospectos-table td, .prospectos-table th { vertical-align: middle; }
     .prospectos-table .text-truncate { max-width: 100%; }
+    /* Prioridad marcada con un borde de color en vez de una letra en el texto — así no se
+       mete en el medio cuando seleccionás el nombre/contacto para copiarlo. El borde va en el
+       primer <td>, no en el <tr>: con border-collapse:separate (default de las tablas) un
+       border puesto directo en <tr> no se pinta en la mayoría de los browsers. */
+    .prospectos-table tbody tr > td:first-child { border-left: 4px solid transparent; }
+    .prospectos-table tbody tr.prioridad-a > td:first-child { border-left-color: #dc3545; }
+    .prospectos-table tbody tr.prioridad-b > td:first-child { border-left-color: #ffc107; }
+    .prospectos-table tbody tr.prioridad-c > td:first-child { border-left-color: #adb5bd; }
 </style>
 
 @push('scripts')
