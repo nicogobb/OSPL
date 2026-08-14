@@ -13,7 +13,7 @@ class MonitorearSistema extends Command
     protected $description = 'Chequea salud del sitio (HTTP, disco, SSL, errores nuevos en el log) y avisa por mail si algo esta mal';
 
     private const STATE_FILE     = 'monitor/estado.json';
-    private const URL            = 'https://ospl.saludar.com.ar';
+    private const URL            = 'https://saludar.com.ar';
     private const DISK_LIMIT_PCT = 85;
     private const SSL_DIAS_MIN   = 14;
     private const COOLDOWN_MIN   = 60; // no repetir la misma alerta antes de esto
