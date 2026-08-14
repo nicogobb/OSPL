@@ -14,6 +14,9 @@ class VisitaController extends Controller
         $conteos = [
             'total' => LandingVisit::count(),
             'hoy'   => LandingVisit::whereDate('created_at', today())->count(),
+            // Regex en PHP (no en SQL) porque el volumen es chico y así queda una sola fuente de
+            // verdad para la heurística, compartida con la marca que se muestra por fila.
+            'escaneos' => LandingVisit::get()->filter->pareceEscaneoAutomatico()->count(),
         ];
 
         return view('superadmin.visitas.index', compact('visitas', 'conteos'));
