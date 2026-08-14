@@ -1,2 +1,12 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /autorizaciones
+Disallow: /auditoria
+Disallow: /saludmental
+Disallow: /liquidaciones
+Disallow: /recupero
+Disallow: /comun
+Disallow: /superadmin
+Disallow: /cambiar-contrasena
+
+Sitemap: https://saludar.com.ar/sitemap.xml

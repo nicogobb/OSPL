@@ -3,12 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://saludar.com.ar/">
     <title>SaludAR — Próximamente</title>
-    <meta name="description" content="SaludAR conectará obras sociales de Argentina para agilizar autorizaciones, validar afiliados y gestionar prestadores.">
-    <meta property="og:title" content="SaludAR — Próximamente">
-    <meta property="og:description" content="La plataforma de gestión para obras sociales de Argentina está en construcción.">
+    <meta name="description" content="SaludAR conectará obras sociales y mutuales de Argentina para agilizar autorizaciones, validar afiliados y gestionar prestadores.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://saludar.com.ar/">
+    <meta property="og:site_name" content="SaludAR">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="SaludAR — Próximamente">
+    <meta property="og:description" content="La plataforma de gestión para obras sociales y mutuales de Argentina está en construcción.">
+    <meta property="og:image" content="https://saludar.com.ar/img/hero-connectivity.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SaludAR — Próximamente">
+    <meta name="twitter:description" content="La plataforma de gestión para obras sociales y mutuales de Argentina está en construcción.">
+    <meta name="twitter:image" content="https://saludar.com.ar/img/hero-connectivity.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">

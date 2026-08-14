@@ -3,9 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#274156">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <title>SaludAR — Sistema de gestión para obras sociales</title>
-    <meta name="description" content="SaludAR digitaliza autorizaciones, auditoría, salud mental, liquidaciones y afiliados de tu obra social en una sola plataforma segura, sin instalaciones.">
+    <link rel="canonical" href="https://saludar.com.ar/">
+    <title>SaludAR — Gestión digital para obras sociales y mutuales</title>
+    <meta name="description" content="SaludAR digitaliza afiliados, autorizaciones, auditoría y liquidaciones de tu obra social o mutual en un solo sistema, sin instalar nada. Probá la demo gratis.">
+
+    {{-- Open Graph / Twitter Card — mismo texto que el <title>/description de arriba, para que el
+    preview del link en WhatsApp/LinkedIn (el que se manda en el mail a prospectos) y el resultado
+    de Google digan lo mismo. og:image reusa el hero (1200x800, ya publicado en /img). --}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://saludar.com.ar/">
+    <meta property="og:site_name" content="SaludAR">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="SaludAR — Gestión digital para obras sociales y mutuales">
+    <meta property="og:description" content="Digitalizá afiliados, autorizaciones, auditoría y liquidaciones de tu obra social o mutual en una sola plataforma, sin instalar nada.">
+    <meta property="og:image" content="https://saludar.com.ar/img/hero-connectivity.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="SaludAR — plataforma de gestión para obras sociales y mutuales">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SaludAR — Gestión digital para obras sociales y mutuales">
+    <meta name="twitter:description" content="Digitalizá afiliados, autorizaciones, auditoría y liquidaciones de tu obra social o mutual en una sola plataforma, sin instalar nada.">
+    <meta name="twitter:image" content="https://saludar.com.ar/img/hero-connectivity.jpg">
+
+    {{-- JSON-LD: solo datos verificables/visibles en la página (nombre, descripción, logo) — sin
+    rating ni pricing inventados, todavía no hay reviews reales ni precios publicados (ver
+    CLAUDE.md, sección "Pricing"). Agregar esos campos con datos falsos arriesga una acción manual
+    de Google contra rich results, no vale la pena. --}}
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Organization",
+        "name": "SaludAR",
+        "url": "https://saludar.com.ar/",
+        "logo": "https://saludar.com.ar/images/logo-mail.png",
+        "description": "Plataforma de gestión digital para obras sociales y mutuales en Argentina: afiliados, autorizaciones, auditoría, salud mental, liquidaciones y recupero.",
+        "areaServed": "AR",
+        "email": "contacto@saludar.com.ar"
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
