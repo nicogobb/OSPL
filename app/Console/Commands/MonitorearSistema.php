@@ -113,15 +113,22 @@ class MonitorearSistema extends Command
 
     private function buscarErroresNuevos(array &$estado): array
     {
-        $logPath = storage_path('logs/laravel.log');
+        // Con LOG_CHANNEL=daily (producción) el archivo es laravel-YYYY-MM-DD.log; con
+        // single/stack (local) es laravel.log a secas — antes esto asumía el nombre fijo y con
+        // "daily" configurado nunca encontraba el archivo, así que este chequeo nunca corrió.
+        $logPath = storage_path('logs/laravel-' . now()->format('Y-m-d') . '.log');
+        if (!file_exists($logPath)) {
+            $logPath = storage_path('logs/laravel.log');
+        }
         if (!file_exists($logPath)) {
             return [];
         }
 
         $tamanioActual = filesize($logPath);
-        $ultimaPos     = $estado['log']['pos'] ?? 0;
+        $mismoArchivo  = ($estado['log']['path'] ?? null) === $logPath;
+        $ultimaPos     = $mismoArchivo ? ($estado['log']['pos'] ?? 0) : 0;
 
-        // El log roto/rotado (mas chico que la ultima posicion) -> arrancar de cero
+        // El log roto/truncado (mas chico que la ultima posicion) -> arrancar de cero
         if ($tamanioActual < $ultimaPos) {
             $ultimaPos = 0;
         }
@@ -138,7 +145,8 @@ class MonitorearSistema extends Command
             fclose($handle);
         }
 
-        $estado['log']['pos'] = $tamanioActual;
+        $estado['log']['path'] = $logPath;
+        $estado['log']['pos']  = $tamanioActual;
 
         // Evitar mails gigantes si hay una tormenta de errores
         return array_slice($errores, 0, 10);
