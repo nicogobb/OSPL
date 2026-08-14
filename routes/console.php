@@ -23,9 +23,11 @@ Schedule::command('monitor:check')->everyFifteenMinutes();
 // ninguno hasta el primer cobro del ciclo siguiente).
 Schedule::command('subscriptions:sync')->everyThirtyMinutes();
 
-// Prospección: 1 mail cada 3 minutos = ~20/hora, en vez de tandas manuales en ráfaga — el burst
+// Prospección: 1 mail cada 2 minutos = ~30/hora, en vez de tandas manuales en ráfaga — el burst
 // del 2026-08-14 (50 mails de una) fue lo que gatilló el hold anti-abuso de Zoho en contacto@
-// (ver CLAUDE.md, sección "Email"). Solo en horario hábil de lunes a viernes: 9-19h Argentina =
-// 12-22h UTC (app.timezone es UTC, sin override — server y app corren en UTC, ver "between").
-// El comando tiene su propio backoff si Zoho vuelve a bloquear (ver EnviarLoteProspectos).
-Schedule::command('prospectos:enviar-lote')->everyThreeMinutes()->weekdays()->between('12:00', '22:00');
+// (ver CLAUDE.md, sección "Email"). Subido de 3 a 2 minutos el mismo día tras el primer prospecto
+// respondiendo (abrió el link de la demo) — sin señal de que el ritmo de 20/hora causara problema.
+// Solo en horario hábil de lunes a viernes: 9-19h Argentina = 12-22h UTC (app.timezone es UTC, sin
+// override — server y app corren en UTC, ver "between"). El comando tiene su propio backoff si
+// Zoho vuelve a bloquear (ver EnviarLoteProspectos).
+Schedule::command('prospectos:enviar-lote')->everyTwoMinutes()->weekdays()->between('12:00', '22:00');
