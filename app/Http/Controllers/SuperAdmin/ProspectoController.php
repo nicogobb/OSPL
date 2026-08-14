@@ -49,12 +49,18 @@ class ProspectoController extends Controller
     public function update(Request $request, Prospecto $prospecto)
     {
         $request->validate([
-            'estado' => 'required|in:'.implode(',', Prospecto::ESTADOS),
-            'notas'  => 'nullable|string|max:2000',
+            'estado'    => 'required|in:'.implode(',', Prospecto::ESTADOS),
+            'prioridad' => 'required|in:A,B,C',
+            'email'     => 'nullable|email|max:255',
+            'web'       => 'nullable|string|max:255',
+            'notas'     => 'nullable|string|max:2000',
         ]);
 
-        $prospecto->estado = $request->estado;
-        $prospecto->notas  = $request->notas;
+        $prospecto->estado    = $request->estado;
+        $prospecto->prioridad = $request->prioridad;
+        $prospecto->email     = $request->email;
+        $prospecto->web       = $request->web;
+        $prospecto->notas     = $request->notas;
 
         if ($request->estado !== 'sin_contactar' && !$prospecto->contactado_at) {
             $prospecto->contactado_at = now();

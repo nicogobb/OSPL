@@ -166,13 +166,31 @@
                                     <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
                                 </div>
                                 <div class="modal-body">
+                                    <div class="form-row">
+                                        <div class="form-group col-md-8">
+                                            <label>Estado</label>
+                                            <select name="estado" class="form-control">
+                                                @foreach(\App\Models\Prospecto::ESTADOS as $estado)
+                                                <option value="{{ $estado }}" @selected($p->estado === $estado)>{{ str_replace('_', ' ', ucfirst($estado)) }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label>Prioridad</label>
+                                            <select name="prioridad" class="form-control">
+                                                @foreach(['A', 'B', 'C'] as $prioridad)
+                                                <option value="{{ $prioridad }}" @selected($p->prioridad === $prioridad)>{{ $prioridad }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
                                     <div class="form-group">
-                                        <label>Estado</label>
-                                        <select name="estado" class="form-control">
-                                            @foreach(\App\Models\Prospecto::ESTADOS as $estado)
-                                            <option value="{{ $estado }}" @selected($p->estado === $estado)>{{ str_replace('_', ' ', ucfirst($estado)) }}</option>
-                                            @endforeach
-                                        </select>
+                                        <label>Email</label>
+                                        <input type="email" name="email" class="form-control" value="{{ $p->email }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Web</label>
+                                        <input type="text" name="web" class="form-control" value="{{ $p->web }}">
                                     </div>
                                     <div class="form-group">
                                         <label>Notas</label>
