@@ -90,7 +90,7 @@ class AutorizacionController extends Controller
 
         try {
             $destinatario = MailRouterService::resolverDestinatario($aut->DESTINO);
-            Mail::to($destinatario)->send(new AutorizacionCreada($aut, $afiliado));
+            Mail::mailer('smtp_noreply')->to($destinatario)->send(new AutorizacionCreada($aut, $afiliado));
         } catch (\Exception $e) {
             Log::error('Email error autorizacion #' . $aut->ID_DOCUMENTO . ': ' . $e->getMessage());
         }
@@ -152,7 +152,7 @@ class AutorizacionController extends Controller
         ]);
 
         try {
-            Mail::to($destinoEmail)->send(new \App\Mail\AutorizacionDerivada(
+            Mail::mailer('smtp_noreply')->to($destinoEmail)->send(new \App\Mail\AutorizacionDerivada(
                 $autorizacion, $afiliado, $tenantOrigen, $request->observaciones
             ));
         } catch (\Throwable $e) {

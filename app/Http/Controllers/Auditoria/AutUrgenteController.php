@@ -111,7 +111,7 @@ class AutUrgenteController extends Controller
         // y esta es la única invalidación de AutUrgente, no vale la pena generalizarlo por un
         // solo llamador más.
         try {
-            Mail::to(MailRouterService::resolverDestinatario($urgente->DESTINO))
+            Mail::mailer('smtp_noreply')->to(MailRouterService::resolverDestinatario($urgente->DESTINO))
                 ->send(new AutorizacionRechazada($urgente));
         } catch (\Exception $e) {
             Log::error('Email rechazo urgente #' . $urgente->ID_DOCUMENTO . ': ' . $e->getMessage());

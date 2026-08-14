@@ -31,7 +31,7 @@ class AutorizacionInvalidationService
         $this->records->log('AUTORIZACIONES', $autorizacion->ID_DOCUMENTO, $autorizacion->NRO_DOC, $autorizacion->ESTADO);
 
         try {
-            Mail::to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
+            Mail::mailer('smtp_noreply')->to(MailRouterService::resolverDestinatario($autorizacion->DESTINO))
                 ->send(new AutorizacionRechazada($autorizacion));
         } catch (\Exception $e) {
             Log::error('Email rechazo #' . $autorizacion->ID_DOCUMENTO . ': ' . $e->getMessage());

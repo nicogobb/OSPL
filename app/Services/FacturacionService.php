@@ -86,7 +86,7 @@ class FacturacionService
             ]);
 
             if ($pago->tusfacturas_pdf_url) {
-                Mail::to($pago->subscription->payer_email)->send(new FacturaGenerada($pago));
+                Mail::mailer('smtp_noreply')->to($pago->subscription->payer_email)->send(new FacturaGenerada($pago));
             }
         }
 
