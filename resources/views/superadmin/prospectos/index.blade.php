@@ -2,29 +2,47 @@
 @section('title', 'Prospectos')
 
 @section('content')
-<div class="mb-3 d-flex flex-wrap justify-content-between align-items-center">
-    <div>
-        <span class="text-muted small mr-2">{{ $conteos['total'] }} en total</span>
-        <span class="badge badge-secondary mr-1">{{ $conteos['sin_contactar'] }} sin contactar</span>
-        <span class="badge badge-info mr-1">{{ $conteos['contactado'] }} contactados</span>
-        <span class="badge badge-warning mr-1">{{ $conteos['en_conversacion'] }} en conversación</span>
-        <span class="badge badge-danger mr-1">{{ $conteos['rebotado'] }} rebotados</span>
-        <span class="badge badge-success">{{ $conteos['convertido'] }} convertidos</span>
-    </div>
+@php
+    // Compone el filtro que se clickea con los otros dos que ya estén activos (prioridad/fuente/estado
+    // conviven en la URL), en vez de pisarlos — así se pueden combinar (ej. Prioridad A + Contactado).
+    $filterUrl = fn (array $overrides) => route('superadmin.prospectos', array_filter(
+        array_merge(request()->only(['prioridad', 'fuente', 'estado']), $overrides),
+        fn ($v) => $v !== null && $v !== ''
+    ));
+@endphp
+
+<div class="mb-3">
+    <span class="text-muted small mr-2">{{ $conteos['total'] }} en total</span>
+    <span class="badge badge-secondary mr-1">{{ $conteos['sin_contactar'] }} sin contactar</span>
+    <span class="badge badge-info mr-1">{{ $conteos['contactado'] }} contactados</span>
+    <span class="badge badge-warning mr-1">{{ $conteos['en_conversacion'] }} en conversación</span>
+    <span class="badge badge-danger mr-1">{{ $conteos['rebotado'] }} rebotados</span>
+    <span class="badge badge-success">{{ $conteos['convertido'] }} convertidos</span>
+</div>
+
+<div class="mb-3 d-flex flex-wrap justify-content-end">
     <div class="btn-group">
-        <a href="{{ route('superadmin.prospectos') }}" class="btn btn-sm btn-outline-secondary {{ !request('prioridad') ? 'active' : '' }}">Todas</a>
-        <a href="{{ route('superadmin.prospectos', ['prioridad' => 'A']) }}" class="btn btn-sm btn-outline-danger {{ request('prioridad') === 'A' ? 'active' : '' }}">Prioridad A</a>
-        <a href="{{ route('superadmin.prospectos', ['prioridad' => 'B']) }}" class="btn btn-sm btn-outline-warning {{ request('prioridad') === 'B' ? 'active' : '' }}">Prioridad B</a>
-        <a href="{{ route('superadmin.prospectos', ['prioridad' => 'C']) }}" class="btn btn-sm btn-outline-secondary {{ request('prioridad') === 'C' ? 'active' : '' }}">Prioridad C</a>
-        <a href="{{ route('superadmin.prospectos', ['estado' => 'rebotado']) }}" class="btn btn-sm btn-outline-danger {{ request('estado') === 'rebotado' ? 'active' : '' }}">Rebotados</a>
-        <a href="{{ route('superadmin.prospectos', ['estado' => 'descartado']) }}" class="btn btn-sm btn-outline-secondary {{ request('estado') === 'descartado' ? 'active' : '' }}">Descartados</a>
+        <a href="{{ $filterUrl(['prioridad' => null]) }}" class="btn btn-sm btn-outline-secondary {{ !request('prioridad') ? 'active' : '' }}">Todas</a>
+        <a href="{{ $filterUrl(['prioridad' => 'A']) }}" class="btn btn-sm btn-outline-danger {{ request('prioridad') === 'A' ? 'active' : '' }}">Prioridad A</a>
+        <a href="{{ $filterUrl(['prioridad' => 'B']) }}" class="btn btn-sm btn-outline-warning {{ request('prioridad') === 'B' ? 'active' : '' }}">Prioridad B</a>
+        <a href="{{ $filterUrl(['prioridad' => 'C']) }}" class="btn btn-sm btn-outline-secondary {{ request('prioridad') === 'C' ? 'active' : '' }}">Prioridad C</a>
     </div>
 </div>
 
-<div class="mb-3 btn-group">
-    <a href="{{ route('superadmin.prospectos') }}" class="btn btn-sm btn-outline-dark {{ !request('fuente') ? 'active' : '' }}">Todas las fuentes</a>
-    <a href="{{ route('superadmin.prospectos', ['fuente' => 'RNAS-SSSalud']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNAS-SSSalud' ? 'active' : '' }}">Obras sociales (RNAS)</a>
-    <a href="{{ route('superadmin.prospectos', ['fuente' => 'INAES-Mutuales']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Mutuales' ? 'active' : '' }}">Mutuales (INAES)</a>
+<div class="mb-3 btn-group flex-wrap">
+    <a href="{{ $filterUrl(['fuente' => null]) }}" class="btn btn-sm btn-outline-dark {{ !request('fuente') ? 'active' : '' }}">Todas las fuentes</a>
+    <a href="{{ $filterUrl(['fuente' => 'RNAS-SSSalud']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNAS-SSSalud' ? 'active' : '' }}">Obras sociales (RNAS)</a>
+    <a href="{{ $filterUrl(['fuente' => 'INAES-Mutuales']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Mutuales' ? 'active' : '' }}">Mutuales (INAES)</a>
+</div>
+
+<div class="mb-3 btn-group flex-wrap">
+    <a href="{{ $filterUrl(['estado' => null]) }}" class="btn btn-sm btn-outline-secondary {{ !request('estado') ? 'active' : '' }}">Todos los estados</a>
+    <a href="{{ $filterUrl(['estado' => 'sin_contactar']) }}" class="btn btn-sm btn-outline-secondary {{ request('estado') === 'sin_contactar' ? 'active' : '' }}">Sin contactar</a>
+    <a href="{{ $filterUrl(['estado' => 'contactado']) }}" class="btn btn-sm btn-outline-info {{ request('estado') === 'contactado' ? 'active' : '' }}">Contactados</a>
+    <a href="{{ $filterUrl(['estado' => 'en_conversacion']) }}" class="btn btn-sm btn-outline-warning {{ request('estado') === 'en_conversacion' ? 'active' : '' }}">En conversación</a>
+    <a href="{{ $filterUrl(['estado' => 'rebotado']) }}" class="btn btn-sm btn-outline-danger {{ request('estado') === 'rebotado' ? 'active' : '' }}">Rebotados</a>
+    <a href="{{ $filterUrl(['estado' => 'descartado']) }}" class="btn btn-sm btn-outline-dark {{ request('estado') === 'descartado' ? 'active' : '' }}">Descartados</a>
+    <a href="{{ $filterUrl(['estado' => 'convertido']) }}" class="btn btn-sm btn-outline-success {{ request('estado') === 'convertido' ? 'active' : '' }}">Convertidos</a>
 </div>
 <p class="small text-muted">
     Las mutuales (INAES) no declaran sitio web en el registro — la columna "Contacto" infiere
