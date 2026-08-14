@@ -75,6 +75,21 @@ class EnviarLoteProspectos extends Command
             } catch (\Throwable $e) {
                 Log::error('Envío automático a prospecto #' . $prospecto->id . ': ' . $e->getMessage());
 
+                // "Invalid addresses" es un rechazo de formato de Symfony Mailer antes de tocar la
+                // red — un dato roto (típicamente una tilde en el local-part, que SMTP no admite
+                // sin SMTPUTF8), no un problema transitorio de Zoho. Si se trata igual que un fallo
+                // de conexión, el prospecto queda "sin_contactar" y el cron lo reintenta en cada
+                // corrida para siempre, generando alertas repetidas y pudiendo gatillar la pausa
+                // global por un dato malo ajeno a la reputación del dominio.
+                if (str_contains($e->getMessage(), 'Invalid addresses')) {
+                    $prospecto->estado = 'rebotado';
+                    $registro = now()->format('d/m/Y H:i') . ' — Email inválido, no se pudo enviar: ' . $e->getMessage();
+                    $prospecto->notas = trim($prospecto->notas . "\n" . $registro);
+                    $prospecto->save();
+                    $this->error("Email inválido #{$prospecto->id} ({$prospecto->email}) — marcado rebotado.");
+                    continue;
+                }
+
                 // Cache::increment() no sirve acá: el driver "database" no crea la key si todavía
                 // no existe (devuelve false en vez de arrancar en 1) — get+put explícito en su lugar.
                 $fallos = (int) Cache::get(self::CACHE_FALLOS, 0) + 1;
