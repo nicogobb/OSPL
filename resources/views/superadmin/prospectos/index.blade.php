@@ -34,6 +34,7 @@
     <a href="{{ $filterUrl(['fuente' => 'RNAS-SSSalud']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNAS-SSSalud' ? 'active' : '' }}">Obras sociales (RNAS)</a>
     <a href="{{ $filterUrl(['fuente' => 'INAES-Mutuales']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Mutuales' ? 'active' : '' }}">Mutuales (INAES)</a>
     <a href="{{ $filterUrl(['fuente' => 'INAES-Cooperativas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Cooperativas' ? 'active' : '' }}">Cooperativas (INAES)</a>
+    <a href="{{ $filterUrl(['fuente' => 'RNEMP-Prepagas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNEMP-Prepagas' ? 'active' : '' }}">Prepagas (RNEMP)</a>
 </div>
 
 <div class="mb-3 btn-group flex-wrap">
@@ -51,7 +52,8 @@
     estudio contable tercero, etc.). Las obras sociales (RNAS) sí declaran su web oficialmente.
     Entre las cooperativas hay algunas que son prestadoras directas de servicios médicos (no
     administran un padrón de afiliados como una obra social/mutual) — revisar el nombre antes de
-    contactar si el fit no es obvio.
+    contactar si el fit no es obvio. Las prepagas (RNEMP) son al revés: el padrón oficial trae
+    web pero no email — muchas van a aparecer sin "Mail" disponible, solo con teléfono.
 </p>
 
 <div class="card shadow-sm">
@@ -83,7 +85,7 @@
                             <span class="font-weight-bold" title="{{ $p->nombre }}">{{ $p->nombre }}</span>
                         </div>
                         <div class="small text-muted text-truncate">
-                            {{ ['RNAS-SSSalud' => 'Obra social', 'INAES-Mutuales' => 'Mutual', 'INAES-Cooperativas' => 'Cooperativa'][$p->fuente] ?? $p->fuente }}
+                            {{ ['RNAS-SSSalud' => 'Obra social', 'INAES-Mutuales' => 'Mutual', 'INAES-Cooperativas' => 'Cooperativa', 'RNEMP-Prepagas' => 'Prepaga'][$p->fuente] ?? $p->fuente }}
                             @if($p->localidad || $p->provincia)
                                 &middot; {{ $p->localidad }}{{ $p->localidad && $p->provincia ? ', ' : '' }}{{ $p->provincia }}
                             @endif
