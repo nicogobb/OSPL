@@ -6,7 +6,7 @@
     // Compone el filtro que se clickea con los otros dos que ya estén activos (prioridad/fuente/estado
     // conviven en la URL), en vez de pisarlos — así se pueden combinar (ej. Prioridad A + Contactado).
     $filterUrl = fn (array $overrides) => route('superadmin.prospectos', array_filter(
-        array_merge(request()->only(['prioridad', 'fuente', 'estado']), $overrides),
+        array_merge(request()->only(['prioridad', 'fuente', 'estado', 'sin_contacto']), $overrides),
         fn ($v) => $v !== null && $v !== ''
     ));
 @endphp
@@ -35,6 +35,15 @@
     <a href="{{ $filterUrl(['fuente' => 'INAES-Mutuales']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Mutuales' ? 'active' : '' }}">Mutuales (INAES)</a>
     <a href="{{ $filterUrl(['fuente' => 'INAES-Cooperativas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Cooperativas' ? 'active' : '' }}">Cooperativas (INAES)</a>
     <a href="{{ $filterUrl(['fuente' => 'RNEMP-Prepagas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNEMP-Prepagas' ? 'active' : '' }}">Prepagas (RNEMP)</a>
+</div>
+
+<div class="mb-3">
+    <a href="{{ $filterUrl(['sin_contacto' => request()->boolean('sin_contacto') ? null : 1]) }}"
+       class="btn btn-sm {{ request()->boolean('sin_contacto') ? 'btn-danger' : 'btn-outline-danger' }}">
+        <i class="fa-solid fa-magnifying-glass fa-fw"></i>
+        Sin web ni email ({{ $conteos['sin_contacto'] }})
+    </a>
+    <span class="small text-muted ml-1">— para buscarles contacto a mano</span>
 </div>
 
 <div class="mb-3 btn-group flex-wrap">
