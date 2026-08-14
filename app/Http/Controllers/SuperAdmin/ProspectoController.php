@@ -47,6 +47,7 @@ class ProspectoController extends Controller
             'contactado'    => Prospecto::where('estado', 'contactado')->count(),
             'en_conversacion' => Prospecto::where('estado', 'en_conversacion')->count(),
             'rebotado'      => Prospecto::where('estado', 'rebotado')->count(),
+            'descartado'    => Prospecto::where('estado', 'descartado')->count(),
             'convertido'    => Prospecto::where('estado', 'convertido')->count(),
             'sin_contacto'  => Prospecto::where(fn ($w) => $w->whereNull('email')->orWhere('email', ''))
                 ->where(fn ($w) => $w->whereNull('web')->orWhere('web', ''))

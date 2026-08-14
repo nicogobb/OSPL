@@ -17,6 +17,7 @@
     <span class="badge badge-info mr-1">{{ $conteos['contactado'] }} contactados</span>
     <span class="badge badge-warning mr-1">{{ $conteos['en_conversacion'] }} en conversación</span>
     <span class="badge badge-danger mr-1">{{ $conteos['rebotado'] }} rebotados</span>
+    <span class="badge badge-dark mr-1">{{ $conteos['descartado'] }} descartados</span>
     <span class="badge badge-success">{{ $conteos['convertido'] }} convertidos</span>
 </div>
 
