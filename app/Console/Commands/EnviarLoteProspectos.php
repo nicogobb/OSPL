@@ -55,7 +55,14 @@ class EnviarLoteProspectos extends Command
             return 0;
         }
 
-        foreach ($prospectos as $prospecto) {
+        foreach ($prospectos as $i => $prospecto) {
+            // Con --cantidad > 1 (ver routes/console.php) esto manda varios mails en una sola
+            // corrida del cron — sin este espaciado saldrían pegados uno detrás del otro, la
+            // misma ráfaga que gatilló el hold de Zoho el 2026-08-14, solo que más chica.
+            if ($i > 0 && !$dryRun) {
+                sleep(90);
+            }
+
             [$asunto, $mensaje] = $prospecto->asuntoYMensajeDefault();
 
             if ($dryRun) {

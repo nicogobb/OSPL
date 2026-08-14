@@ -23,11 +23,14 @@ Schedule::command('monitor:check')->everyFifteenMinutes();
 // ninguno hasta el primer cobro del ciclo siguiente).
 Schedule::command('subscriptions:sync')->everyThirtyMinutes();
 
-// Prospección: 1 mail cada 2 minutos = ~30/hora, en vez de tandas manuales en ráfaga — el burst
-// del 2026-08-14 (50 mails de una) fue lo que gatilló el hold anti-abuso de Zoho en contacto@
-// (ver CLAUDE.md, sección "Email"). Subido de 3 a 2 minutos el mismo día tras el primer prospecto
-// respondiendo (abrió el link de la demo) — sin señal de que el ritmo de 20/hora causara problema.
+// Prospección: ~40/hora (2 mails cada 3 minutos, espaciados 90s entre sí dentro del comando —
+// ver EnviarLoteProspectos), en vez de tandas manuales en ráfaga — el burst del 2026-08-14 (50
+// mails de una) fue lo que gatilló el hold anti-abuso de Zoho en contacto@ (ver CLAUDE.md,
+// sección "Email"). Historial de ritmo el mismo día: 20/hora -> 30/hora -> 40/hora, subiendo de
+// a poco mientras no haya fallos (113 mandados sin problema a 30/hora antes de este último salto).
+// No hay Schedule::everyNinetySeconds() en Laravel (el mínimo salto entre everyMinute=60/h y
+// everyTwoMinutes=30/h), por eso 2 por tick en vez de 1 cada 90s exactos.
 // Solo en horario hábil de lunes a viernes: 9-19h Argentina = 12-22h UTC (app.timezone es UTC, sin
 // override — server y app corren en UTC, ver "between"). El comando tiene su propio backoff si
 // Zoho vuelve a bloquear (ver EnviarLoteProspectos).
-Schedule::command('prospectos:enviar-lote')->everyTwoMinutes()->weekdays()->between('12:00', '22:00');
+Schedule::command('prospectos:enviar-lote --cantidad=2')->everyThreeMinutes()->weekdays()->between('12:00', '22:00');
