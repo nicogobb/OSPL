@@ -8,6 +8,7 @@
         <span class="badge badge-secondary mr-1">{{ $conteos['sin_contactar'] }} sin contactar</span>
         <span class="badge badge-info mr-1">{{ $conteos['contactado'] }} contactados</span>
         <span class="badge badge-warning mr-1">{{ $conteos['en_conversacion'] }} en conversación</span>
+        <span class="badge badge-danger mr-1">{{ $conteos['rebotado'] }} rebotados</span>
         <span class="badge badge-success">{{ $conteos['convertido'] }} convertidos</span>
     </div>
     <div class="btn-group">
@@ -15,6 +16,7 @@
         <a href="{{ route('superadmin.prospectos', ['prioridad' => 'A']) }}" class="btn btn-sm btn-outline-danger {{ request('prioridad') === 'A' ? 'active' : '' }}">Prioridad A</a>
         <a href="{{ route('superadmin.prospectos', ['prioridad' => 'B']) }}" class="btn btn-sm btn-outline-warning {{ request('prioridad') === 'B' ? 'active' : '' }}">Prioridad B</a>
         <a href="{{ route('superadmin.prospectos', ['prioridad' => 'C']) }}" class="btn btn-sm btn-outline-secondary {{ request('prioridad') === 'C' ? 'active' : '' }}">Prioridad C</a>
+        <a href="{{ route('superadmin.prospectos', ['estado' => 'rebotado']) }}" class="btn btn-sm btn-outline-danger {{ request('estado') === 'rebotado' ? 'active' : '' }}">Rebotados</a>
         <a href="{{ route('superadmin.prospectos', ['estado' => 'descartado']) }}" class="btn btn-sm btn-outline-secondary {{ request('estado') === 'descartado' ? 'active' : '' }}">Descartados</a>
     </div>
 </div>
@@ -73,7 +75,7 @@
                     </td>
                     <td class="align-middle small text-muted text-truncate" title="{{ $p->motivo }}">{{ $p->motivo ?: '—' }}</td>
                     <td class="align-middle">
-                        <span class="badge badge-{{ ['sin_contactar' => 'secondary', 'contactado' => 'info', 'en_conversacion' => 'warning', 'descartado' => 'dark', 'convertido' => 'success'][$p->estado] ?? 'secondary' }}">
+                        <span class="badge badge-{{ ['sin_contactar' => 'secondary', 'contactado' => 'info', 'en_conversacion' => 'warning', 'rebotado' => 'danger', 'descartado' => 'dark', 'convertido' => 'success'][$p->estado] ?? 'secondary' }}">
                             {{ str_replace('_', ' ', ucfirst($p->estado)) }}
                         </span>
                         @if($p->notas)

@@ -26,8 +26,8 @@ class ProspectoController extends Controller
         if ($request->filled('estado')) {
             $query->where('estado', $request->estado);
         } else {
-            // Por defecto no mostrar los descartados, para no ensuciar la vista de trabajo diaria.
-            $query->where('estado', '!=', 'descartado');
+            // Por defecto no mostrar descartados ni rebotados, para no ensuciar la vista de trabajo diaria.
+            $query->whereNotIn('estado', ['descartado', 'rebotado']);
         }
 
         $prospectos = $query->orderByRaw("FIELD(prioridad, 'A', 'B', 'C')")
@@ -39,6 +39,7 @@ class ProspectoController extends Controller
             'sin_contactar' => Prospecto::where('estado', 'sin_contactar')->count(),
             'contactado'    => Prospecto::where('estado', 'contactado')->count(),
             'en_conversacion' => Prospecto::where('estado', 'en_conversacion')->count(),
+            'rebotado'      => Prospecto::where('estado', 'rebotado')->count(),
             'convertido'    => Prospecto::where('estado', 'convertido')->count(),
         ];
 

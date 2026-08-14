@@ -9,7 +9,7 @@ class Prospecto extends Model
     protected $connection = 'landlord';
     protected $table      = 'prospectos';
 
-    public const ESTADOS = ['sin_contactar', 'contactado', 'en_conversacion', 'descartado', 'convertido'];
+    public const ESTADOS = ['sin_contactar', 'contactado', 'en_conversacion', 'rebotado', 'descartado', 'convertido'];
 
     protected $fillable = [
         'fuente_id', 'fuente', 'nombre', 'provincia', 'localidad', 'telefono', 'email', 'web',
