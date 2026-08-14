@@ -101,13 +101,13 @@
                                     </div>
                                     <div class="form-group">
                                         <label>Mensaje</label>
-                                        <textarea name="mensaje" class="form-control" rows="8" required>Hola,
+                                        <textarea name="mensaje" class="form-control" rows="8" required>Buenos días,
 
-Somos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones, sin instalar nada ni depender de un equipo de IT propio.
+Somos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones — sin instalar nada, sin depender de un equipo de IT propio.
 
-Podés conocernos acá: https://saludar.com.ar/?p={{ $p->id }} (hay una demo con datos de prueba para explorar).
+Podés ver cómo funciona en una demo online, con datos de prueba, sin necesidad de registrarte: https://saludar.com.ar/?p={{ $p->id }}
 
-Si te interesa verlo con más detalle, podemos organizar una llamada.
+Si te interesa conocerlo con más detalle, podemos coordinar una llamada breve.
 
 Saludos,
 Equipo SaludAR</textarea>
