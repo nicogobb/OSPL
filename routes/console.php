@@ -30,7 +30,8 @@ Schedule::command('subscriptions:sync')->everyThirtyMinutes();
 // a poco mientras no haya fallos (113 mandados sin problema a 30/hora antes de este último salto).
 // No hay Schedule::everyNinetySeconds() en Laravel (el mínimo salto entre everyMinute=60/h y
 // everyTwoMinutes=30/h), por eso 2 por tick en vez de 1 cada 90s exactos.
-// Solo en horario hábil de lunes a viernes: 9-19h Argentina = 12-22h UTC (app.timezone es UTC, sin
-// override — server y app corren en UTC, ver "between"). El comando tiene su propio backoff si
-// Zoho vuelve a bloquear (ver EnviarLoteProspectos).
-Schedule::command('prospectos:enviar-lote --cantidad=2')->everyThreeMinutes()->weekdays()->between('12:00', '22:00');
+// Solo en horario hábil de lunes a viernes: 9-19h Argentina (app.timezone = America/Argentina/Buenos_Aires
+// desde el 2026-08-15 — antes esto estaba en "12:00"-"22:00" para compensar que la app corría en
+// UTC; si se vuelve a tocar el timezone global, hay que reajustar esta ventana también). El
+// comando tiene su propio backoff si Zoho vuelve a bloquear (ver EnviarLoteProspectos).
+Schedule::command('prospectos:enviar-lote --cantidad=2')->everyThreeMinutes()->weekdays()->between('09:00', '19:00');

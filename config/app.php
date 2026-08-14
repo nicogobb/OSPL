@@ -65,7 +65,10 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // SaludAR opera solo en Argentina — las fechas de negocio del sistema legacy (FECHA_CARGA,
+    // FECHA_AUTORIZADO, etc.) y los horarios de los mails/cron deben calcularse en hora local, no
+    // en UTC (una autorización cargada a las 22:30 ART caía en el día siguiente con UTC).
+    'timezone' => 'America/Argentina/Buenos_Aires',
 
     /*
     |--------------------------------------------------------------------------
