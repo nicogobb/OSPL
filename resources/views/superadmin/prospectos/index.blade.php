@@ -32,14 +32,19 @@
 
 <div class="card shadow-sm">
     <div class="card-body p-0">
-        <table class="table table-hover mb-0">
+        <div class="table-responsive">
+        <table class="table table-hover mb-0 prospectos-table" id="tablaProspectos">
+            <colgroup>
+                <col style="width: 28%;">
+                <col style="width: 23%;">
+                <col style="width: 21%;">
+                <col style="width: 18%;">
+                <col style="width: 64px;">
+            </colgroup>
             <thead>
                 <tr>
-                    <th></th>
                     <th>Entidad</th>
-                    <th>Fuente</th>
                     <th>Contacto</th>
-                    <th>Ubicación</th>
                     <th>Motivo</th>
                     <th>Estado</th>
                     <th></th>
@@ -48,36 +53,42 @@
             <tbody>
                 @forelse($prospectos as $p)
                 <tr>
-                    <td>
-                        <span class="badge badge-{{ ['A' => 'danger', 'B' => 'warning', 'C' => 'secondary'][$p->prioridad] ?? 'secondary' }}">{{ $p->prioridad }}</span>
+                    <td class="align-middle">
+                        <div class="text-truncate">
+                            <span class="badge badge-{{ ['A' => 'danger', 'B' => 'warning', 'C' => 'secondary'][$p->prioridad] ?? 'secondary' }} mr-1">{{ $p->prioridad }}</span>
+                            <span class="font-weight-bold" title="{{ $p->nombre }}">{{ $p->nombre }}</span>
+                        </div>
+                        <div class="small text-muted text-truncate">
+                            {{ $p->fuente === 'RNAS-SSSalud' ? 'Obra social' : 'Mutual' }}
+                            @if($p->localidad || $p->provincia)
+                                &middot; {{ $p->localidad }}{{ $p->localidad && $p->provincia ? ', ' : '' }}{{ $p->provincia }}
+                            @endif
+                        </div>
                     </td>
-                    <td class="font-weight-bold">{{ $p->nombre }}</td>
-                    <td class="small text-muted">{{ $p->fuente === 'RNAS-SSSalud' ? 'Obra social' : 'Mutual' }}</td>
-                    <td class="small">
-                        @if($p->email)<div><a href="mailto:{{ $p->email }}">{{ $p->email }}</a></div>@endif
-                        @if($p->telefono)<div class="text-muted">{{ $p->telefono }}</div>@endif
-                        @if($p->web)<div><a href="https://{{ preg_replace('#^https?://#', '', $p->web) }}" target="_blank" rel="noopener">{{ $p->web }}</a></div>@endif
-                        @if(!$p->email && !$p->telefono && !$p->web)<span class="text-muted">—</span>@endif
+                    <td class="align-middle small">
+                        @if($p->email)<div class="text-truncate" title="{{ $p->email }}"><i class="fa-solid fa-envelope fa-fw text-muted"></i> <a href="mailto:{{ $p->email }}">{{ $p->email }}</a></div>@endif
+                        @if($p->telefono)<div class="text-truncate text-muted" title="{{ $p->telefono }}"><i class="fa-solid fa-phone fa-fw"></i> {{ $p->telefono }}</div>@endif
+                        @if($p->web)<div class="text-truncate" title="{{ $p->web }}"><i class="fa-solid fa-globe fa-fw text-muted"></i> <a href="https://{{ preg_replace('#^https?://#', '', $p->web) }}" target="_blank" rel="noopener">{{ preg_replace('#^https?://#', '', $p->web) }}</a></div>@endif
+                        @if(!$p->email && !$p->telefono && !$p->web)<span class="text-muted">&mdash;</span>@endif
                     </td>
-                    <td class="small text-muted">{{ $p->localidad }}{{ $p->localidad && $p->provincia ? ', ' : '' }}{{ $p->provincia }}</td>
-                    <td class="small text-muted" style="max-width: 260px;">{{ $p->motivo }}</td>
-                    <td>
+                    <td class="align-middle small text-muted text-truncate" title="{{ $p->motivo }}">{{ $p->motivo ?: '—' }}</td>
+                    <td class="align-middle">
                         <span class="badge badge-{{ ['sin_contactar' => 'secondary', 'contactado' => 'info', 'en_conversacion' => 'warning', 'descartado' => 'dark', 'convertido' => 'success'][$p->estado] ?? 'secondary' }}">
                             {{ str_replace('_', ' ', ucfirst($p->estado)) }}
                         </span>
                         @if($p->notas)
-                        <div class="small text-muted mt-1" style="max-width: 220px; white-space: pre-wrap;">{{ $p->notas }}</div>
+                        <div class="small text-muted text-truncate mt-1" title="{{ $p->notas }}">{{ \Illuminate\Support\Str::of($p->notas)->trim()->afterLast("\n") }}</div>
                         @endif
                     </td>
-                    <td>
-                        <div class="d-flex" style="gap:6px;">
+                    <td class="align-middle">
+                        <div class="d-flex" style="gap:4px;">
                             @if($p->email)
-                            <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#modal-mail-{{ $p->id }}">
-                                <i class="fa-solid fa-envelope"></i> Mail
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#modal-mail-{{ $p->id }}" title="Enviar mail">
+                                <i class="fa-solid fa-envelope fa-fw"></i>
                             </button>
                             @endif
-                            <button type="button" class="btn btn-sm btn-za" data-toggle="modal" data-target="#modal-prospecto-{{ $p->id }}">
-                                Actualizar
+                            <button type="button" class="btn btn-sm btn-za" data-toggle="modal" data-target="#modal-prospecto-{{ $p->id }}" title="Actualizar estado">
+                                <i class="fa-solid fa-pen-to-square fa-fw"></i>
                             </button>
                         </div>
                     </td>
@@ -160,10 +171,29 @@ Equipo SaludAR</textarea>
                     </div>
                 </div>
                 @empty
-                <tr><td colspan="8" class="text-center text-muted py-4">No hay prospectos con este filtro.</td></tr>
+                <tr><td colspan="5" class="text-center text-muted py-4">No hay prospectos con este filtro.</td></tr>
                 @endforelse
             </tbody>
         </table>
+        </div>
     </div>
 </div>
+
+<style>
+    .prospectos-table { table-layout: fixed; }
+    .prospectos-table td, .prospectos-table th { vertical-align: middle; }
+    .prospectos-table .text-truncate { max-width: 100%; }
+</style>
+
+@push('scripts')
+<script>
+initDT('#tablaProspectos', {
+    order: [],
+    responsive: false,
+    columnDefs: [
+        { orderable: false, targets: [1, 4] }
+    ]
+});
+</script>
+@endpush
 @endsection

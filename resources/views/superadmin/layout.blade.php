@@ -6,7 +6,9 @@
     <title>SaludAR Admin — @yield('title', 'Panel')</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap4.min.css">
     <style>
         :root { --za-dark: #0f172a; --za-mid: #1e293b; --za-accent: #6366f1; --za-accent-hover: #4f46e5; }
         body { background: #f1f5f9; font-family: 'Segoe UI', sans-serif; }
@@ -44,6 +46,7 @@
         .btn-za { background: var(--za-accent); border-color: var(--za-accent); color: #fff; }
         .btn-za:hover { background: var(--za-accent-hover); border-color: var(--za-accent-hover); color: #fff; }
     </style>
+    @stack('styles')
 </head>
 <body>
 
@@ -103,5 +106,31 @@
 
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+$.fn.dataTable.ext.errMode = 'none';
+$.extend(true, $.fn.dataTable.defaults, {
+    language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+    pageLength: 25
+});
+
+window.initDT = function(selector, opts) {
+    const $t = $(selector);
+    if (!$t.length) return null;
+    const headCols = $t.find('thead tr:first th, thead tr:first td').length;
+    const firstRow = $t.find('tbody tr:first');
+    const bodyCols = firstRow.length ? firstRow.find('td').length : headCols;
+    if (headCols !== bodyCols) return null;
+    try {
+        return $t.DataTable(Object.assign({ order: [[0, 'desc']], responsive: true }, opts || {}));
+    } catch(e) { return null; }
+};
+</script>
+
+@stack('scripts')
 </body>
 </html>
