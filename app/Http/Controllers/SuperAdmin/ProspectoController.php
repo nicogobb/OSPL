@@ -37,6 +37,13 @@ class ProspectoController extends Controller
             $query->where(fn ($w) => $w->whereNull('email')->orWhere('email', ''));
         }
 
+        // Filtro para los que no tienen email pero sí un formulario de contacto detectado
+        // (ver detectar_formularios.py en ~/Desktop/prospeccion-obras-sociales) — se guarda como
+        // texto en notas, no hay columna propia, así que se busca por el texto fijo de la nota.
+        if ($request->boolean('con_formulario')) {
+            $query->where('notas', 'like', '%formulario de contacto en%');
+        }
+
         $prospectos = $query->orderByRaw("FIELD(prioridad, 'A', 'B', 'C')")
             ->orderBy('nombre')
             ->get();
@@ -50,6 +57,9 @@ class ProspectoController extends Controller
             'descartado'    => Prospecto::where('estado', 'descartado')->count(),
             'convertido'    => Prospecto::where('estado', 'convertido')->count(),
             'sin_contacto'  => Prospecto::where(fn ($w) => $w->whereNull('email')->orWhere('email', ''))
+                ->whereNotIn('estado', ['descartado', 'rebotado'])
+                ->count(),
+            'con_formulario' => Prospecto::where('notas', 'like', '%formulario de contacto en%')
                 ->whereNotIn('estado', ['descartado', 'rebotado'])
                 ->count(),
         ];

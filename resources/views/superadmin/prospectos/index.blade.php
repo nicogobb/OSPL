@@ -6,7 +6,7 @@
     // Compone el filtro que se clickea con los otros dos que ya estén activos (prioridad/fuente/estado
     // conviven en la URL), en vez de pisarlos — así se pueden combinar (ej. Prioridad A + Contactado).
     $filterUrl = fn (array $overrides) => route('superadmin.prospectos', array_filter(
-        array_merge(request()->only(['prioridad', 'fuente', 'estado', 'sin_contacto']), $overrides),
+        array_merge(request()->only(['prioridad', 'fuente', 'estado', 'sin_contacto', 'con_formulario']), $overrides),
         fn ($v) => $v !== null && $v !== ''
     ));
 @endphp
@@ -45,6 +45,12 @@
         Sin email ({{ $conteos['sin_contacto'] }})
     </a>
     <span class="small text-muted ml-1">— para buscarles el email a mano (tengan web declarada o no)</span>
+    <a href="{{ $filterUrl(['con_formulario' => request()->boolean('con_formulario') ? null : 1]) }}"
+       class="btn btn-sm ml-2 {{ request()->boolean('con_formulario') ? 'btn-info' : 'btn-outline-info' }}">
+        <i class="fa-solid fa-file-lines fa-fw"></i>
+        Con formulario de contacto ({{ $conteos['con_formulario'] }})
+    </a>
+    <span class="small text-muted ml-1">— sin email, pero se les puede escribir por el formulario del sitio</span>
 </div>
 
 <div class="mb-3 btn-group flex-wrap">
@@ -88,6 +94,9 @@
             </thead>
             <tbody>
                 @forelse($prospectos as $p)
+                @php
+                    [$asuntoDefault, $mensajeDefault] = $p->asuntoYMensajeDefault();
+                @endphp
                 <tr class="prioridad-{{ strtolower($p->prioridad) }}" title="Prioridad {{ $p->prioridad }}">
                     <td class="align-middle">
                         <div class="text-truncate">
@@ -122,17 +131,20 @@
                                 <i class="fa-solid fa-envelope fa-fw"></i>
                             </button>
                             @endif
+                            <button type="button" class="btn btn-sm btn-outline-secondary btn-copiar-mensaje" data-mensaje-id="mensaje-copiar-{{ $p->id }}" title="Copiar asunto + mensaje (para pegar en un formulario de contacto, por ejemplo)">
+                                <i class="fa-solid fa-copy fa-fw"></i>
+                            </button>
                             <button type="button" class="btn btn-sm btn-za" data-toggle="modal" data-target="#modal-prospecto-{{ $p->id }}" title="Actualizar estado">
                                 <i class="fa-solid fa-pen-to-square fa-fw"></i>
                             </button>
                         </div>
+                        <textarea id="mensaje-copiar-{{ $p->id }}" class="d-none">{{ $asuntoDefault }}
+
+{{ $mensajeDefault }}</textarea>
                     </td>
                 </tr>
 
                 @if($p->email)
-                @php
-                    [$asuntoDefault, $mensajeDefault] = $p->asuntoYMensajeDefault();
-                @endphp
                 <div class="modal fade" id="modal-mail-{{ $p->id }}" tabindex="-1">
                     <div class="modal-dialog modal-lg">
                         <div class="modal-content">
@@ -248,6 +260,20 @@ initDT('#tablaProspectos', {
     columnDefs: [
         { orderable: false, targets: [1, 4] }
     ]
+});
+
+// Copia asunto + mensaje al portapapeles — pensado para pegar a mano en el formulario de
+// contacto de un sitio cuando el prospecto no tiene email cargado.
+document.querySelectorAll('.btn-copiar-mensaje').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var texto = document.getElementById(btn.dataset.mensajeId).value;
+        navigator.clipboard.writeText(texto).then(function () {
+            var icono = btn.querySelector('i');
+            var claseOriginal = icono.className;
+            icono.className = 'fa-solid fa-check fa-fw text-success';
+            setTimeout(function () { icono.className = claseOriginal; }, 1500);
+        });
+    });
 });
 </script>
 @endpush
