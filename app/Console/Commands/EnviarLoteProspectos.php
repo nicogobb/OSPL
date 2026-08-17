@@ -75,13 +75,18 @@ class EnviarLoteProspectos extends Command
             } catch (\Throwable $e) {
                 Log::error('Envío automático a prospecto #' . $prospecto->id . ': ' . $e->getMessage());
 
-                // "Invalid addresses" es un rechazo de formato de Symfony Mailer antes de tocar la
-                // red — un dato roto (típicamente una tilde en el local-part, que SMTP no admite
-                // sin SMTPUTF8), no un problema transitorio de Zoho. Si se trata igual que un fallo
-                // de conexión, el prospecto queda "sin_contactar" y el cron lo reintenta en cada
-                // corrida para siempre, generando alertas repetidas y pudiendo gatillar la pausa
-                // global por un dato malo ajeno a la reputación del dominio.
-                if (str_contains($e->getMessage(), 'Invalid addresses')) {
+                // Rechazos de formato de Symfony Mailer/Mime antes de tocar la red — un dato roto
+                // (típicamente una tilde en el local-part, que SMTP no admite sin SMTPUTF8, o un
+                // espacio/punto final metido por error de carga), no un problema transitorio de
+                // Zoho. Dos excepciones distintas caen acá: SmtpTransport tira "Invalid addresses"
+                // (non-ASCII local-part) y Symfony\Mime\Address tira RfcComplianceException con
+                // "does not comply with addr-spec of RFC 2822" (formato inválido en general, ej.
+                // #885 el 2026-08-17: "ostig@impsat 1.com.ar."). Si se trata cualquiera de las dos
+                // igual que un fallo de conexión, el prospecto queda "sin_contactar" y el cron lo
+                // reintenta en cada corrida para siempre, generando alertas repetidas y pudiendo
+                // gatillar la pausa global por un dato malo ajeno a la reputación del dominio.
+                if ($e instanceof \Symfony\Component\Mime\Exception\RfcComplianceException
+                    || str_contains($e->getMessage(), 'Invalid addresses')) {
                     $prospecto->estado = 'rebotado';
                     $registro = now()->format('d/m/Y H:i') . ' — Email inválido, no se pudo enviar: ' . $e->getMessage();
                     $prospecto->notas = trim($prospecto->notas . "\n" . $registro);
