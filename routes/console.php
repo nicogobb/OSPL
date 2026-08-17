@@ -35,3 +35,23 @@ Schedule::command('subscriptions:sync')->everyThirtyMinutes();
 // UTC; si se vuelve a tocar el timezone global, hay que reajustar esta ventana también). El
 // comando tiene su propio backoff si Zoho vuelve a bloquear (ver EnviarLoteProspectos).
 Schedule::command('prospectos:enviar-lote --cantidad=2')->everyThreeMinutes()->weekdays()->between('09:00', '19:00');
+
+// Seguimiento: a quien visitó la demo (link ?p={id} del primer mail) pero nunca se logueó, a los
+// 3 días le mandamos un segundo mail con las credenciales puestas directo en el cuerpo — la
+// hipótesis del 2026-08-17 es que el cuello de botella no es conseguir visitas (33 visitas sobre
+// 548 mails, ~6%, razonable para mail frío) sino que quien entra a la landing no llega a probar
+// el sistema (0 logins registrados en todo agosto). Ritmo bajo (1 cada 10 min, ~6/hora en el
+// horario hábil) porque comparte cupo de reputación con el envío inicial de arriba — ambos pegan
+// contra el mismo contacto@saludar.com.ar y comparten el mismo backoff por fallos (ver
+// EnviarSeguimientoProspectos). Si en el futuro se agrega tracking de qué usuario logueó
+// específicamente (hoy la demo tiene un solo usuario "admin" compartido entre todos los
+// visitantes, no se puede saber si ESTE prospecto en particular llegó a entrar), este cron
+// debería filtrar por eso en vez de por "nunca hubo ningún login" a secas.
+// Arranca recién el 2026-08-24 (decisión del usuario el 2026-08-18, quería darle una semana antes
+// de sumar este segundo tipo de mail automático) — el ->when() es más confiable que depender de
+// acordarse de sumar el ->weekdays()->between(...) de arriba en una sesión futura.
+Schedule::command('prospectos:enviar-seguimiento --cantidad=1')
+    ->everyTenMinutes()
+    ->weekdays()
+    ->between('09:00', '19:00')
+    ->when(fn () => now()->greaterThanOrEqualTo('2026-08-24'));
