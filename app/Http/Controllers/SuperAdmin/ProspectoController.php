@@ -15,6 +15,18 @@ class ProspectoController extends Controller
     {
         $query = Prospecto::query();
 
+        // Búsqueda libre server-side — con el listado paginado (~1000 registros en 20 páginas),
+        // el buscador nativo de DataTables solo ve las 50 filas de la página actual, no sirve.
+        if ($request->filled('q')) {
+            $termino = $request->q;
+            $query->where(function ($w) use ($termino) {
+                $w->where('nombre', 'like', "%{$termino}%")
+                    ->orWhere('email', 'like', "%{$termino}%")
+                    ->orWhere('telefono', 'like', "%{$termino}%")
+                    ->orWhere('web', 'like', "%{$termino}%");
+            });
+        }
+
         if ($request->filled('prioridad')) {
             $query->where('prioridad', $request->prioridad);
         }

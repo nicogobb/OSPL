@@ -6,10 +6,22 @@
     // Compone el filtro que se clickea con los otros dos que ya estén activos (prioridad/fuente/estado
     // conviven en la URL), en vez de pisarlos — así se pueden combinar (ej. Prioridad A + Contactado).
     $filterUrl = fn (array $overrides) => route('superadmin.prospectos', array_filter(
-        array_merge(request()->only(['prioridad', 'fuente', 'estado', 'sin_contacto', 'con_formulario', 'oferta_web_pendiente', 'oferta_web_estado']), $overrides),
+        array_merge(request()->only(['q', 'prioridad', 'fuente', 'estado', 'sin_contacto', 'con_formulario', 'oferta_web_pendiente', 'oferta_web_estado']), $overrides),
         fn ($v) => $v !== null && $v !== ''
     ));
 @endphp
+
+<form method="GET" class="form-inline mb-3">
+    @foreach(request()->except(['q', 'page']) as $key => $value)
+    <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+    @endforeach
+    <input type="text" name="q" class="form-control form-control-sm mr-2" style="width: 280px"
+           value="{{ request('q') }}" placeholder="Buscar por nombre, email, teléfono o web...">
+    <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-magnifying-glass fa-fw"></i> Buscar</button>
+    @if(request('q'))
+    <a href="{{ $filterUrl(['q' => null]) }}" class="btn btn-sm btn-link text-muted">Limpiar búsqueda</a>
+    @endif
+</form>
 
 <div class="mb-3">
     <span class="text-muted small mr-2">{{ $conteos['total'] }} en total</span>
@@ -282,6 +294,7 @@ initDT('#tablaProspectos', {
     order: [],
     paging: false,
     info: false,
+    searching: false,
     responsive: false,
     columnDefs: [
         { orderable: false, targets: [1, 4] }
