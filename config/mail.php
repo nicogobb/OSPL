@@ -63,6 +63,21 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // Gmail personal de Nicolás, usado solo para la oferta de diseño web de nicogobb (no
+        // SaludAR — ver EnviarLoteOfertaWeb y CLAUDE.md, sección "Oferta de diseño web"). Va
+        // separado de los mailers de arriba a propósito: mezclar esta oferta con contacto@saludar.com.ar
+        // le mandaría dos mensajes de negocios distintos a la misma persona desde la misma casilla.
+        // Requiere una contraseña de aplicación de Gmail (no la contraseña normal de la cuenta,
+        // Google no permite SMTP con ella si hay 2FA activo) en MAIL_NICOGOBB_PASSWORD.
+        'gmail_nicogobb' => [
+            'transport' => 'smtp',
+            'host' => 'smtp.gmail.com',
+            'port' => 587,
+            'username' => env('MAIL_NICOGOBB_USERNAME'),
+            'password' => env('MAIL_NICOGOBB_PASSWORD'),
+            'timeout' => null,
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

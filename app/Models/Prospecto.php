@@ -14,11 +14,13 @@ class Prospecto extends Model
     protected $fillable = [
         'fuente_id', 'fuente', 'nombre', 'provincia', 'localidad', 'telefono', 'email', 'web',
         'prioridad', 'motivo', 'estado', 'notas', 'contactado_at', 'seguimiento_enviado_at',
+        'oferta_web_estado', 'oferta_web_contactado_at',
     ];
 
     protected $casts = [
-        'contactado_at'          => 'datetime',
-        'seguimiento_enviado_at' => 'datetime',
+        'contactado_at'            => 'datetime',
+        'seguimiento_enviado_at'   => 'datetime',
+        'oferta_web_contactado_at' => 'datetime',
     ];
 
     public function visitas()
@@ -44,6 +46,18 @@ class Prospecto extends Model
         return [
             'SaludAR — gestión digital para obras sociales y mutuales',
             "Buenos días,\n\nSomos SaludAR. Ayudamos a obras sociales y mutuales a digitalizar la gestión de afiliados, autorizaciones y liquidaciones — sin instalar nada, sin depender de un equipo de IT propio.\n\nPodés ver cómo funciona en una demo online, con datos de prueba, sin necesidad de registrarte: https://saludar.com.ar/?p={$this->id}\n\nSi te interesa conocerlo con más detalle, podemos coordinar una llamada breve.\n\nSaludos,\nEquipo SaludAR",
+        ];
+    }
+
+    // Oferta de diseño web (nicogobb, no SaludAR — ver EnviarLoteOfertaWeb y CLAUDE.md). Mail
+    // personal, no institucional: firma a título propio, aclara que puede estar equivocado sobre
+    // si tienen sitio o no (el campo `web` viene de un padrón externo, no de una verificación
+    // manual) para no sonar prepotente si el dato está desactualizado.
+    public function asuntoYMensajeOfertaWeb(): array
+    {
+        return [
+            '¿Tienen sitio web?',
+            "Buenos días,\n\nMi nombre es Nicolás, soy desarrollador web. Estuve buscando el sitio de {$this->nombre} y no encontré uno — si ya tienen uno y se me pasó, disculpen la confusión.\n\nSi no tienen sitio web, hago páginas rápidas y modernas a medida: institucionales, landing pages, tiendas online y aplicaciones a medida. Pueden ver ejemplos de mi trabajo acá: https://nicogobb.vercel.app\n\nSi les interesa, puedo armar una propuesta sin compromiso.\n\nSaludos,\nNicolás Gobbi",
         ];
     }
 
