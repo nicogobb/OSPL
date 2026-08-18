@@ -44,6 +44,17 @@ class ProspectoController extends Controller
             $query->where('notas', 'like', '%formulario de contacto en%');
         }
 
+        // Oferta de diseño web (nicogobb, ver EnviarLoteOfertaWeb) — campaña aparte de SaludAR,
+        // con su propio estado. "Pendientes" es el filtro de trabajo del día a día: candidatos
+        // reales (sin web) que todavía no recibieron nada de esta oferta.
+        if ($request->boolean('oferta_web_pendiente')) {
+            $query->where(fn ($w) => $w->whereNull('web')->orWhere('web', ''))
+                ->where('oferta_web_estado', 'sin_contactar')
+                ->whereNotIn('estado', ['descartado', 'rebotado']);
+        } elseif ($request->filled('oferta_web_estado')) {
+            $query->where('oferta_web_estado', $request->oferta_web_estado);
+        }
+
         $prospectos = $query->orderByRaw("FIELD(prioridad, 'A', 'B', 'C')")
             ->orderBy('nombre')
             ->get();
@@ -62,9 +73,18 @@ class ProspectoController extends Controller
             'con_formulario' => Prospecto::where('notas', 'like', '%formulario de contacto en%')
                 ->whereNotIn('estado', ['descartado', 'rebotado'])
                 ->count(),
+            'oferta_web_pendiente' => Prospecto::where(fn ($w) => $w->whereNull('web')->orWhere('web', ''))
+                ->where('oferta_web_estado', 'sin_contactar')
+                ->whereNotIn('estado', ['descartado', 'rebotado'])
+                ->count(),
         ];
 
-        return view('superadmin.prospectos.index', compact('prospectos', 'conteos'));
+        $conteosOfertaWeb = [];
+        foreach (Prospecto::ESTADOS as $estado) {
+            $conteosOfertaWeb[$estado] = Prospecto::where('oferta_web_estado', $estado)->count();
+        }
+
+        return view('superadmin.prospectos.index', compact('prospectos', 'conteos', 'conteosOfertaWeb'));
     }
 
     public function update(Request $request, Prospecto $prospecto)

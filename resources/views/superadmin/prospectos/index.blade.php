@@ -6,7 +6,7 @@
     // Compone el filtro que se clickea con los otros dos que ya estén activos (prioridad/fuente/estado
     // conviven en la URL), en vez de pisarlos — así se pueden combinar (ej. Prioridad A + Contactado).
     $filterUrl = fn (array $overrides) => route('superadmin.prospectos', array_filter(
-        array_merge(request()->only(['prioridad', 'fuente', 'estado', 'sin_contacto', 'con_formulario']), $overrides),
+        array_merge(request()->only(['prioridad', 'fuente', 'estado', 'sin_contacto', 'con_formulario', 'oferta_web_pendiente', 'oferta_web_estado']), $overrides),
         fn ($v) => $v !== null && $v !== ''
     ));
 @endphp
@@ -51,6 +51,21 @@
         Con formulario de contacto ({{ $conteos['con_formulario'] }})
     </a>
     <span class="small text-muted ml-1">— sin email, pero se les puede escribir por el formulario del sitio</span>
+</div>
+
+<div class="mb-3">
+    <a href="{{ $filterUrl(['oferta_web_pendiente' => request()->boolean('oferta_web_pendiente') ? null : 1, 'oferta_web_estado' => null]) }}"
+       class="btn btn-sm {{ request()->boolean('oferta_web_pendiente') ? 'btn-primary' : 'btn-outline-primary' }}">
+        <i class="fa-solid fa-laptop-code fa-fw"></i>
+        Oferta web pendiente ({{ $conteos['oferta_web_pendiente'] }})
+    </a>
+    <span class="small text-muted ml-1">— sin web, todavía sin recibir el mail de nicogobb (campaña aparte de SaludAR)</span>
+    <div class="btn-group ml-2 flex-wrap">
+        <a href="{{ $filterUrl(['oferta_web_estado' => null, 'oferta_web_pendiente' => null]) }}" class="btn btn-sm btn-outline-secondary {{ !request('oferta_web_estado') && !request()->boolean('oferta_web_pendiente') ? 'active' : '' }}">Oferta web: todos</a>
+        @foreach(\App\Models\Prospecto::ESTADOS as $estado)
+        <a href="{{ $filterUrl(['oferta_web_estado' => $estado, 'oferta_web_pendiente' => null]) }}" class="btn btn-sm btn-outline-secondary {{ request('oferta_web_estado') === $estado ? 'active' : '' }}">{{ str_replace('_', ' ', ucfirst($estado)) }} ({{ $conteosOfertaWeb[$estado] }})</a>
+        @endforeach
+    </div>
 </div>
 
 <div class="mb-3 btn-group flex-wrap">
@@ -120,8 +135,16 @@
                         <span class="badge badge-{{ ['sin_contactar' => 'secondary', 'contactado' => 'info', 'en_conversacion' => 'warning', 'rebotado' => 'danger', 'descartado' => 'dark', 'convertido' => 'success'][$p->estado] ?? 'secondary' }}">
                             {{ str_replace('_', ' ', ucfirst($p->estado)) }}
                         </span>
+                        @if(!$p->web || $p->oferta_web_estado !== 'sin_contactar')
+                        <span class="badge badge-outline-primary border border-primary text-primary" title="Estado de la oferta de diseño web (nicogobb)">
+                            <i class="fa-solid fa-laptop-code fa-fw"></i> {{ str_replace('_', ' ', ucfirst($p->oferta_web_estado)) }}
+                        </span>
+                        @endif
                         @if($p->notas)
                         <div class="small text-muted text-truncate mt-1" title="{{ $p->notas }}">{{ \Illuminate\Support\Str::of($p->notas)->trim()->afterLast("\n") }}</div>
+                        @endif
+                        @if($p->oferta_web_notas)
+                        <div class="small text-muted text-truncate mt-1" title="{{ $p->oferta_web_notas }}"><i class="fa-solid fa-laptop-code fa-fw"></i> {{ \Illuminate\Support\Str::of($p->oferta_web_notas)->trim()->afterLast("\n") }}</div>
                         @endif
                     </td>
                     <td class="align-middle">
