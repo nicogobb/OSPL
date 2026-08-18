@@ -14,7 +14,7 @@ class Prospecto extends Model
     protected $fillable = [
         'fuente_id', 'fuente', 'nombre', 'provincia', 'localidad', 'telefono', 'email', 'web',
         'prioridad', 'motivo', 'estado', 'notas', 'contactado_at', 'seguimiento_enviado_at',
-        'oferta_web_estado', 'oferta_web_contactado_at',
+        'oferta_web_estado', 'oferta_web_contactado_at', 'oferta_web_notas',
     ];
 
     protected $casts = [

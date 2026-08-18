@@ -78,8 +78,8 @@ class EnviarLoteOfertaWeb extends Command
                 if ($e instanceof \Symfony\Component\Mime\Exception\RfcComplianceException
                     || str_contains($e->getMessage(), 'Invalid addresses')) {
                     $prospecto->oferta_web_estado = 'rebotado';
-                    $registro = now()->format('d/m/Y H:i') . ' — [oferta-web] Email inválido, no se pudo enviar: ' . $e->getMessage();
-                    $prospecto->notas = trim($prospecto->notas . "\n" . $registro);
+                    $registro = now()->format('d/m/Y H:i') . ' — Email inválido, no se pudo enviar: ' . $e->getMessage();
+                    $prospecto->oferta_web_notas = trim($prospecto->oferta_web_notas . "\n" . $registro);
                     $prospecto->save();
                     $this->error("Email inválido #{$prospecto->id} ({$prospecto->email}) — marcado rebotado.");
                     continue;
@@ -104,8 +104,8 @@ class EnviarLoteOfertaWeb extends Command
 
             $prospecto->oferta_web_estado = 'contactado';
             $prospecto->oferta_web_contactado_at ??= now();
-            $registro = now()->format('d/m/Y H:i') . ' — [oferta-web] Mail enviado automáticamente (cron): "' . $asunto . '"';
-            $prospecto->notas = trim($prospecto->notas . "\n" . $registro);
+            $registro = now()->format('d/m/Y H:i') . ' — Mail enviado automáticamente (cron): "' . $asunto . '"';
+            $prospecto->oferta_web_notas = trim($prospecto->oferta_web_notas . "\n" . $registro);
             $prospecto->save();
 
             $this->info("Enviado a #{$prospecto->id} {$prospecto->nombre} <{$prospecto->email}>");
