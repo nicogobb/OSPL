@@ -55,3 +55,16 @@ Schedule::command('prospectos:enviar-seguimiento --cantidad=1')
     ->weekdays()
     ->between('09:00', '19:00')
     ->when(fn () => now()->greaterThanOrEqualTo('2026-08-24'));
+
+// Oferta de diseño web (nicogobb, ver EnviarLoteOfertaWeb) — campaña de negocio aparte de
+// SaludAR, sobre los mismos prospectos pero filtrando por "sin web". Va por Gmail personal
+// (MAIL_NICOGOBB_*), no por Zoho, así que arranca bastante más conservador que el ritmo de
+// arriba: una cuenta de Gmail personal tiene mucho menos margen de reputación que un dominio de
+// negocio, y si Google la marca por patrón de spam es mucho peor que un hold de Zoho (es la
+// cuenta personal de Nicolás, no algo descartable). 1 cada 15 min en horario hábil (~4/hora,
+// ~40/día) — validado a mano el 2026-08-18 con 3 envíos reales sin fallos antes de prender esto.
+// No hay Schedule::everyTwentyMinutes() en Laravel (ver ManagesFrequencies), por eso 15 y no 20.
+// Subir el ritmo más adelante si no hay rebotes/fallos, mismo criterio que se usó con SaludAR
+// (20/hora -> 30/hora -> 40/hora subiendo de a poco). Backoff propio si Gmail bloquea (ver
+// EnviarLoteOfertaWeb), no comparte cupo ni pausa con los dos comandos de SaludAR de arriba.
+Schedule::command('oferta-web:enviar-lote --cantidad=1')->everyFifteenMinutes()->weekdays()->between('09:00', '19:00');
