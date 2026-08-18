@@ -55,9 +55,13 @@ class ProspectoController extends Controller
             $query->where('oferta_web_estado', $request->oferta_web_estado);
         }
 
+        // Paginado server-side (mismo patrón que liquidaciones/afiliados, etc.) — con ~1000
+        // prospectos, traer todo de una y dejar que DataTables lo procese entero en el browser
+        // hacía que la página tardara varios segundos en quedar usable.
         $prospectos = $query->orderByRaw("FIELD(prioridad, 'A', 'B', 'C')")
             ->orderBy('nombre')
-            ->get();
+            ->paginate(50)
+            ->withQueryString();
 
         $conteos = [
             'total'     => Prospecto::count(),

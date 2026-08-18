@@ -21,71 +21,70 @@
     <span class="badge badge-success">{{ $conteos['convertido'] }} convertidos</span>
 </div>
 
-<div class="mb-3 d-flex flex-wrap justify-content-end">
-    <div class="btn-group">
-        <a href="{{ $filterUrl(['prioridad' => null]) }}" class="btn btn-sm btn-outline-secondary {{ !request('prioridad') ? 'active' : '' }}">Todas</a>
-        <a href="{{ $filterUrl(['prioridad' => 'A']) }}" class="btn btn-sm btn-outline-danger {{ request('prioridad') === 'A' ? 'active' : '' }}">Prioridad A</a>
-        <a href="{{ $filterUrl(['prioridad' => 'B']) }}" class="btn btn-sm btn-outline-warning {{ request('prioridad') === 'B' ? 'active' : '' }}">Prioridad B</a>
-        <a href="{{ $filterUrl(['prioridad' => 'C']) }}" class="btn btn-sm btn-outline-secondary {{ request('prioridad') === 'C' ? 'active' : '' }}">Prioridad C</a>
+{{-- Cada <option> lleva la URL completa como value (compone con $filterUrl, arriba) — un solo
+     <select onchange="location=this.value"> reemplaza lo que antes eran 4-7 botones en fila por
+     filtro. Evita meter un <form> aparte solo para esto. --}}
+<div class="card mb-3">
+    <div class="card-body py-3">
+        <div class="form-row">
+            <div class="form-group col-6 col-md-3 mb-2">
+                <label class="small text-muted mb-1">Fuente</label>
+                <select class="form-control form-control-sm" onchange="location = this.value">
+                    <option value="{{ $filterUrl(['fuente' => null]) }}" {{ !request('fuente') ? 'selected' : '' }}>Todas las fuentes</option>
+                    <option value="{{ $filterUrl(['fuente' => 'RNAS-SSSalud']) }}" {{ request('fuente') === 'RNAS-SSSalud' ? 'selected' : '' }}>Obras sociales (RNAS)</option>
+                    <option value="{{ $filterUrl(['fuente' => 'INAES-Mutuales']) }}" {{ request('fuente') === 'INAES-Mutuales' ? 'selected' : '' }}>Mutuales (INAES)</option>
+                    <option value="{{ $filterUrl(['fuente' => 'INAES-Cooperativas']) }}" {{ request('fuente') === 'INAES-Cooperativas' ? 'selected' : '' }}>Cooperativas (INAES)</option>
+                    <option value="{{ $filterUrl(['fuente' => 'RNEMP-Prepagas']) }}" {{ request('fuente') === 'RNEMP-Prepagas' ? 'selected' : '' }}>Prepagas (RNEMP)</option>
+                </select>
+            </div>
+            <div class="form-group col-6 col-md-2 mb-2">
+                <label class="small text-muted mb-1">Prioridad</label>
+                <select class="form-control form-control-sm" onchange="location = this.value">
+                    <option value="{{ $filterUrl(['prioridad' => null]) }}" {{ !request('prioridad') ? 'selected' : '' }}>Todas</option>
+                    <option value="{{ $filterUrl(['prioridad' => 'A']) }}" {{ request('prioridad') === 'A' ? 'selected' : '' }}>A</option>
+                    <option value="{{ $filterUrl(['prioridad' => 'B']) }}" {{ request('prioridad') === 'B' ? 'selected' : '' }}>B</option>
+                    <option value="{{ $filterUrl(['prioridad' => 'C']) }}" {{ request('prioridad') === 'C' ? 'selected' : '' }}>C</option>
+                </select>
+            </div>
+            <div class="form-group col-6 col-md-3 mb-2">
+                <label class="small text-muted mb-1">Estado (SaludAR)</label>
+                <select class="form-control form-control-sm" onchange="location = this.value">
+                    <option value="{{ $filterUrl(['estado' => null]) }}" {{ !request('estado') ? 'selected' : '' }}>Todos los estados</option>
+                    @foreach(\App\Models\Prospecto::ESTADOS as $estado)
+                    <option value="{{ $filterUrl(['estado' => $estado]) }}" {{ request('estado') === $estado ? 'selected' : '' }}>{{ str_replace('_', ' ', ucfirst($estado)) }} ({{ $conteos[$estado] }})</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-group col-6 col-md-4 mb-2">
+                <label class="small text-muted mb-1">Estado (oferta web — nicogobb)</label>
+                <select class="form-control form-control-sm" onchange="location = this.value">
+                    <option value="{{ $filterUrl(['oferta_web_estado' => null, 'oferta_web_pendiente' => null]) }}" {{ !request('oferta_web_estado') && !request()->boolean('oferta_web_pendiente') ? 'selected' : '' }}>Todos</option>
+                    <option value="{{ $filterUrl(['oferta_web_pendiente' => 1, 'oferta_web_estado' => null]) }}" {{ request()->boolean('oferta_web_pendiente') ? 'selected' : '' }}>Pendientes reales ({{ $conteos['oferta_web_pendiente'] }})</option>
+                    @foreach(\App\Models\Prospecto::ESTADOS as $estado)
+                    <option value="{{ $filterUrl(['oferta_web_estado' => $estado, 'oferta_web_pendiente' => null]) }}" {{ request('oferta_web_estado') === $estado ? 'selected' : '' }}>{{ str_replace('_', ' ', ucfirst($estado)) }} ({{ $conteosOfertaWeb[$estado] }})</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center" style="gap: 8px;">
+            <a href="{{ $filterUrl(['sin_contacto' => request()->boolean('sin_contacto') ? null : 1]) }}"
+               class="btn btn-sm {{ request()->boolean('sin_contacto') ? 'btn-danger' : 'btn-outline-danger' }}"
+               title="Sin email cargado — para buscarlo a mano (tengan web declarada o no)">
+                <i class="fa-solid fa-magnifying-glass fa-fw"></i> Sin email ({{ $conteos['sin_contacto'] }})
+            </a>
+            <a href="{{ $filterUrl(['con_formulario' => request()->boolean('con_formulario') ? null : 1]) }}"
+               class="btn btn-sm {{ request()->boolean('con_formulario') ? 'btn-info' : 'btn-outline-info' }}"
+               title="Sin email, pero se les puede escribir por el formulario de contacto del sitio">
+                <i class="fa-solid fa-file-lines fa-fw"></i> Con formulario ({{ $conteos['con_formulario'] }})
+            </a>
+            <span class="small text-muted">
+                <i class="fa-solid fa-circle-info fa-fw"></i>
+                RNAS declara web oficialmente; INAES no (la columna "Contacto" la infiere del dominio del email, puede fallar); RNEMP trae web pero casi nunca email.
+            </span>
+        </div>
     </div>
 </div>
-
-<div class="mb-3 btn-group flex-wrap">
-    <a href="{{ $filterUrl(['fuente' => null]) }}" class="btn btn-sm btn-outline-dark {{ !request('fuente') ? 'active' : '' }}">Todas las fuentes</a>
-    <a href="{{ $filterUrl(['fuente' => 'RNAS-SSSalud']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNAS-SSSalud' ? 'active' : '' }}">Obras sociales (RNAS)</a>
-    <a href="{{ $filterUrl(['fuente' => 'INAES-Mutuales']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Mutuales' ? 'active' : '' }}">Mutuales (INAES)</a>
-    <a href="{{ $filterUrl(['fuente' => 'INAES-Cooperativas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'INAES-Cooperativas' ? 'active' : '' }}">Cooperativas (INAES)</a>
-    <a href="{{ $filterUrl(['fuente' => 'RNEMP-Prepagas']) }}" class="btn btn-sm btn-outline-dark {{ request('fuente') === 'RNEMP-Prepagas' ? 'active' : '' }}">Prepagas (RNEMP)</a>
-</div>
-
-<div class="mb-3">
-    <a href="{{ $filterUrl(['sin_contacto' => request()->boolean('sin_contacto') ? null : 1]) }}"
-       class="btn btn-sm {{ request()->boolean('sin_contacto') ? 'btn-danger' : 'btn-outline-danger' }}">
-        <i class="fa-solid fa-magnifying-glass fa-fw"></i>
-        Sin email ({{ $conteos['sin_contacto'] }})
-    </a>
-    <span class="small text-muted ml-1">— para buscarles el email a mano (tengan web declarada o no)</span>
-    <a href="{{ $filterUrl(['con_formulario' => request()->boolean('con_formulario') ? null : 1]) }}"
-       class="btn btn-sm ml-2 {{ request()->boolean('con_formulario') ? 'btn-info' : 'btn-outline-info' }}">
-        <i class="fa-solid fa-file-lines fa-fw"></i>
-        Con formulario de contacto ({{ $conteos['con_formulario'] }})
-    </a>
-    <span class="small text-muted ml-1">— sin email, pero se les puede escribir por el formulario del sitio</span>
-</div>
-
-<div class="mb-3">
-    <a href="{{ $filterUrl(['oferta_web_pendiente' => request()->boolean('oferta_web_pendiente') ? null : 1, 'oferta_web_estado' => null]) }}"
-       class="btn btn-sm {{ request()->boolean('oferta_web_pendiente') ? 'btn-primary' : 'btn-outline-primary' }}">
-        <i class="fa-solid fa-laptop-code fa-fw"></i>
-        Oferta web pendiente ({{ $conteos['oferta_web_pendiente'] }})
-    </a>
-    <span class="small text-muted ml-1">— sin web, todavía sin recibir el mail de nicogobb (campaña aparte de SaludAR)</span>
-    <div class="btn-group ml-2 flex-wrap">
-        <a href="{{ $filterUrl(['oferta_web_estado' => null, 'oferta_web_pendiente' => null]) }}" class="btn btn-sm btn-outline-secondary {{ !request('oferta_web_estado') && !request()->boolean('oferta_web_pendiente') ? 'active' : '' }}">Oferta web: todos</a>
-        @foreach(\App\Models\Prospecto::ESTADOS as $estado)
-        <a href="{{ $filterUrl(['oferta_web_estado' => $estado, 'oferta_web_pendiente' => null]) }}" class="btn btn-sm btn-outline-secondary {{ request('oferta_web_estado') === $estado ? 'active' : '' }}">{{ str_replace('_', ' ', ucfirst($estado)) }} ({{ $conteosOfertaWeb[$estado] }})</a>
-        @endforeach
-    </div>
-</div>
-
-<div class="mb-3 btn-group flex-wrap">
-    <a href="{{ $filterUrl(['estado' => null]) }}" class="btn btn-sm btn-outline-secondary {{ !request('estado') ? 'active' : '' }}">Todos los estados</a>
-    <a href="{{ $filterUrl(['estado' => 'sin_contactar']) }}" class="btn btn-sm btn-outline-secondary {{ request('estado') === 'sin_contactar' ? 'active' : '' }}">Sin contactar</a>
-    <a href="{{ $filterUrl(['estado' => 'contactado']) }}" class="btn btn-sm btn-outline-info {{ request('estado') === 'contactado' ? 'active' : '' }}">Contactados</a>
-    <a href="{{ $filterUrl(['estado' => 'en_conversacion']) }}" class="btn btn-sm btn-outline-warning {{ request('estado') === 'en_conversacion' ? 'active' : '' }}">En conversación</a>
-    <a href="{{ $filterUrl(['estado' => 'rebotado']) }}" class="btn btn-sm btn-outline-danger {{ request('estado') === 'rebotado' ? 'active' : '' }}">Rebotados</a>
-    <a href="{{ $filterUrl(['estado' => 'descartado']) }}" class="btn btn-sm btn-outline-dark {{ request('estado') === 'descartado' ? 'active' : '' }}">Descartados</a>
-    <a href="{{ $filterUrl(['estado' => 'convertido']) }}" class="btn btn-sm btn-outline-success {{ request('estado') === 'convertido' ? 'active' : '' }}">Convertidos</a>
-</div>
-<p class="small text-muted">
-    Las mutuales y cooperativas (INAES) no declaran sitio web en el registro — la columna
-    "Contacto" infiere la web a partir del dominio del email, así que puede fallar (dominio de un
-    estudio contable tercero, etc.). Las obras sociales (RNAS) sí declaran su web oficialmente.
-    Entre las cooperativas hay algunas que son prestadoras directas de servicios médicos (no
-    administran un padrón de afiliados como una obra social/mutual) — revisar el nombre antes de
-    contactar si el fit no es obvio. Las prepagas (RNEMP) son al revés: el padrón oficial trae
-    web pero no email — muchas van a aparecer sin "Mail" disponible, solo con teléfono.
-</p>
 
 <div class="card shadow-sm">
     <div class="card-body p-0">
@@ -261,6 +260,8 @@
     </div>
 </div>
 
+<div class="mt-3">{{ $prospectos->links() }}</div>
+
 <style>
     .prospectos-table { table-layout: fixed; }
     .prospectos-table td, .prospectos-table th { vertical-align: middle; }
@@ -279,6 +280,8 @@
 <script>
 initDT('#tablaProspectos', {
     order: [],
+    paging: false,
+    info: false,
     responsive: false,
     columnDefs: [
         { orderable: false, targets: [1, 4] }
