@@ -5,6 +5,7 @@ namespace App\Mail;
 use App\Models\Prospecto;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -22,6 +23,12 @@ class OfertaWebContacto extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            // Sin esto cae en el `from` global de config/mail.php (contacto@saludar.com.ar,
+            // nombre "SaludAR") — Gmail fuerza igual la dirección real de la cuenta autenticada,
+            // pero deja pasar el nombre de display, así que el mail salía firmado "SaludAR" desde
+            // el Gmail personal. Mismo remitente y reply-to acá a propósito: es un mail personal,
+            // no institucional, responder debe ir al mismo lugar desde el que se mandó.
+            from: new Address(env('MAIL_NICOGOBB_USERNAME'), 'Nicolás Gobbi'),
             subject: $this->asuntoMail,
             replyTo: [env('MAIL_NICOGOBB_USERNAME')],
         );
